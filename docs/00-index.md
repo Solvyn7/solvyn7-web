@@ -15,6 +15,11 @@ Status legend: **Confirmed**, **Recommended**, **Pending**, **Future**. Last upd
 | Website | 03-website/content-strategy.md | Content plan and rules |
 | Website | 03-website/seo-guidelines.md | SEO and content guidelines |
 | Design | 04-design/design-system.md | Design direction, assets and pending tokens |
+| Design | 04-design/ui-review.md | Sample inventory and suggested uses |
+| Design | 04-design/visual-direction.md | Approved public-site visual direction |
+| Design | 04-design/public-wireframes.md | Public route wireframes |
+| Design | 04-design/dashboard-layout.md | Phase 1 dashboard shell, screen inventory, and table behavior |
+| Design | 04-design/accessibility-review.md | Design contrast, keyboard, reflow, and motion review |
 | Products | 05-products/portfolio.md | Product pages and dummy data |
 | Products | 05-products/case-studies.md | Case study templates |
 | Business | 06-business/services-and-pricing.md | Services, packages, proposed prices |

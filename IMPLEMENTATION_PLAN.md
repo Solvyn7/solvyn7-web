@@ -35,7 +35,7 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 | Phase | Done | Total |
 |---|---|---|
 | 0. Foundation and owner decisions | 5 | 20 |
-| 1A. Design | 0 | 11 |
+| 1A. Design | 11 | 12 |
 | 1B. Public website | 5 | 42 |
 | 1C. Dashboard Phase 1 | 0 | 22 |
 | 1D. Launch readiness | 0 | 15 |
@@ -43,7 +43,7 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 | 3. Content and growth | 0 | 11 |
 | Future | 0 | 7 |
 | Document maintenance | 0 | 5 |
-| **Overall** | **10** | **154 (6%)** |
+| **Overall** | **21** | **155 (14%)** |
 
 ---
 
@@ -81,17 +81,18 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 
 Dependency: 0.5 done.
 
-- [ ] 1A.1 AGENT Review the `sample/` folder. Write findings to `docs/04-design/ui-review.md`. Done when: references catalogued with what each shows.
-- [ ] 1A.2 AGENT Ask the design questions in `design-system.md` section 2 and record answers.
-- [ ] 1A.3 AGENT Propose a visual direction from the references. Done when: owner approves in writing.
-- [ ] 1A.4 AGENT Define tokens: color roles, type scale, spacing, radius, elevation, motion. Update `design-system.md`.
-- [ ] 1A.5 OWNER Provide or approve the SOLVYN7 wordmark and treatment of the "7". BLOCKED(Q-010).
-- [ ] 1A.6 AGENT Define product logo framing rules and the "A SOLVYN7 company" endorsement style.
-- [ ] 1A.7 AGENT Wireframes for: Home, About, Services, Process, Pricing, Start, Careers, Contact, Journal list, Article, Products, Product detail, Case study, Press, Legal, 404, Coming Soon. Docs: `sitemap-and-pages.md`.
-- [ ] 1A.8 AGENT Define component set in `design-system.md` section 4 with states (default, hover, focus, disabled, error, loading).
-- [ ] 1A.9 AGENT Design admin dashboard layout and tables (Phase 1 modules).
-- [ ] 1A.10 AGENT Accessibility review of the design (contrast, focus, motion).
-- [ ] 1A.11 OWNER Sign off on design. Done when: decisions log row added.
+- [x] 1A.1 AGENT Review the `sample/` folder. Seven assets catalogued in [UI reference review](docs/04-design/ui-review.md). 2026-11-23.
+- [x] 1A.2 AGENT Record the owner's answers in [design-system.md](docs/04-design/design-system.md), section 2. 2026-11-23.
+- [x] 1A.3 AGENT Propose a [visual direction](docs/04-design/visual-direction.md) from the references. 2026-11-23.
+- [x] 1A.3a OWNER Approve the proposed visual direction in writing. Q-024 closed in D-031. 2026-11-23.
+- [x] 1A.4 AGENT Define color, type, spacing, radius, elevation, and motion tokens in [design-system.md](docs/04-design/design-system.md#3-design-tokens). 2026-11-23.
+- [x] 1A.5 OWNER Supply and approve the SOLVYN7 wordmark and raised "7" treatment. D-032.
+- [x] 1A.6 AGENT Define product logo framing and the endorsement in [design-system.md](docs/04-design/design-system.md#wordmark-and-endorsement).
+- [x] 1A.7 AGENT Document all 17 public page templates in [public-wireframes.md](docs/04-design/public-wireframes.md). Docs: `sitemap-and-pages.md`.
+- [x] 1A.8 AGENT Define component states in [design-system.md](docs/04-design/design-system.md#4-component-inventory-recommended).
+- [x] 1A.9 AGENT Design Phase 1 admin screens and tables in [dashboard-layout.md](docs/04-design/dashboard-layout.md).
+- [x] 1A.10 AGENT Review contrast, keyboard focus, reflow, and motion in [accessibility-review.md](docs/04-design/accessibility-review.md).
+- [ ] 1A.11 OWNER Sign off on the completed Phase 1 design package. Q-025. Done when: decisions log row added.
 
 ---
 

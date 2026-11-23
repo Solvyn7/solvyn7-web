@@ -27,7 +27,7 @@ SOLVYN7 (parent studio, services)
 ## 3. Endorsement rules (Recommended)
 
 - Line text: "A SOLVYN7 company". Small, in the footer and on About or Legal areas of product sites.
-- Never place the SOLVYN7 logo above or larger than a product logo.
+- Within a product's own identity, keep the product logo visually primary. The studio's shared product showcase can place the SOLVYN7 mark above the group on narrow screens. See the [wordmark and endorsement rules](../04-design/design-system.md#wordmark-and-endorsement).
 - On the SOLVYN7 site, products appear with their own logos and colors. The parent design must not recolor them.
 - Product sites link back to solvyn7 in the footer only.
 
