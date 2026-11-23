@@ -13,7 +13,15 @@ export default function StartPage() {
   return (
     <Section>
       <Intro title="Start a project">
-        <p>Tell us what you’re building and where you need help.</p>
+        <p>
+          Tell us who the product is for, what they need to do, and where the
+          work stands today.
+        </p>
+        <p>
+          A short brief is enough to start. If you have a target date, a
+          prototype, or an existing product link, include it so we can
+          understand the constraints.
+        </p>
       </Intro>
       <div className="mt-8">
         <PublicForm kind="project" />

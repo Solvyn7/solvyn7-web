@@ -130,6 +130,23 @@ body {
   @apply font-sans text-body;
 }
 
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.public-content {
+  --spacing-section: clamp(2.75rem, 2rem + 3vw, 5.25rem);
+  --text-h1: clamp(1.85rem, 1.35rem + 2vw, 3.05rem);
+  --text-h2: clamp(1.55rem, 1.2rem + 1.35vw, 2.15rem);
+  --text-body: 1rem;
+  font-size: var(--text-body);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 .site-wordmark-light {
   display: var(--studio-wordmark-light);
 }

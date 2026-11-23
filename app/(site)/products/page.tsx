@@ -15,7 +15,13 @@ export default async function ProductsPage() {
   return (
     <>
       <Section>
-        <Intro title="Products" />
+        <Intro title="Products">
+          <p>
+            We build software for decisions that are harder than they need to
+            be. Explore what each product is intended to help with and see where
+            it stands today.
+          </p>
+        </Intro>
       </Section>
       <Section alternate>
         <ProductShowcase products={await getPublicProducts()} />

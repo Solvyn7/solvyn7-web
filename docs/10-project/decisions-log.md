@@ -50,6 +50,9 @@ Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended
 | D-043 | 2026-11-24 | Approved legal text is unavailable. Keep the Privacy, Terms, and Cookie drafts marked and leave the legal launch gates open. | Confirmed | Owner clarified the approval status. |
 | D-044 | 2026-11-24 | Launch with the three products marked Coming soon and omit early-access calls to action. | Confirmed | Supersedes the early-access CTA in D-017 and closes Q-008 for launch. |
 | D-045 | 2026-11-24 | Approve the completed Phase 1 design package, including public wireframes, component states, dashboard screens, and accessibility review. | Confirmed | Owner approved 1A.11. |
+| D-046 | 2026-11-24 | Refine the public site with a centered wordmark, compact navigation, a right-side menu, search, three appearance modes, the supplied small studio mark, and a more detailed portfolio and editorial page copy. | Confirmed | Owner requested the public-site revision using the supplied reference screenshots. |
+| D-047 | 2026-11-24 | Use direct header links and centered search and menu dialogs. Show provisional pricing, Careers, and other draft destinations in the review menu in local development and Vercel Preview. | Confirmed | Owner requested temporary visibility for design and content review. |
+| D-048 | 2026-11-24 | Keep the main destinations as direct header links and group the remaining destinations in Portfolio, Studio, Policies, and Preview dropdowns. | Confirmed | Owner requested that the full navigation also be available directly from the header. Preview links keep their existing environment scope. |
 
 ## Contradictions and resolutions
 - First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7 and Workup (D-022).

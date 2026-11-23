@@ -24,7 +24,11 @@ export default async function JournalPage() {
     <>
       <Section>
         <Intro title="Journal">
-          <p>Product updates and notes from the studio.</p>
+          <p>
+            Product updates and engineering notes from SOLVYN7. This is where
+            we’ll share what changed, what we learned, and the decisions behind
+            the work.
+          </p>
         </Intro>
       </Section>
       <Section alternate>
@@ -57,7 +61,16 @@ export default async function JournalPage() {
             <p>Preview of the announcement article layout.</p>
           </article>
         ) : (
-          <p>No articles have been published yet.</p>
+          <div>
+            <h2 className="font-display text-h2">From the studio</h2>
+            <p className="mt-3 max-w-reading text-muted">
+              Our products are still in development. You can explore the
+              problems we’re working on in the portfolio.
+            </p>
+            <Link href="/products" className={textLink}>
+              Explore the products
+            </Link>
+          </div>
         )}
       </Section>
     </>

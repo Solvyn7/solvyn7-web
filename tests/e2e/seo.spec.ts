@@ -29,9 +29,12 @@ test("the home page and SEO endpoints expose the expected metadata", async ({
   const png = await image.body();
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 
-  const iconPath = await page.locator('link[rel="icon"]').getAttribute("href");
+  const iconPath = await page
+    .locator('link[rel="icon"]')
+    .first()
+    .getAttribute("href");
   expect(iconPath).toBeTruthy();
   const icon = await request.get(iconPath!);
   expect(icon.ok()).toBe(true);
-  expect(icon.headers()["content-type"]).toBe("image/png");
+  expect(icon.headers()["content-type"]).toBe("image/jpeg");
 });

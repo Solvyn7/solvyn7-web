@@ -17,6 +17,11 @@ export default function PressPage() {
       <Section>
         <Intro title="Press and media">
           <p>{studioDescription}</p>
+          <p>
+            Download the studio wordmark below. For an interview, a product
+            question, or an asset request, contact the studio with your deadline
+            and publication details.
+          </p>
         </Intro>
       </Section>
       <Section alternate>

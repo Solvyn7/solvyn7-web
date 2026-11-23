@@ -3,16 +3,22 @@ import { isStaging } from "@/lib/public-content";
 import { createPageMetadata } from "@/lib/seo";
 
 const values = [
-  "Simplicity",
-  "Craft",
-  "Speed",
-  "Honesty",
-  "Ownership",
-  "Reliability",
-  "Security",
-  "Transparency",
-  "Long-term thinking",
-  "Customer focus",
+  [
+    "Make the everyday task easier",
+    "Start with the work someone needs to get done. Give the common path the most attention and make the next action clear.",
+  ],
+  [
+    "Put decisions in the open",
+    "Explain what a project includes, what needs a decision, and what changes when a new requirement appears.",
+  ],
+  [
+    "Build for the next owner",
+    "Treat maintainable code, clear handoffs, and sensible defaults as part of the work.",
+  ],
+  [
+    "Stay close to the problem",
+    "Use a working prototype or a real example to learn what deserves more time.",
+  ],
 ];
 export const metadata = createPageMetadata({
   title: "About the Studio | SOLVYN7",
@@ -30,6 +36,11 @@ export default function AboutPage() {
             We’re an independent product studio. We build and operate our own
             software and work with other teams on fixed-price projects.
           </p>
+          <p>
+            Our products start with specific questions about how people find
+            work, understand what a build left open, and account for the cost of
+            a completed task.
+          </p>
         </Intro>
       </Section>
       <Section alternate>
@@ -42,9 +53,12 @@ export default function AboutPage() {
       </Section>
       <Section>
         <h2 className="text-h2">Our values</h2>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {values.map((value) => (
-            <li key={value}>{value}</li>
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2">
+          {values.map(([value, description]) => (
+            <li key={value} className="border-t border-border pt-4">
+              <h3 className="text-h4">{value}</h3>
+              <p className="mt-2 max-w-reading text-muted">{description}</p>
+            </li>
           ))}
         </ul>
       </Section>

@@ -28,7 +28,11 @@ export default function ServicesPage() {
     <>
       <Section>
         <Intro title="Software development services">
-          <p>Get a clear scope and a fixed quote for the work you need.</p>
+          <p>
+            Bring us a product idea, an existing codebase, or a workflow that
+            has outgrown its tools. We’ll turn the brief into agreed
+            deliverables and a fixed quote.
+          </p>
           <ProjectLink />
         </Intro>
       </Section>
@@ -47,6 +51,17 @@ export default function ServicesPage() {
         <h2 className="mb-4 text-h2">Project questions</h2>
         <Accordion
           items={[
+            {
+              id: "starting-point",
+              title: "Can we start with an existing product?",
+              content: (
+                <p>
+                  Yes. Share the current workflow, which parts need to change,
+                  and any technical constraints. That helps us scope the work
+                  around what the team already uses.
+                </p>
+              ),
+            },
             {
               id: "pricing",
               title: "How do you price a project?",

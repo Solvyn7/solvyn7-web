@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Intro, Section } from "@/components/site/content-layout";
 import { PublicForm } from "@/components/site/public-form";
 import { createPageMetadata } from "@/lib/seo";
@@ -16,8 +17,16 @@ export default async function ContactPage() {
     <Section>
       <Intro title="Contact">
         <p>
-          Send us a question, partnership proposal, press inquiry, or support
-          request.
+          Send us a question about one of our products, a partnership idea, or a
+          press inquiry. Include the product or page you’re referring to and
+          what you’d like to learn or resolve.
+        </p>
+        <p>
+          Have a project in mind? Use the{" "}
+          <Link className="underline underline-offset-4" href="/start">
+            project brief
+          </Link>{" "}
+          so you can include scope and timing.
         </p>
         {contactEmail && (
           <p>

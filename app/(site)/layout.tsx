@@ -20,7 +20,7 @@ export default async function SiteLayout({
       </a>
       {!comingSoon && <SiteHeader />}
       {process.env.ENABLE_WEB_ANALYTICS === "1" && <AnalyticsPreferences />}
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} className="public-content">
         {children}
       </main>
       {!comingSoon && <SiteFooter />}
