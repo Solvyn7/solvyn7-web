@@ -36,14 +36,14 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 |---|---|---|
 | 0. Foundation and owner decisions | 5 | 20 |
 | 1A. Design | 11 | 12 |
-| 1B. Public website | 5 | 42 |
+| 1B. Public website | 7 | 42 |
 | 1C. Dashboard Phase 1 | 0 | 22 |
 | 1D. Launch readiness | 0 | 15 |
 | 2. Advanced operations | 0 | 21 |
 | 3. Content and growth | 0 | 11 |
 | Future | 0 | 7 |
 | Document maintenance | 0 | 5 |
-| **Overall** | **21** | **155 (14%)** |
+| **Overall** | **23** | **155 (15%)** |
 
 ---
 
@@ -102,14 +102,14 @@ Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 
 ### 1B-1. Setup
 
-2026-11-23: The owner authorized tasks 1B.1–1B.9 (D-028). License and GitHub branch protection require the owner’s repository decision (Q-023). The MongoDB connection requires an environment-specific URI. Vercel preview deployment requires a linked Git repository and Vercel project.
+2026-11-23: The owner authorized setup (D-028, D-033) and selected the private `Solvyn7/solvyn7-web` repository with no open-source license (D-034). The MongoDB connection passed against a temporary local MongoDB 8.0 instance. Hosted environments need their own URI. The Vercel team and project are open in Q-023.
 - [ ] 1B.1 AGENT Create the repo, `.gitignore`, license decision (ask owner), branch rules.
 - [x] 1B.2 AGENT Scaffold Next.js App Router with TypeScript strict. Docs: `docs/08-technical/architecture.md`.
 - [x] 1B.3 AGENT Configure ESLint, Prettier, commit lint (Conventional Commits).
-- [ ] 1B.4 AGENT Configure Tailwind with design tokens from 1A.4.
+- [x] 1B.4 AGENT Configure Tailwind with the 1A.4 design tokens. Verified section palette reversal in Chrome.
 - [x] 1B.5 AGENT Configure GitHub Actions: lint, type check, test, build. Hosted execution awaits the remote repository.
 - [x] 1B.6 AGENT Add `.env.example` and environment handling. No secrets committed.
-- [ ] 1B.7 AGENT Connect to MongoDB. Create Mongoose models for Phase 1. Docs: `data-models.md`.
+- [x] 1B.7 AGENT Connect to MongoDB and define Phase 1 Mongoose models. Verified against a local MongoDB instance. Docs: `data-models.md`.
 - [x] 1B.8 AGENT Set up Vitest and Playwright.
 - [ ] 1B.9 AGENT Set up preview deploys on Vercel.
 

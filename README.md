@@ -72,9 +72,9 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Copy `.env.example` to `.env.local` and set `MONGODB_URI` when testing database-backed functionality. The starter page builds without a database.
+Copy `.env.example` to `.env.local` and set `MONGODB_URI` for database-backed functionality. The starter page builds without a database. To exercise the database connection, set `MONGODB_URI` in the test process environment and run `npm test`. The integration test pings the configured database and leaves its data untouched.
 
-For remote setup, use `main` as the production branch, require the GitHub Actions `verify` check before merging, and connect the GitHub repository to Vercel for pull request previews. Configure a separate MongoDB database and credentials for previews before testing database-backed functionality there.
+For GitHub branch rules and Vercel previews, see [deployment and maintenance](docs/09-delivery/deployment-maintenance.md).
 
 ## 7. Development guidelines
 

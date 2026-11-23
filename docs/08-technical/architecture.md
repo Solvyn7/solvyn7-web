@@ -7,7 +7,7 @@ Status: **Recommended**, pending owner approval. Chosen to match the owner's MER
 | Layer | Choice | Notes |
 |---|---|---|
 | Framework | Next.js (App Router), TypeScript strict | Public site and admin in one app |
-| Styling | Tailwind CSS with design tokens | Scaffold has black and white surface and text tokens. See the design system for pending tokens. |
+| Styling | Tailwind CSS with design tokens | Shared tokens are in `app/globals.css`. The `section-alternate` class applies the opposite palette to a major section. |
 | Database | MongoDB Atlas with Mongoose | Alternative: Postgres. Pending |
 | Auth | Auth.js (credentials or email link) | 2FA via additional setup |
 | Validation | Zod | Shared client and server schemas |

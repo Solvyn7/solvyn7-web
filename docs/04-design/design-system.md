@@ -27,7 +27,7 @@ Confirmed accent: terracotta (`#D97757`), the primary accent in [Anthropic brand
 
 ## 3. Design tokens
 
-**Recommended implementation values.** The [approved visual direction](visual-direction.md) defines the public-site palette and section rhythm. Map these values to CSS custom properties in 1B.4.
+**Recommended implementation values.** The [approved visual direction](visual-direction.md) defines the public-site palette and section rhythm. Phase 1B.4 maps these values to CSS custom properties in `app/globals.css`.
 
 ### Color
 

@@ -5,6 +5,15 @@ Status: Recommended.
 ## 1. Environments
 Local, preview per pull request, production. Production deploys from `main` after checks pass.
 
+### GitHub and Vercel setup
+
+1. Use the private [Solvyn7/solvyn7-web](https://github.com/Solvyn7/solvyn7-web) repository. The owner chose no open-source license. Protect `main` with pull requests, the GitHub Actions `verify` status check, and blocked force pushes and branch deletion.
+2. Connect that repository to the owner-selected Vercel project under a plan that permits business use. Set `main` as its production branch. The checked-in `vercel.json` sets the framework and build commands.
+3. Set Preview and Production environment variables separately. Use a dedicated preview MongoDB database and limited credentials when database-backed routes are ready.
+4. Verify through a pull request that GitHub reports the check and Vercel provides a preview URL. Open that URL and confirm the expected commit and starter page.
+
+Private repositories require a GitHub plan that supports protected branches. See [GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Vercel deployment environments](https://vercel.com/docs/deployments/environments), and [Vercel plan terms](https://vercel.com/legal/terms).
+
 ## 2. Release steps
 1. Merge to main with green checks. 2. Deploy preview and review. 3. Promote to production. 4. Smoke test: home, forms, admin login, sitemap. 5. Record the release in the changelog.
 

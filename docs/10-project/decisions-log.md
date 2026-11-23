@@ -37,6 +37,8 @@ Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended
 | D-030 | 2026-11-23 | Use Formo as the product presentation reference and use sample/pro1.png, sample/pro2.png, and sample/pro3.png. Include the studio mark in the same product display row. Use subtle motion. | Confirmed | Owner |
 | D-031 | 2026-11-23 | Approve the public-site visual direction in docs/04-design/visual-direction.md. | Confirmed | Owner |
 | D-032 | 2026-11-23 | Use the supplied light and dark SOLVYN7 artwork with its raised 7. The typography question remains open for site text. | Confirmed | Owner approval of the visual direction and supplied artwork |
+| D-033 | 2026-11-23 | Proceed with Phase 1B-1 public website setup. | Confirmed | Owner |
+| D-034 | 2026-11-23 | Host the website code in the private GitHub repository Solvyn7/solvyn7-web. Use no open-source license. | Confirmed | Owner |
 
 ## Contradictions and resolutions
 - First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7 and Workup (D-022).
