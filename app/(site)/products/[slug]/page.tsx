@@ -4,7 +4,6 @@ import {
   DraftNotice,
   Intro,
   Section,
-  actionLink,
   textLink,
 } from "@/components/site/content-layout";
 import { ProductImage } from "@/components/site/product-showcase";
@@ -49,11 +48,6 @@ export default async function ProductPage({ params }: Props) {
           {product.oneLiner && <p>{product.oneLiner}</p>}
         </Intro>
         <div className="mt-5 flex flex-wrap items-center gap-4">
-          {product.earlyAccessUrl && (
-            <a href={product.earlyAccessUrl} className={actionLink}>
-              Get early access
-            </a>
-          )}
           {product.productUrl && (
             <a href={product.productUrl} className={textLink}>
               Visit {product.name}

@@ -25,6 +25,14 @@ test("primary public pages render and unpublished pricing stays inaccessible", a
     await expect(
       page.getByRole("heading", { name: heading, level: 1, exact: true }),
     ).toBeVisible();
+    if (path.startsWith("/products/")) {
+      await expect(
+        page.getByText("Coming soon", { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: /early access/i }),
+      ).toHaveCount(0);
+    }
   }
   const pricing = await request.get("/pricing");
   expect(pricing.status()).toBe(404);
@@ -98,9 +106,11 @@ for (const path of ["/start", "/contact"]) {
         "We received your submission.",
       );
     } else {
-      await expect(page.getByRole("alert")).toContainText(
-        "We couldn’t save your submission.",
-      );
+      await expect(
+        page
+          .getByRole("alert")
+          .filter({ hasText: "We couldn’t save your submission." }),
+      ).toBeVisible();
     }
   });
 }

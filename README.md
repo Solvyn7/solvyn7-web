@@ -2,8 +2,8 @@
 
 > A product studio. We build and own our products, and we help other teams ship theirs.
 
-**Status:** Phase 1B public website approved on protected staging. The Phase 1C dashboard is approved on protected staging with authenticated local verification. Hosted dashboard activation awaits service configuration.
-**Last updated:** 2026-11-19
+**Status:** Phase 1A design, 1B public website, and 1C dashboard are approved. Phase 1D production launch readiness remains open. See [manual setup](MANUAL_SETUP.md) and the [deployment guide](DEPLOYMENT.md).
+**Last updated:** 2026-11-24
 
 ## 1. Overview
 
@@ -21,7 +21,7 @@ SOLVYN7 is an independent technology company. It owns and operates its own softw
 | Personality | Premium, playful, calm, bold | Confirmed |
 | Voice | "We", US English, plain and precise | Confirmed |
 
-Products: **Workup** is nearly built and prelaunch, with `useworkup.com` as its intended domain. **Keelix** and **LeanLoop** are being built, with domains undecided. The studio site will show "Coming soon" with early access.
+Products: **Workup** is nearly built and prelaunch, with `useworkup.com` as its intended domain. **Keelix** and **LeanLoop** are being built, with domains undecided. The studio site shows "Coming soon" for all three products.
 
 ## 3. Objectives
 
@@ -33,7 +33,7 @@ Products: **Workup** is nearly built and prelaunch, with `useworkup.com` as its 
 ## 4. Main features (planned)
 
 - Public website: Home, About, Services, Process, Careers, Contact, Journal, Products and case studies, legal pages, 404, Coming Soon.
-- A Pricing page that exists but has no links pointing to it.
+- An unlinked pricing draft available in staging mode only.
 - A private admin dashboard. Phase 1 covers inquiries, content, products, media, newsletter list, careers and roles. Phase 2 adds analytics views, social, campaigns, bookings, reports and automation.
 
 ## 5. Project structure
@@ -72,13 +72,13 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Copy `.env.example` to `.env.local` and set `MONGODB_URI` for database-backed functionality. The starter page builds without a database. To exercise the database connection, set `MONGODB_URI` in the test process environment and run `npm test`. The integration test pings the configured database and leaves its data untouched.
+Copy `.env.example` to `.env.local` and set `MONGODB_URI` for database-backed functionality. The public site builds without a database and uses bundled product descriptions. Run automated database checks against a disposable test database.
 
 Run `npm run seed:products` to add the three initial product records to the configured database. Existing records are preserved. Set a separate random `FORM_RATE_LIMIT_SECRET` to enable public form persistence. Newsletter confirmation also requires a canonical origin and configured Resend sender. See [Phase 1B integrations](docs/08-technical/integrations.md#phase-1b-providers) for the Vercel settings.
 
 Use `SITE_MODE=coming_soon` to show the holding page. This keeps legal routes and newsletter confirmation links reachable. Careers is direct-URL only and intake is off by default.
 
-For GitHub branch rules and Vercel previews, see [deployment and maintenance](docs/09-delivery/deployment-maintenance.md).
+For complete local setup, see [manual setup](MANUAL_SETUP.md). For Cloudflare Registrar, Vercel, production services, and the release steps, see [deployment](DEPLOYMENT.md).
 
 For the private `/admin` dashboard, see [dashboard setup](docs/07-dashboard/setup.md).
 

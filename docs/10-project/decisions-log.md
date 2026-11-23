@@ -47,8 +47,11 @@ Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended
 | D-040 | 2026-11-23 | Approve the protected Phase 1B staging preview of commit 7c614c6. No changes requested. | Confirmed | Owner |
 | D-041 | 2026-11-24 | Implement the private dashboard using invite-only Better Auth with mandatory Owner/Admin authenticator enrollment, MongoDB transactions for records and activity, private Vercel Blob, and Resend contact sync. Use a protected preview and local integration checks pending hosted credentials. | Confirmed | Owner approved the verification approach. Implementation choices follow the existing dashboard requirements. |
 | D-042 | 2026-11-24 | Approve Phase 1C based on the protected Vercel preview and authenticated local verification. | Confirmed | Owner approved 1C.22. Hosted activation remains tracked in Q-027. |
+| D-043 | 2026-11-24 | Approved legal text is unavailable. Keep the Privacy, Terms, and Cookie drafts marked and leave the legal launch gates open. | Confirmed | Owner clarified the approval status. |
+| D-044 | 2026-11-24 | Launch with the three products marked Coming soon and omit early-access calls to action. | Confirmed | Supersedes the early-access CTA in D-017 and closes Q-008 for launch. |
+| D-045 | 2026-11-24 | Approve the completed Phase 1 design package, including public wireframes, component states, dashboard screens, and accessibility review. | Confirmed | Owner approved 1A.11. |
 
 ## Contradictions and resolutions
 - First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7 and Workup (D-022).
-- Plan says Workup is not launched, while the demo site is live with sign-up and prices. Resolved by the "Coming soon" label. The exact early access offer is Pending.
+- Plan says Workup is not launched, while the demo site is live with sign-up and prices. Resolved by the "Coming soon" label. Early access is out of launch scope (D-044).
 - "Mobile" service versus "not iOS". Resolved as Android only.

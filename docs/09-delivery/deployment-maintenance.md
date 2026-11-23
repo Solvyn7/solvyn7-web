@@ -2,6 +2,8 @@
 
 Status: Recommended.
 
+Use the [deployment guide](../../DEPLOYMENT.md) for Cloudflare Registrar, Vercel configuration, provider setup, and production release. Use [manual setup](../../MANUAL_SETUP.md) for the owner checklist and local setup.
+
 ## 1. Environments
 Local, preview per pull request, production. Production deploys from `main` after checks pass.
 
@@ -15,7 +17,10 @@ Local, preview per pull request, production. Production deploys from `main` afte
 Private repositories require a GitHub plan that supports protected branches. See [GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches), [Vercel deployment environments](https://vercel.com/docs/deployments/environments), and [Vercel plan terms](https://vercel.com/legal/terms).
 
 ## 2. Release steps
-1. Merge to main with green checks. 2. Deploy preview and review. 3. Promote to production. 4. Smoke test: home, forms, admin login, sitemap. 5. Record the release in the changelog.
+1. Verify protected preview and collect owner go-live approval.
+2. Merge the staging pull request to `main` after the required checks pass.
+3. Confirm the Vercel production deployment and smoke-test the canonical domain, forms, admin sign-in, and sitemap.
+4. Record the release commit and smoke-test results.
 
 ## 3. Rollback
 Redeploy the previous build. Database changes use additive migrations where possible. Keep a rollback note per release.

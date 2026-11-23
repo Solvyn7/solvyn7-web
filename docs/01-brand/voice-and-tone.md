@@ -28,7 +28,7 @@ Recommended (accepted by owner): conversational but polished. Plain language wit
 |---|---|---|
 | Hero | "We build products. Then we build yours." | "Leading provider of innovative digital solutions." |
 | Services | "Fixed price. Written scope. You own the code." | "Best-in-class development." |
-| Coming soon | "Workup is almost ready. Get early access." | "Workup launches soon!!!" |
+| Coming soon | "Workup is almost ready." | "Workup launches soon!!!" |
 | 404 | "This page took a wrong turn. Head home." | "Error 404." |
 | Form success | "Got it. We reply within one business day." | "Your submission was received." |
 

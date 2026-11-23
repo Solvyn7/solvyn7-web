@@ -37,3 +37,10 @@ Works on mobile and desktop, accessible, tested, documented, logged where requir
 - Automated WCAG-tagged scans found no critical or serious violations on the homepage and Contact page. Keyboard checks covered the skip link and mobile-menu focus restoration.
 - Mobile Chrome lab sample used Pixel 7 emulation, 100 ms latency, and roughly 1.6 Mbps download. LCP was 0.74 s on Home, 1.55 s on Products, and 0.56 s on Start a Project. Observed CLS was 0 on those runs. These are local lab measurements.
 - Newsletter confirmation and unsubscribe were verified with MongoDB and mocked Resend delivery. Hosted credentials and data collection remain follow-up configuration (D-039).
+
+## 8. Phase 1D local preflight
+
+- On 2026-11-24, lint, type checking, production build, and the dependency audit passed. The default local configuration passed 17 Vitest and 12 Chromium tests. Four database-dependent tests and three browser tests for Owner enrollment, newsletter, or analytics were skipped in this configuration.
+- Automated accessibility checks found no critical or serious axe violations on Home and Contact. Browser checks covered pricing exclusion, mobile navigation, reflow, the favicon, and the three Coming soon product pages.
+- With Pixel 7 emulation, 100 ms latency, and approximately 1.6 Mbps download, observed LCP was 1.71 s on Home, 1.44 s on Products, and 0.69 s on Start a Project. CLS was 0 in each sample. All three returned HTTP 200 without browser errors or dummy markers in the main content.
+- Final launch QA still needs approved legal and content copy, the configured hosted service flows, and the canonical domain.

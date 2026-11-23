@@ -5,8 +5,8 @@ Every dummy item must appear here. Remove the row when real content replaces it.
 | ID | Location | Item | Reason | Owner to supply | Status |
 |---|---|---|---|---|---|
 | P-001 | /products/workup/case-study | Results block | Product not launched | Real metrics after launch | Open |
-| P-002 | /products/leanloop | Features, pricing, early-access offer | Tagline and prelaunch screenshot approved. Unverified details omitted. | Owner | Open |
-| P-003 | /products/keelix | Features, pricing, early-access offer | Tagline and prelaunch screenshot approved. Unverified details omitted. | Owner | Open |
+| P-002 | /products/leanloop | Features, pricing | Tagline and prelaunch screenshot approved. Unverified details omitted. | Owner | Open |
+| P-003 | /products/keelix | Features, pricing | Tagline and prelaunch screenshot approved. Unverified details omitted. | Owner | Open |
 | P-004 | /products/leanloop/case-study | Full case study | Dummy for layout | Owner | Open |
 | P-005 | /products/keelix/case-study | Full case study | Dummy for layout | Owner | Open |
 | P-006 | /about | Team members two and three | Future hires | Owner | Open |
