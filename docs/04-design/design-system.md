@@ -78,6 +78,8 @@ Keep shared values in one token layer and use semantic roles in components.
 
 Use the section palette and shared focus ring. Apply hover only to actionable elements. Static content has no interaction states. Error copy names the problem and recovery action. Retain labels and entered values through asynchronous states.
 
+Base primitives live in `components/ui/`. Use `Button` for actions, `Input`, `Select`, and `Checkbox` for labeled native form controls, `Badge` and `Card` for presentational content, and `Accordion`, `Tabs`, `Modal`, and `Toast` for disclosure and feedback. Keep toast regions mounted so message updates are announced.
+
 | Components | Default and hover | Focus and disabled | Error and loading |
 |---|---|---|---|
 | Buttons, links, theme switch | Clear text and primary or secondary treatment. Underline text links. Expose the selected theme. | Visible ring. Use disabled semantics for unavailable actions. Omit links without a destination. | Keep pending action labels visible and prevent duplicate submission. Announce failures near the trigger. |

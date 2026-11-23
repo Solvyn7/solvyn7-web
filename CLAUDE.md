@@ -32,7 +32,7 @@ Tag claims in docs with one of: **Confirmed** (owner said so), **Recommended** (
 
 ## 4b. Technical conventions (Recommended, pending approval)
 
-- TypeScript strict mode. Next.js App Router. Tailwind CSS. MongoDB with Mongoose. Zod for validation. Auth.js for admin auth.
+- TypeScript strict mode. Next.js App Router. Tailwind CSS. MongoDB with Mongoose. Zod for validation. The private dashboard uses Better Auth with invite-only sign-in.
 - One repository, one app. Public site at `/`, admin at `/admin`.
 - Server-side validation on every write. No secrets in client code. Environment variables only.
 - Components: small, typed, documented with props. No inline magic numbers. Design tokens only, once defined.

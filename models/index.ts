@@ -58,6 +58,8 @@ export const inquirySchema = new Schema(
     service: String,
     budgetRange: String,
     timeline: String,
+    topic: String,
+    links: [String],
     message: { type: String, required: true },
     sourcePage: String,
     status: {
@@ -100,6 +102,10 @@ const subscriberSchema = new Schema(
     source: String,
     consent: { text: String, at: Date },
     providerId: String,
+    lastSyncedAt: Date,
+    confirmationDigest: String,
+    confirmationExpiresAt: Date,
+    unsubscribeDigest: String,
   },
   options,
 );
@@ -132,6 +138,7 @@ const productSchema = new Schema(
     launchDate: Date,
     order: Number,
     visible: { type: Boolean, default: false },
+    deletedAt: Date,
     isPlaceholder: { type: Boolean, default: false },
     caseStudyId: reference,
   },

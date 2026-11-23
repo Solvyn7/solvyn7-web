@@ -39,6 +39,14 @@ Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended
 | D-032 | 2026-11-23 | Use the supplied light and dark SOLVYN7 artwork with its raised 7. The typography question remains open for site text. | Confirmed | Owner approval of the visual direction and supplied artwork |
 | D-033 | 2026-11-23 | Proceed with Phase 1B-1 public website setup. | Confirmed | Owner |
 | D-034 | 2026-11-23 | Host the website code in the private GitHub repository Solvyn7/solvyn7-web. Use no open-source license. | Confirmed | Owner |
+| D-035 | 2026-11-23 | Host the site on Vercel project solvyn7-web in Adil's projects. Link Solvyn7/solvyn7-web with main for production and other branches for previews. | Confirmed | Owner and Vercel project verification |
+| D-036 | 2026-11-23 | Use the approved public taglines: Keelix, “Find what your builder left open.” LeanLoop, “Know what every successful task cost.” Keep Careers accessible by direct URL and leave applications closed for now. | Confirmed | Owner |
+| D-037 | 2026-11-23 | Use Resend for form alerts, acknowledgments, and newsletter confirmation. Use Vercel Web Analytics after opt-in. Hosted activation depends on environment configuration. | Confirmed | Owner delegated provider choices |
+| D-038 | 2026-11-23 | Use pull requests and the existing CI on GitHub Free. Defer paid private-repository branch protection. Keep provisional prices on protected staging, unlinked and noindex, pending final pricing. | Confirmed | Owner delegated Phase 1B tradeoffs |
+| D-039 | 2026-11-23 | Use protected staging with local integration verification for Phase 1B. Hosted MongoDB, Resend, and analytics activation remain follow-up configuration. | Confirmed | Owner |
+| D-040 | 2026-11-23 | Approve the protected Phase 1B staging preview of commit 7c614c6. No changes requested. | Confirmed | Owner |
+| D-041 | 2026-11-24 | Implement the private dashboard using invite-only Better Auth with mandatory Owner/Admin authenticator enrollment, MongoDB transactions for records and activity, private Vercel Blob, and Resend contact sync. Use a protected preview and local integration checks pending hosted credentials. | Confirmed | Owner approved the verification approach. Implementation choices follow the existing dashboard requirements. |
+| D-042 | 2026-11-24 | Approve Phase 1C based on the protected Vercel preview and authenticated local verification. | Confirmed | Owner approved 1C.22. Hosted activation remains tracked in Q-027. |
 
 ## Contradictions and resolutions
 - First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7 and Workup (D-022).

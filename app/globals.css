@@ -11,6 +11,8 @@
   --studio-primary: #000;
   --studio-on-primary: #fff;
   --studio-focus: #000;
+  --studio-wordmark-light: block;
+  --studio-wordmark-dark: none;
 }
 
 @utility studio-palette-dark {
@@ -24,6 +26,8 @@
   --studio-primary: #fff;
   --studio-on-primary: #000;
   --studio-focus: #fff;
+  --studio-wordmark-light: none;
+  --studio-wordmark-dark: block;
 }
 
 :root {
@@ -124,6 +128,14 @@ body,
 
 body {
   @apply font-sans text-body;
+}
+
+.site-wordmark-light {
+  display: var(--studio-wordmark-light);
+}
+
+.site-wordmark-dark {
+  display: var(--studio-wordmark-dark);
 }
 
 :focus-visible {

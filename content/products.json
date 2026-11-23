@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Workup",
+    "slug": "workup",
+    "oneLiner": "The freelance lead inbox that explains every match.",
+    "description": "Workup brings freelance and contract listings into one inbox and explains how each lead matches your skills and dealbreakers.",
+    "status": "coming_soon",
+    "order": 0,
+    "visible": true,
+    "isPlaceholder": false,
+    "features": [
+      "A combined freelance lead feed",
+      "Match explanations based on your preferences",
+      "A pipeline for tracking opportunities"
+    ]
+  },
+  {
+    "name": "Keelix",
+    "slug": "keelix",
+    "oneLiner": "Find what your builder left open.",
+    "status": "coming_soon",
+    "order": 1,
+    "visible": true,
+    "isPlaceholder": false
+  },
+  {
+    "name": "LeanLoop",
+    "slug": "leanloop",
+    "oneLiner": "Know what every successful task cost.",
+    "status": "coming_soon",
+    "order": 2,
+    "visible": true,
+    "isPlaceholder": false
+  }
+]
