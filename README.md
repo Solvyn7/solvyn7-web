@@ -2,7 +2,7 @@
 
 > A product studio. We build and own our products, and we help other teams ship theirs.
 
-**Status:** Phase 1B public website implemented for staging review. The private dashboard is Phase 1C.
+**Status:** Phase 1B public website approved on protected staging. The private dashboard is Phase 1C.
 **Last updated:** 2026-11-19
 
 ## 1. Overview

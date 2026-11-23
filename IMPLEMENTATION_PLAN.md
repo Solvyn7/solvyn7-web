@@ -36,14 +36,14 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 |---|---|---|
 | 0. Foundation and owner decisions | 5 | 20 |
 | 1A. Design | 11 | 12 |
-| 1B. Public website | 41 | 42 |
+| 1B. Public website | 42 | 42 |
 | 1C. Dashboard Phase 1 | 0 | 22 |
 | 1D. Launch readiness | 0 | 15 |
 | 2. Advanced operations | 0 | 21 |
 | 3. Content and growth | 0 | 11 |
 | Future | 0 | 7 |
 | Document maintenance | 0 | 5 |
-| **Overall** | **57** | **155 (37%)** |
+| **Overall** | **58** | **155 (37%)** |
 
 ---
 
@@ -98,6 +98,8 @@ Dependency: 0.5 done.
 
 ## Phase 1B. Public website (P1)
 
+**Completed on November 23, 2026.** Owner approved the protected staging preview (D-040). Hosted service activation follows D-039.
+
 Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 
 ### 1B-1. Setup
@@ -150,7 +152,7 @@ Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 - [x] 1B.39 AGENT Responsive browser checks at 360, 768, 1024, 1280, and 1536 CSS px.
 - [x] 1B.40 AGENT SEO check for titles, canonicals, structured data, sitemap exclusions, robots, and social image.
 - [x] 1B.41 AGENT Content audit and staging-only placeholder tracking.
-- [ ] 1B.42 OWNER Review staging site. Done when: change list logged.
+- [x] 1B.42 OWNER Approve protected staging. No changes requested. D-040.
 
 ---
 

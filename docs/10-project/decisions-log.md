@@ -44,6 +44,7 @@ Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended
 | D-037 | 2026-11-23 | Use Resend for form alerts, acknowledgments, and newsletter confirmation. Use Vercel Web Analytics after opt-in. Hosted activation depends on environment configuration. | Confirmed | Owner delegated provider choices |
 | D-038 | 2026-11-23 | Use pull requests and the existing CI on GitHub Free. Defer paid private-repository branch protection. Keep provisional prices on protected staging, unlinked and noindex, pending final pricing. | Confirmed | Owner delegated Phase 1B tradeoffs |
 | D-039 | 2026-11-23 | Use protected staging with local integration verification for Phase 1B. Hosted MongoDB, Resend, and analytics activation remain follow-up configuration. | Confirmed | Owner |
+| D-040 | 2026-11-23 | Approve the protected Phase 1B staging preview of commit 7c614c6. No changes requested. | Confirmed | Owner |
 
 ## Contradictions and resolutions
 - First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7 and Workup (D-022).
