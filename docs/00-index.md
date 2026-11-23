@@ -29,6 +29,7 @@ Status legend: **Confirmed**, **Recommended**, **Pending**, **Future**. Last upd
 | Business | 06-business/operations.md | Business operations and expansion |
 | Dashboard | 07-dashboard/requirements.md | Modules by phase |
 | Dashboard | 07-dashboard/functional-specs.md | Phase 1 functional specs |
+| Dashboard | 07-dashboard/setup.md | Dashboard environment, Owner invite, and provider setup |
 | Technical | 08-technical/architecture.md | Stack and structure |
 | Technical | 08-technical/data-models.md | Collections and fields |
 | Technical | 08-technical/integrations.md | Integrations and requirements |

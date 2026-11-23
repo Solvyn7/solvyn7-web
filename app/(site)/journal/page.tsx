@@ -7,6 +7,9 @@ import {
 } from "@/components/site/content-layout";
 import { isStaging } from "@/lib/public-content";
 import { createPageMetadata } from "@/lib/seo";
+import { readPublicPosts } from "@/lib/studio-content";
+
+export const revalidate = 60;
 
 export const metadata = createPageMetadata({
   title: "Studio Journal | SOLVYN7",
@@ -15,7 +18,8 @@ export const metadata = createPageMetadata({
   path: "/journal",
 });
 
-export default function JournalPage() {
+export default async function JournalPage() {
+  const posts = await readPublicPosts();
   return (
     <>
       <Section>
@@ -24,7 +28,25 @@ export default function JournalPage() {
         </Intro>
       </Section>
       <Section alternate>
-        {isStaging() ? (
+        {posts.length ? (
+          <div className="grid gap-8">
+            {posts.map((post) => (
+              <article key={post.slug}>
+                {post.category && (
+                  <p className="text-small text-muted">{post.category}</p>
+                )}
+                <h2 className="text-h2">
+                  <Link href={`/journal/${post.slug}`} className={textLink}>
+                    {post.title}
+                  </Link>
+                </h2>
+                {post.excerpt && (
+                  <p className="max-w-reading">{post.excerpt}</p>
+                )}
+              </article>
+            ))}
+          </div>
+        ) : isStaging() ? (
           <article>
             <DraftNotice>[DUMMY] Sample article</DraftNotice>
             <h2 className="mt-4 text-h2">

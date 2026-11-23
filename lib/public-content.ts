@@ -16,6 +16,7 @@ export const getPublicProducts = cache(async () => {
     ? await (async () => {
         await connectToDatabase();
         return Product.find({
+          deletedAt: { $exists: false },
           visible: true,
           status: { $in: ["coming_soon", "early_access", "live"] },
         })

@@ -1,6 +1,7 @@
 import { Intro, Section } from "@/components/site/content-layout";
 import { PublicForm } from "@/components/site/public-form";
 import { createPageMetadata } from "@/lib/seo";
+import { readOpenJobs } from "@/lib/studio-content";
 
 export const metadata = createPageMetadata({
   title: "Careers | SOLVYN7",
@@ -10,7 +11,9 @@ export const metadata = createPageMetadata({
   index: false,
 });
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const enabled = process.env.CAREERS_INTAKE_ENABLED === "1";
+  const jobs = enabled ? await readOpenJobs() : [];
   return (
     <>
       <Section>
@@ -19,10 +22,26 @@ export default function CareersPage() {
             We build and operate software products while helping other teams
             ship theirs.
           </p>
-          <p>No roles are posted right now.</p>
+          {jobs.length === 0 && <p>No roles are posted right now.</p>}
         </Intro>
       </Section>
-      {process.env.CAREERS_INTAKE_ENABLED === "1" && (
+      {jobs.length > 0 && (
+        <Section alternate>
+          <h2 className="mb-4 text-h2">Open roles</h2>
+          <ul className="grid gap-5">
+            {jobs.map((job) => (
+              <li key={job._id.toHexString()}>
+                <h3 className="text-h3">{job.title}</h3>
+                <p className="text-muted">
+                  {job.type} · {job.location}
+                </p>
+                <p className="whitespace-pre-wrap">{job.description}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      {enabled && (
         <Section alternate>
           <h2 className="mb-6 text-h2">Introduce yourself</h2>
           <PublicForm kind="careers" />

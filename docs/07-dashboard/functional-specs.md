@@ -3,7 +3,7 @@
 Status: Recommended. Cross-refs: [data models](../08-technical/data-models.md), [permissions](../08-technical/admin-permissions.md).
 
 ## 1. Auth
-- Email and password with secure hashing, or magic link (Pending choice). Two-factor authentication for Owner and Admin (Recommended).
+- Invite-only email and password using Better Auth. Owners and Admins must complete authenticator-app 2FA before dashboard access. See [dashboard setup](setup.md).
 - Session expiry, sign-out everywhere, rate-limited login, lockout after repeated failures.
 - No public registration. Owner invites admin users by email.
 
@@ -22,7 +22,7 @@ Status: Recommended. Cross-refs: [data models](../08-technical/data-models.md), 
 - Reorder products. Preview before publish.
 
 ## 4. Journal
-- Rich text or Markdown editor (Pending choice), slug, excerpt, cover image, category, tags, author, SEO fields, scheduled publish, draft preview link.
+- Markdown editor, slug, excerpt, cover image, category, tags, author, SEO fields, scheduled publication, and authenticated draft preview.
 - Versions: keep last 10 (Recommended).
 
 ## 5. Careers

@@ -2,9 +2,14 @@ import type { ReactNode } from "react";
 import { AnalyticsPreferences } from "@/components/site/analytics-preferences";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { readSiteMode } from "@/lib/studio-settings";
 
-export default function SiteLayout({ children }: { children: ReactNode }) {
-  const comingSoon = process.env.SITE_MODE === "coming_soon";
+export default async function SiteLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const comingSoon = (await readSiteMode()) === "coming_soon";
   return (
     <>
       <a

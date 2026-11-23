@@ -15,3 +15,4 @@ Every dummy item must appear here. Remove the row when real content replaces it.
 | P-009 | /journal | Sample posts | Layout only | Owner | Open |
 | P-010 | Logos | Standalone product logos | Studio wordmarks supplied. Product name and screenshot shown. | Owner | Open |
 | P-011 | /pricing | Provisional prices and timelines | Protected preview only. Production route stays unavailable. | Final prices and terms | Open |
+| P-012 | Dashboard demo seed | Sample journal announcement and Workup results block | Draft-only fixtures for local and protected preview review | Exclude demo records from launch data | Open |

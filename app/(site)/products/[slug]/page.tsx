@@ -10,6 +10,7 @@ import {
 import { ProductImage } from "@/components/site/product-showcase";
 import { getPublicProducts, isStaging } from "@/lib/public-content";
 import { createPageMetadata } from "@/lib/seo";
+import { readCaseStudy } from "@/lib/studio-content";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 60;
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = await getProduct(slug);
+  const publishedCase = await readCaseStudy(slug);
   return (
     <>
       <Section>
@@ -82,10 +84,13 @@ export default async function ProductPage({ params }: Props) {
           </ul>
         </Section>
       )}
-      {isStaging() && ["workup", "leanloop", "keelix"].includes(slug) && (
+      {(publishedCase ||
+        (isStaging() && ["workup", "leanloop", "keelix"].includes(slug))) && (
         <Section>
           <Link href={`/products/${slug}/case-study`} className={textLink}>
-            Read the draft case study
+            {publishedCase
+              ? "Read the case study"
+              : "Read the draft case study"}
           </Link>
         </Section>
       )}

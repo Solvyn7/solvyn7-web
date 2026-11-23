@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { newsletterEnabled } from "@/lib/newsletter-availability";
 import { NewsletterForm } from "./newsletter-form";
+import { readStudioSettings, socialChannels } from "@/lib/studio-settings";
 import { Wordmark } from "./wordmark";
 
 const groups = [
@@ -32,7 +33,20 @@ const groups = [
   },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { socialUrls } = await readStudioSettings();
+  const links = socialChannels.flatMap((channel) => {
+    const href = socialUrls?.[channel];
+    if (!href) return [];
+    try {
+      const url = new URL(href);
+      return url.protocol === "https:" && !url.username && !url.password
+        ? [{ channel, href: url.href }]
+        : [];
+    } catch {
+      return [];
+    }
+  });
   return (
     <footer className="section-alternate border-t border-border">
       <div className="mx-auto grid max-w-7xl gap-8 px-gutter py-10 md:grid-cols-[1fr_2fr]">
@@ -62,6 +76,18 @@ export function SiteFooter() {
             </div>
           ))}
         </nav>
+        {links.length > 0 && (
+          <nav
+            aria-label="Social"
+            className="flex flex-wrap gap-4 md:col-span-2"
+          >
+            {links.map(({ channel, href }) => (
+              <a key={channel} className="underline" href={href}>
+                {channel}
+              </a>
+            ))}
+          </nav>
+        )}
         {newsletterEnabled() && (
           <div className="md:col-span-2">
             <h2 className="mb-4 text-h4">Studio updates</h2>

@@ -37,13 +37,13 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 | 0. Foundation and owner decisions | 5 | 20 |
 | 1A. Design | 11 | 12 |
 | 1B. Public website | 42 | 42 |
-| 1C. Dashboard Phase 1 | 0 | 22 |
+| 1C. Dashboard Phase 1 | 21 | 22 |
 | 1D. Launch readiness | 0 | 15 |
 | 2. Advanced operations | 0 | 21 |
 | 3. Content and growth | 0 | 11 |
 | Future | 0 | 7 |
 | Document maintenance | 0 | 5 |
-| **Overall** | **58** | **155 (37%)** |
+| **Overall** | **79** | **155 (51%)** |
 
 ---
 
@@ -115,7 +115,7 @@ Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 - [x] 1B.8 AGENT Set up Vitest and Playwright.
 - [x] 1B.9 AGENT Set up preview deploys on Vercel. Verified Ready from the `setup/vercel-preview` Git branch.
 
-### 1B-2. Shared UI
+### 1B-2. Shared UI (Completed)
 - [x] 1B.10 AGENT Build base components in `components/ui/` (button, input, select, checkbox, badge, card, modal, toast, accordion, tabs).
 - [x] 1B.11 AGENT Build the public header, footer, skip link, mobile menu, and theme switch. Pricing stays unlinked. Careers placement is pending Q-012.
 - [x] 1B.12 AGENT Build SEO utilities: metadata helper, Open Graph and Twitter card, JSON-LD, sitemap, and robots. Canonical production origin is configured through `SITE_URL`.
@@ -123,7 +123,7 @@ Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 - [x] 1B.14 AGENT Resend submission notifications and acknowledgments. Hosted activation deferred (D-039).
 - [x] 1B.15 AGENT Vercel Web Analytics wrapper with explicit opt-in and optional supported-plan CTA tracking.
 
-### 1B-3. Pages (build in this order)
+### 1B-3. Public pages (Completed)
 - [x] 1B.16 AGENT Home with studio introduction, product showcase, services, process, values, and project actions.
 - [x] 1B.17 AGENT Products directory with approved screenshots and published data.
 - [x] 1B.18 AGENT Product detail template and seeded Workup copy. Early-access destinations appear when supplied (Q-008).
@@ -144,7 +144,7 @@ Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 - [x] 1B.33 AGENT Newsletter double opt-in and unsubscribe. Verified locally against MongoDB with mocked Resend delivery (D-039).
 - [x] 1B.34 AGENT Optional-analytics consent banner with rejection and withdrawal controls.
 
-### 1B-4. Quality
+### 1B-4. Quality and staging review (Completed)
 - [x] 1B.35 AGENT Form validation and MongoDB integration tests, with existing role-validation coverage. Dashboard permission tests are tracked in 1C.3.
 - [x] 1B.36 AGENT End-to-end project and contact submissions, newsletter confirmation, 404, and Coming Soon redirect.
 - [x] 1B.37 AGENT Automated accessibility and manual keyboard checks on representative public flows.
@@ -160,28 +160,28 @@ Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 
 Dependency: 1B.7 done. Docs: `docs/07-dashboard/requirements.md`, `functional-specs.md`, `admin-permissions.md`.
 
-- [ ] 1C.1 AGENT Auth: sign in, sessions, invite flow, no public sign-up. BLOCKED(Q-016 if method undecided).
-- [ ] 1C.2 AGENT 2FA for Owner and Admin.
-- [ ] 1C.3 AGENT Role and permission middleware with server-side checks. Test the matrix.
-- [ ] 1C.4 AGENT Admin layout, navigation, empty, loading and error states.
-- [ ] 1C.5 AGENT Activity log service and viewer.
-- [ ] 1C.6 AGENT Inquiries module: list, filters, detail, status, notes, assign, export CSV.
-- [ ] 1C.7 AGENT Inquiry notifications to owner by email. BLOCKED(Q-018).
-- [ ] 1C.8 AGENT Products module with draft and publish, status vocabulary, placeholder flags.
-- [ ] 1C.9 AGENT Case study blocks editor with placeholder flag.
-- [ ] 1C.10 AGENT Publish warning when placeholder content is public.
-- [ ] 1C.11 AGENT Journal module: editor, slug, SEO fields, schedule, preview, versions.
-- [ ] 1C.12 AGENT Careers module: roles and applications, safe file upload.
-- [ ] 1C.13 AGENT Newsletter subscribers module and provider sync. BLOCKED(Q-018).
-- [ ] 1C.14 AGENT Media library with storage provider and alt text. BLOCKED(Q-016 for storage).
-- [ ] 1C.15 AGENT Settings module: site mode, contact details, socials, SEO defaults, legal dates.
-- [ ] 1C.16 AGENT Analytics summary link-outs or embed. BLOCKED(Q-019).
-- [ ] 1C.17 AGENT CSV export for core collections (backup minimum).
-- [ ] 1C.18 AGENT Seed script: owner user, three products, flagged dummy content.
-- [ ] 1C.19 AGENT Wire public pages to dashboard data with cache revalidation.
-- [ ] 1C.20 AGENT Tests per module: validation, permissions, audit log, states.
-- [ ] 1C.21 AGENT Security pass: headers, rate limits, upload tests, dependency audit. Docs: `security-privacy.md`.
-- [ ] 1C.22 OWNER Review dashboard on staging. Done when: change list logged.
+- [x] 1C.1 AGENT Invite-only Better Auth sign-in, revocable database sessions, and expiring invitations. No public registration.
+- [x] 1C.2 AGENT Authenticator enrollment required for Owner and Admin, with one-use backup codes.
+- [x] 1C.3 AGENT Server-side role and record checks for dashboard pages, mutations, exports, and downloads.
+- [x] 1C.4 AGENT Responsive admin shell, permission-aware navigation, and loading, empty, and error states.
+- [x] 1C.5 AGENT Transactional activity log and restricted viewer.
+- [x] 1C.6 AGENT Inquiry search, filters, detail, status, notes, assignment, reply links, archive, and CSV.
+- [x] 1C.7 AGENT Owner email notifications through the Resend adapter, verified with mocked delivery.
+- [x] 1C.8 AGENT Product editing, public status vocabulary, ordering, draft previews, and publication controls.
+- [x] 1C.9 AGENT Case-study block editor with per-block placeholder flags.
+- [x] 1C.10 AGENT Server-enforced acknowledgment before publishing flagged records. Unapproved copy is withheld publicly.
+- [x] 1C.11 AGENT Journal Markdown editor, slugs, SEO, cover media, scheduling, authenticated previews, and ten versions.
+- [x] 1C.12 AGENT Careers role and application tools with restricted attachments. Public intake stays disabled by default.
+- [x] 1C.13 AGENT Newsletter subscriber list, CSV, Resend contact sync, and signed opt-out webhook. Hosted activation deferred.
+- [x] 1C.14 AGENT Media library, required alt text, private Vercel Blob, and authorized downloads. Hosted storage activation deferred.
+- [x] 1C.15 AGENT Settings for site mode, public contact and social links, SEO defaults, analytics reference, and legal dates.
+- [x] 1C.16 AGENT Permission-aware link to Vercel Web Analytics.
+- [x] 1C.17 AGENT Streamed, formula-safe CSV export of core records.
+- [x] 1C.18 AGENT Owner invitation bootstrap, product seed, and flagged dashboard demo drafts.
+- [x] 1C.19 AGENT Public product, journal, case-study, Careers, site settings, and sitemap integration with revalidation.
+- [x] 1C.20 AGENT Local unit, MongoDB integration, and authenticated browser tests.
+- [x] 1C.21 AGENT Verified private response headers, login lockout, upload validation, and dependency audit.
+- [ ] 1C.22 OWNER Review protected staging and authenticated local evidence. Done when: approval or requested changes recorded.
 
 ---
 

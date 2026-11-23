@@ -30,3 +30,4 @@ Batch 3 topics are marked B3. Owner answers by ID.
 | Q-024 | Public-site visual direction approved (Closed, D-031). | Design direction | Owner |
 | Q-025 | Approve the completed Phase 1 design package, including public wireframes, component states, dashboard screens, and design accessibility review. | Phase 1 design sign-off (1A.11) | Owner |
 | Q-026 | Configure the hosted MongoDB/Resend settings and verified sending domain. Confirm the canonical `SITE_URL` and enable Web Analytics in the Vercel project. | Live inquiry capture, email and newsletter verification, production indexing | Owner |
+| Q-027 | Configure the dashboard Preview environment and bootstrap the Owner using the supplied address, or review the locally verified dashboard before hosted activation. | Dashboard access and Phase 1C staging review | Owner |

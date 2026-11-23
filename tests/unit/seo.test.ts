@@ -30,7 +30,7 @@ it("uses the configured origin and lists only selected indexable public pages", 
   expect(urls).toContain("https://studio.example/");
   expect(urls).toContain("https://studio.example/products/workup");
   expect(urls).not.toContain("https://studio.example/pricing");
-  expect(robots()).toMatchObject({
+  expect(await robots()).toMatchObject({
     sitemap: "https://studio.example/sitemap.xml",
   });
   expect(createPageMetadata({ ...page, index: false }).robots).toEqual({
@@ -42,7 +42,7 @@ it("uses the configured origin and lists only selected indexable public pages", 
 it("suppresses indexing for previews and omits canonical metadata without a configured origin", async () => {
   vi.stubEnv("SITE_URL", "https://studio.example");
   vi.stubEnv("VERCEL_ENV", "preview");
-  expect(robots()).toEqual({ rules: { userAgent: "*", disallow: "/" } });
+  expect(await robots()).toEqual({ rules: { userAgent: "*", disallow: "/" } });
   expect(await sitemap()).toEqual([]);
   expect(createPageMetadata(page).robots).toEqual({
     index: false,

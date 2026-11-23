@@ -2,7 +2,7 @@
 
 > A product studio. We build and own our products, and we help other teams ship theirs.
 
-**Status:** Phase 1B public website approved on protected staging. The private dashboard is Phase 1C.
+**Status:** Phase 1B public website approved on protected staging. The Phase 1C dashboard is ready for review with local integration evidence.
 **Last updated:** 2026-11-19
 
 ## 1. Overview
@@ -79,6 +79,8 @@ Run `npm run seed:products` to add the three initial product records to the conf
 Use `SITE_MODE=coming_soon` to show the holding page. This keeps legal routes and newsletter confirmation links reachable. Careers is direct-URL only and intake is off by default.
 
 For GitHub branch rules and Vercel previews, see [deployment and maintenance](docs/09-delivery/deployment-maintenance.md).
+
+For the private `/admin` dashboard, see [dashboard setup](docs/07-dashboard/setup.md).
 
 ## 7. Development guidelines
 

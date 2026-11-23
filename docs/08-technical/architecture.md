@@ -9,7 +9,7 @@ Status: **Recommended**, pending owner approval. Chosen to match the owner's MER
 | Framework | Next.js (App Router), TypeScript strict | Public site and admin in one app |
 | Styling | Tailwind CSS with design tokens | Shared tokens are in `app/globals.css`. The `section-alternate` class applies the opposite palette to a major section. |
 | Database | MongoDB Atlas with Mongoose | Alternative: Postgres. Pending |
-| Auth | Auth.js (credentials or email link) | 2FA via additional setup |
+| Auth | Better Auth, invite-only email and password | MongoDB sessions with mandatory authenticator-app 2FA for Owner and Admin (D-041) |
 | Validation | Zod | Shared client and server schemas |
 | Email | Transactional provider (Resend, Postmark or similar) | Domain DNS required |
 | Storage | Object storage for media (Vercel Blob, Cloudflare R2 or S3) | Verify cost |

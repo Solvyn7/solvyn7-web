@@ -3,10 +3,11 @@ import { afterEach, expect, it, vi } from "vitest";
 import { proxy } from "../../proxy";
 
 afterEach(() => vi.unstubAllEnvs());
+vi.mock("server-only", () => ({}));
 
-it("redirects the public site to the holding page in Coming Soon mode", () => {
+it("redirects the public site to the holding page in Coming Soon mode", async () => {
   vi.stubEnv("SITE_MODE", "coming_soon");
-  const response = proxy(
+  const response = await proxy(
     new NextRequest("https://studio.example/products?ref=example"),
   );
   expect(response.status).toBe(307);
@@ -15,8 +16,8 @@ it("redirects the public site to the holding page in Coming Soon mode", () => {
   );
 });
 
-it("lets public content through in live mode", () => {
+it("lets public content through in live mode", async () => {
   vi.stubEnv("SITE_MODE", "live");
-  const response = proxy(new NextRequest("https://studio.example/"));
+  const response = await proxy(new NextRequest("https://studio.example/"));
   expect(response.headers.get("x-middleware-next")).toBe("1");
 });

@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { readSiteMode } from "@/lib/studio-settings";
 
-export function proxy(request: NextRequest) {
-  if (process.env.SITE_MODE !== "coming_soon") return NextResponse.next();
+export async function proxy(request: NextRequest) {
+  if ((await readSiteMode()) !== "coming_soon") return NextResponse.next();
 
   const destination = request.nextUrl.clone();
   destination.pathname = "/coming-soon";
