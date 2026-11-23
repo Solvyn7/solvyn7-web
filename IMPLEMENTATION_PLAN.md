@@ -37,13 +37,13 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 | 0. Foundation and owner decisions | 5 | 20 |
 | 1A. Design | 11 | 12 |
 | 1B. Public website | 42 | 42 |
-| 1C. Dashboard Phase 1 | 21 | 22 |
+| 1C. Dashboard Phase 1 | 22 | 22 |
 | 1D. Launch readiness | 0 | 15 |
 | 2. Advanced operations | 0 | 21 |
 | 3. Content and growth | 0 | 11 |
 | Future | 0 | 7 |
 | Document maintenance | 0 | 5 |
-| **Overall** | **79** | **155 (51%)** |
+| **Overall** | **80** | **155 (52%)** |
 
 ---
 
@@ -156,7 +156,7 @@ Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 
 ---
 
-## Phase 1C. Dashboard Phase 1 (P1)
+## Phase 1C. Dashboard Phase 1 (P1) [Completed]
 
 Dependency: 1B.7 done. Docs: `docs/07-dashboard/requirements.md`, `functional-specs.md`, `admin-permissions.md`.
 
@@ -181,7 +181,7 @@ Dependency: 1B.7 done. Docs: `docs/07-dashboard/requirements.md`, `functional-sp
 - [x] 1C.19 AGENT Public product, journal, case-study, Careers, site settings, and sitemap integration with revalidation.
 - [x] 1C.20 AGENT Local unit, MongoDB integration, and authenticated browser tests.
 - [x] 1C.21 AGENT Verified private response headers, login lockout, upload validation, and dependency audit.
-- [ ] 1C.22 OWNER Review protected staging and authenticated local evidence. Done when: approval or requested changes recorded.
+- [x] 1C.22 OWNER Review protected staging and authenticated local evidence. Done when: approval or requested changes recorded. Approved November 24, 2026 (D-042).
 
 ---
 

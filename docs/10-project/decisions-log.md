@@ -46,6 +46,7 @@ Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended
 | D-039 | 2026-11-23 | Use protected staging with local integration verification for Phase 1B. Hosted MongoDB, Resend, and analytics activation remain follow-up configuration. | Confirmed | Owner |
 | D-040 | 2026-11-23 | Approve the protected Phase 1B staging preview of commit 7c614c6. No changes requested. | Confirmed | Owner |
 | D-041 | 2026-11-24 | Implement the private dashboard using invite-only Better Auth with mandatory Owner/Admin authenticator enrollment, MongoDB transactions for records and activity, private Vercel Blob, and Resend contact sync. Use a protected preview and local integration checks pending hosted credentials. | Confirmed | Owner approved the verification approach. Implementation choices follow the existing dashboard requirements. |
+| D-042 | 2026-11-24 | Approve Phase 1C based on the protected Vercel preview and authenticated local verification. | Confirmed | Owner approved 1C.22. Hosted activation remains tracked in Q-027. |
 
 ## Contradictions and resolutions
 - First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7 and Workup (D-022).
