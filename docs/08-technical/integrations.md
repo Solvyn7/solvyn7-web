@@ -1,5 +1,12 @@
 # Integrations and Automation
 
+## Phase 1B providers
+
+- **Resend.** The server sends plain-text inquiry acknowledgments, optional team notifications, and newsletter confirmations using the Email API. Set `RESEND_API_KEY`, a verified-domain `MAIL_FROM`, and `INQUIRY_NOTIFICATION_EMAIL` in Vercel. Verify domain DNS and sending limits before activating. Newsletter subscribers and consent states are kept in MongoDB.
+- **Vercel Web Analytics.** Enable Web Analytics on the relevant Vercel project, then set `ENABLE_WEB_ANALYTICS=1` for the intended environment and redeploy. The client loads analytics after opt-in, lets visitors withdraw consent, strips query strings, and excludes newsletter confirmation and unsubscribe pages. Set `ENABLE_WEB_ANALYTICS_CUSTOM_EVENTS=1` on a [plan that supports custom events](https://vercel.com/docs/analytics/custom-events) to track the homepage's key actions.
+
+Provider requirements and current limits are available in the [Resend verified domain guide](https://resend.com/docs/dashboard/domains/introduction), [Resend pricing](https://resend.com/pricing), and [Vercel Web Analytics quickstart](https://vercel.com/docs/analytics/quickstart).
+
 Rule: never assume an integration is free, open or approved. Each row lists what to verify. Facts here describe typical requirements. Confirm against the provider's current documentation before building.
 
 Type: **Native**, **Integration** (account, maybe paid), **API** (credentials, approval, quotas or paid tier possible).

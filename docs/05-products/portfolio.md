@@ -17,14 +17,14 @@ Descriptions below are working descriptions. The owner confirms or edits each be
 
 ## 2. LeanLoop
 - Status: Coming soon, early access (Confirmed).
-- Working description (Pending owner approval): an AI efficiency and agent optimization platform for developers and companies. Guiding idea: optimize cost per successful task, not cost per token.
+- Confirmed public tagline: “Know what every successful task cost.”
 - Audience: developers and companies running AI agents.
 - Confirmed development status: building. Domain undecided.
 - Features, screenshots, pricing: dummy until supplied.
 
 ## 3. Keelix
 - Status: Coming soon, early access (Confirmed).
-- Working description (Pending owner approval): AI security for apps built with AI builders and coding agents.
+- Confirmed public tagline: “Find what your builder left open.”
 - Audience: builders shipping AI-generated apps.
 - Confirmed development status: building. Domain undecided.
 - Features, screenshots, pricing: dummy until supplied.

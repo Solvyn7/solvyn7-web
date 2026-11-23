@@ -2,7 +2,7 @@
 
 > A product studio. We build and own our products, and we help other teams ship theirs.
 
-**Status:** Initial project scaffold. Public pages and dashboard features are planned.
+**Status:** Phase 1B public website implemented for staging review. The private dashboard is Phase 1C.
 **Last updated:** 2026-11-19
 
 ## 1. Overview
@@ -73,6 +73,10 @@ npm run test:e2e
 ```
 
 Copy `.env.example` to `.env.local` and set `MONGODB_URI` for database-backed functionality. The starter page builds without a database. To exercise the database connection, set `MONGODB_URI` in the test process environment and run `npm test`. The integration test pings the configured database and leaves its data untouched.
+
+Run `npm run seed:products` to add the three initial product records to the configured database. Existing records are preserved. Set a separate random `FORM_RATE_LIMIT_SECRET` to enable public form persistence. Newsletter confirmation also requires a canonical origin and configured Resend sender. See [Phase 1B integrations](docs/08-technical/integrations.md#phase-1b-providers) for the Vercel settings.
+
+Use `SITE_MODE=coming_soon` to show the holding page. This keeps legal routes and newsletter confirmation links reachable. Careers is direct-URL only and intake is off by default.
 
 For GitHub branch rules and Vercel previews, see [deployment and maintenance](docs/09-delivery/deployment-maintenance.md).
 

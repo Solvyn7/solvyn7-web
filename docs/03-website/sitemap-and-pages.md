@@ -30,6 +30,7 @@ Dummy content on any page must carry the placeholder flag. See [placeholder regi
 
 - Header: logo, Products, Services, Process, About, Journal, Contact, primary CTA "Start a project". Pricing is never in the header.
 - Footer: products with endorsement line, company links, legal links, social links, newsletter form. Careers placement is Pending (Recommended: footer only).
+- The shared shell lives in `app/(site)/layout.tsx`. Careers stays direct-URL only with intake disabled by default (D-036). The footer shows newsletter signup when configured.
 - Every page: one H1, meta title and description, canonical URL, Open Graph image, skip link, keyboard focus states.
 - Forms: server validation, spam protection, success and error states, consent text, no data stored without purpose.
 - Performance and accessibility targets: see [testing](../09-delivery/testing-quality.md).

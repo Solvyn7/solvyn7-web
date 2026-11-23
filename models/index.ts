@@ -58,6 +58,8 @@ export const inquirySchema = new Schema(
     service: String,
     budgetRange: String,
     timeline: String,
+    topic: String,
+    links: [String],
     message: { type: String, required: true },
     sourcePage: String,
     status: {
@@ -100,6 +102,9 @@ const subscriberSchema = new Schema(
     source: String,
     consent: { text: String, at: Date },
     providerId: String,
+    confirmationDigest: String,
+    confirmationExpiresAt: Date,
+    unsubscribeDigest: String,
   },
   options,
 );

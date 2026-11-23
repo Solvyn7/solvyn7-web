@@ -7,8 +7,8 @@ Local, preview per pull request, production. Production deploys from `main` afte
 
 ### GitHub and Vercel setup
 
-1. Use the private [Solvyn7/solvyn7-web](https://github.com/Solvyn7/solvyn7-web) repository. The owner chose no open-source license. Protect `main` with pull requests, the GitHub Actions `verify` status check, and blocked force pushes and branch deletion.
-2. Connect that repository to the owner-selected Vercel project under a plan that permits business use. Set `main` as its production branch. The checked-in `vercel.json` sets the framework and build commands.
+1. Use the private [Solvyn7/solvyn7-web](https://github.com/Solvyn7/solvyn7-web) repository. The owner chose no open-source license. Use pull requests into `main`, wait for the GitHub Actions `verify` check, and avoid force pushes or deleting the branch. Hosted enforcement is deferred on GitHub Free (D-038).
+2. The GitHub repository is linked to [Vercel project solvyn7-web](https://vercel.com/adils-projects-039c0548/solvyn7-web) with `main` as its production branch. The checked-in `vercel.json` sets the framework and build commands.
 3. Set Preview and Production environment variables separately. Use a dedicated preview MongoDB database and limited credentials when database-backed routes are ready.
 4. Verify through a pull request that GitHub reports the check and Vercel provides a preview URL. Open that URL and confirm the expected commit and starter page.
 
