@@ -1,6 +1,6 @@
 # SOLVYN7 Implementation Plan
 
-Last updated: 2026-11-20
+Last updated: 2026-11-24
 Audience: AI agents (primary), the owner (progress tracking).
 Source of truth for scope: `docs/`. This file is the source of truth for order and progress.
 
@@ -35,15 +35,15 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 | Phase | Done | Total |
 |---|---|---|
 | 0. Foundation and owner decisions | 5 | 20 |
-| 1A. Design | 11 | 12 |
+| 1A. Design | 12 | 12 |
 | 1B. Public website | 42 | 42 |
 | 1C. Dashboard Phase 1 | 22 | 22 |
-| 1D. Launch readiness | 0 | 15 |
+| 1D. Launch readiness | 2 | 15 |
 | 2. Advanced operations | 0 | 21 |
 | 3. Content and growth | 0 | 11 |
 | Future | 0 | 7 |
 | Document maintenance | 0 | 5 |
-| **Overall** | **80** | **155 (52%)** |
+| **Overall** | **83** | **155 (54%)** |
 
 ---
 
@@ -77,7 +77,7 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 
 ---
 
-## Phase 1A. Design (P1)
+## Phase 1A. Design (P1) [Completed]
 
 Dependency: 0.5 done.
 
@@ -92,7 +92,7 @@ Dependency: 0.5 done.
 - [x] 1A.8 AGENT Define component states in [design-system.md](docs/04-design/design-system.md#4-component-inventory-recommended).
 - [x] 1A.9 AGENT Design Phase 1 admin screens and tables in [dashboard-layout.md](docs/04-design/dashboard-layout.md).
 - [x] 1A.10 AGENT Review contrast, keyboard focus, reflow, and motion in [accessibility-review.md](docs/04-design/accessibility-review.md).
-- [ ] 1A.11 OWNER Sign off on the completed Phase 1 design package. Q-025. Done when: decisions log row added.
+- [x] 1A.11 OWNER Sign off on the completed Phase 1 design package. Q-025 closed by owner approval on 2026-11-24 (D-045).
 
 ---
 
@@ -187,21 +187,23 @@ Dependency: 1B.7 done. Docs: `docs/07-dashboard/requirements.md`, `functional-sp
 
 ## Phase 1D. Launch readiness (P1)
 
-- [ ] 1D.1 OWNER Legal pages reviewed by a qualified lawyer. Docs: `legal-requirements.md`.
-- [ ] 1D.2 AGENT Replace legal drafts with approved text. Remove draft markers.
+See [manual setup](MANUAL_SETUP.md) and [deployment](DEPLOYMENT.md) for launch prerequisites, service configuration, release, and recovery.
+
+- [ ] 1D.1 OWNER Legal pages reviewed by a qualified lawyer. Docs: `legal-requirements.md`. Approved legal copy unavailable (D-043).
+- [ ] 1D.2 AGENT Replace legal drafts with approved text. Remove draft markers after legal sign-off.
 - [ ] 1D.3 OWNER Final price numbers approved and loaded.
 - [ ] 1D.4 BOTH Resolve every Open row in `placeholder-register.md` or record an owner override.
-- [ ] 1D.5 AGENT Verify product statuses and early access links.
-- [ ] 1D.6 AGENT Production environment: database, keys, domain, DNS, SPF, DKIM, DMARC. Docs: `deployment-maintenance.md`.
-- [ ] 1D.7 AGENT Search Console verified, sitemap submitted, analytics live.
+- [x] 1D.5 AGENT Verify all three products are Coming soon with no early-access calls to action (D-044). Verified on the local production build on 2026-11-24.
+- [ ] 1D.6 AGENT Production environment: database, keys, domain, DNS, SPF, DKIM, DMARC. Docs: `deployment-maintenance.md` and `DEPLOYMENT.md`. Pending domain purchase and production credentials.
+- [ ] 1D.7 AGENT Search Console verified, sitemap submitted, analytics live. Pending the production domain and Vercel analytics activation.
 - [ ] 1D.8 AGENT Uptime and error monitoring live. BLOCKED(provider choice).
-- [ ] 1D.9 AGENT Backups configured and a restore tested.
-- [ ] 1D.10 AGENT Pricing page check: unlinked, noindex, not in sitemap.
-- [ ] 1D.11 AGENT Final QA run: tests, accessibility, performance, content audit.
+- [ ] 1D.9 AGENT Backups configured and a restore tested. Pending production MongoDB and Blob storage.
+- [x] 1D.10 AGENT Pricing page check: unlinked, noindex, not in sitemap. Verified 2026-11-24 with local staging-mode HTTP checks, production-build browser tests, and the indexable sitemap unit test.
+- [ ] 1D.11 AGENT Final QA run: tests, accessibility, performance, content audit. [Local preflight passed](docs/09-delivery/testing-quality.md#8-phase-1d-local-preflight). Recheck with approved content and configured hosted services before release.
 - [ ] 1D.12 OWNER Go or no-go decision. Logged.
 - [ ] 1D.13 AGENT Production release and smoke test.
 - [ ] 1D.14 OWNER Publish launch post in Journal and share on social.
-- [ ] 1D.15 AGENT Update docs to reflect what shipped. Update README setup section with real commands.
+- [ ] 1D.15 AGENT Update docs to reflect what shipped. README setup and handoff guides are ready. Production release record is pending 1D.13.
 
 ---
 

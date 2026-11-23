@@ -83,12 +83,33 @@ export default async function ArticlePage({ params }: ArticleProps) {
         </Link>
         <Intro title="What we’re building at SOLVYN7">
           <DraftNotice>[DUMMY] Sample article</DraftNotice>
-          <p>Announcements · SOLVYN7 · 1 min read</p>
+          <p>Studio notes · SOLVYN7</p>
         </Intro>
-        <p className="mt-6">
-          The studio is building Workup, Keelix, and LeanLoop. We’ll share
-          details about each product as it gets ready for release.
-        </p>
+        <div className="mt-6 grid gap-5">
+          <p>
+            We start with a decision people already make, then ask what
+            information would make it easier. That gives us a concrete way to
+            judge whether an idea deserves to become a product.
+          </p>
+          <h2 className="font-display text-h3">Three different decisions</h2>
+          <p>
+            Workup asks whether a freelance opportunity is worth pursuing.
+            Keelix looks at what a build may have left exposed. LeanLoop asks
+            what it took to complete a successful task. Each has a different
+            audience and a different set of constraints.
+          </p>
+          <h2 className="font-display text-h3">
+            What makes an update worth sharing
+          </h2>
+          <p>
+            We want each journal entry to be specific about what changed and
+            why. A useful update might walk through a workflow, explain a choice
+            we made, or show a question we’re still working through.
+          </p>
+          <Link href="/products" className={textLink}>
+            Explore the products
+          </Link>
+        </div>
       </article>
     </Section>
   );

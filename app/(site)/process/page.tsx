@@ -11,16 +11,19 @@ export const metadata = createPageMetadata({
 const steps = [
   [
     "Discover",
-    "Discuss goals, users, constraints, and what a successful result looks like.",
+    "Walk through the current workflow and identify the outcome that matters most. We agree on deliverables, constraints, and what belongs outside the first release.",
   ],
   [
     "Design",
-    "Map the key flows and review the interface before implementation.",
+    "Map the key screens and decisions. Use a prototype or design review to work through the details before implementation.",
   ],
-  ["Build", "Develop the agreed scope and review working software together."],
+  [
+    "Build",
+    "Develop the agreed scope and review working software together. Raise scope changes as decisions while there’s still time to make them.",
+  ],
   [
     "Launch",
-    "Verify the release, prepare the handoff, and put it in front of users.",
+    "Check the release against the agreed flows and prepare the handoff. Document what someone needs to operate the product once it’s live.",
   ],
   [
     "Grow",
@@ -41,9 +44,9 @@ export default function ProcessPage() {
       </Section>
       <Section alternate>
         <h2 className="mb-6 text-h2">Project stages</h2>
-        <ol className="grid max-w-reading gap-5">
+        <ol className="grid gap-5 lg:grid-cols-2">
           {steps.map(([title, text], index) => (
-            <li key={title}>
+            <li key={title} className="border-t border-border pt-4">
               <h3 className="text-h4">
                 {index + 1}. {title}
               </h3>

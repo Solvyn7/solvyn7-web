@@ -1,11 +1,11 @@
 # Product Portfolio
 
-Confirmed: three products, none launched. The site shows "Coming soon" with early access. Product pages use dummy data where real data is missing. Every dummy value is flagged. See [placeholder register](../10-project/placeholder-register.md).
+Confirmed: three products, none launched. The site shows "Coming soon" without early-access links at launch (D-044). Product pages use dummy data where real data is missing. Every dummy value is flagged. See [placeholder register](../10-project/placeholder-register.md).
 
 Descriptions below are working descriptions. The owner confirms or edits each before publishing.
 
 ## 1. Workup
-- Status: Coming soon, early access (Confirmed). Demo: https://workup123.vercel.app/
+- Status: Coming soon (Confirmed). Demo: https://workup123.vercel.app/
 - One line (from the product site): the freelance lead inbox that explains every match.
 - What it does (from the demo site): brings freelance and contract listings from several sources into one feed, scores each against your skills and dealbreakers, shows why each matched, sends alerts, tracks a pipeline and drafts proposals from your own portfolio.
 - Sources named on the demo: Hacker News, Himalayas, Remote OK, Upwork through its official API (setup required). Freelancer.com off by default.
@@ -13,17 +13,17 @@ Descriptions below are working descriptions. The owner confirms or edits each be
 - Other facts on the demo: Chrome extension, desktop app marked beta, mobile app marked soon.
 - Audience: freelancers, indie developers, small agencies.
 - Confirmed development status: nearly built, prelaunch. Intended domain: `useworkup.com`. Registration ownership is Pending.
-- Fact check required: the demo site is live and accepts sign-up while the plan says not launched. Pending: confirm what the early access offer is.
+- The demo is separate from the SOLVYN7 launch. The SOLVYN7 product page has no early-access link.
 
 ## 2. LeanLoop
-- Status: Coming soon, early access (Confirmed).
+- Status: Coming soon (Confirmed).
 - Confirmed public tagline: “Know what every successful task cost.”
 - Audience: developers and companies running AI agents.
 - Confirmed development status: building. Domain undecided.
 - Features, screenshots, pricing: dummy until supplied.
 
 ## 3. Keelix
-- Status: Coming soon, early access (Confirmed).
+- Status: Coming soon (Confirmed).
 - Confirmed public tagline: “Find what your builder left open.”
 - Audience: builders shipping AI-generated apps.
 - Confirmed development status: building. Domain undecided.

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { newsletterEnabled } from "@/lib/newsletter-availability";
 import { NewsletterForm } from "./newsletter-form";
 import { readStudioSettings, socialChannels } from "@/lib/studio-settings";
-import { Wordmark } from "./wordmark";
+import { StudioMark, Wordmark } from "./wordmark";
 
 const groups = [
   {
@@ -50,7 +50,16 @@ export async function SiteFooter() {
   return (
     <footer className="section-alternate border-t border-border">
       <div className="mx-auto grid max-w-7xl gap-8 px-gutter py-10 md:grid-cols-[1fr_2fr]">
-        <Wordmark />
+        <div>
+          <div className="flex items-center gap-2">
+            <StudioMark />
+            <Wordmark />
+          </div>
+          <p className="mt-4 max-w-xs text-small text-muted">
+            An independent product studio building its own software and working
+            with teams on fixed-scope projects.
+          </p>
+        </div>
         <nav
           aria-label="Footer"
           className="grid grid-cols-2 gap-6 sm:grid-cols-3"

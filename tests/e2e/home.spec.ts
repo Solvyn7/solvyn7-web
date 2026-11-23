@@ -6,7 +6,7 @@ test("the homepage presents the studio and its product and service paths", async
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
-      name: "We build products. Then we build yours.",
+      name: /We build software that makes hard work clearer/,
     }),
   ).toBeVisible();
   await expect(
@@ -24,9 +24,29 @@ test("the public shell offers a skip link and keeps pricing and careers unlinked
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
+  const navigation = page.getByRole("navigation", {
+    name: "Work",
+    exact: true,
+  });
   await expect(
-    page.getByRole("navigation", { name: "Primary" }).getByRole("link"),
-  ).toHaveCount(6);
+    navigation.getByRole("link", { name: "Products" }),
+  ).toBeVisible();
+  const portfolio = navigation
+    .locator("summary")
+    .filter({ hasText: /^Portfolio/ });
+  await portfolio.click();
+  await expect(
+    navigation.getByRole("link", { name: "Workup" }),
+  ).toHaveAttribute("href", "/products/workup");
+  await page.keyboard.press("Escape");
+  await expect(navigation.getByRole("link", { name: "Workup" })).toBeHidden();
+  await expect(portfolio).toBeFocused();
+  await expect(
+    page
+      .getByRole("navigation", { name: "Studio shortcuts" })
+      .locator("summary")
+      .filter({ hasText: /^Preview/ }),
+  ).toHaveCount(0);
   await expect(
     page
       .getByRole("navigation", { name: "Footer" })
@@ -45,11 +65,11 @@ test("the mobile menu closes on Escape and restores focus", async ({
   expect(await page.locator("html").evaluate((root) => root.scrollWidth)).toBe(
     320,
   );
-  const menu = page.locator("header summary");
-  await expect(page.getByRole("navigation", { name: "Primary" })).toBeHidden();
+  const menu = page.getByRole("button", { name: "Open menu" });
+  const navigation = page.getByRole("navigation", { name: "Site menu" });
+  await expect(navigation).toBeHidden();
   await menu.focus();
   await page.keyboard.press("Enter");
-  const navigation = page.getByRole("navigation", { name: "Primary" });
   await expect(
     navigation.getByRole("link", { name: "Start a project" }),
   ).toHaveAttribute("href", "/start");
@@ -57,21 +77,57 @@ test("the mobile menu closes on Escape and restores focus", async ({
   await page.keyboard.press("Escape");
   await expect(navigation).toBeHidden();
   await expect(menu).toBeFocused();
+  await menu.click();
+  await page.mouse.click(2, 2);
+  await expect(navigation).toBeHidden();
+  await expect(menu).toBeFocused();
 });
 
 test("the theme switch persists the selected palette", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
   const theme = page.getByRole("button", { name: "Dark mode" });
   await expect(theme).toHaveAttribute("aria-pressed", "false");
   await theme.click();
   await expect(theme).toHaveAttribute("aria-pressed", "true");
   await page.reload();
+  await page.getByRole("button", { name: "Open menu" }).click();
   await expect(theme).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("banner")).toHaveCSS(
     "color",
     "rgb(255, 255, 255)",
   );
+  await page.getByRole("button", { name: "System theme" }).click();
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgb(255, 255, 255)",
+  );
+});
+
+test("site search suggests topics and finds public products from another page", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const trigger = page.getByRole("button", { name: "Search site" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Search SOLVYN7" });
+  const search = dialog.getByRole("searchbox");
+  await expect(search).toBeFocused();
+  await expect(dialog.getByRole("link", { name: "Services" })).toBeVisible();
+  await search.fill("web development");
+  await expect(dialog.getByRole("link", { name: "Services" })).toBeVisible();
+  await search.fill("pricing");
+  await expect(dialog.getByRole("status")).toContainText("No matches");
+  await search.fill("leanloop");
+  await dialog.getByRole("link", { name: "LeanLoop" }).click();
+  await expect(
+    page.getByRole("heading", { name: "LeanLoop", exact: true }),
+  ).toBeVisible();
+  await expect(dialog).toBeHidden();
+  await trigger.click();
+  await page.mouse.click(2, 2);
+  await expect(trigger).toBeFocused();
 });
 
 test("the alternate section reverses the active palette", async ({ page }) => {

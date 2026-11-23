@@ -4,7 +4,6 @@ import {
   DraftNotice,
   Intro,
   Section,
-  actionLink,
   textLink,
 } from "@/components/site/content-layout";
 import { ProductImage } from "@/components/site/product-showcase";
@@ -14,6 +13,15 @@ import { readCaseStudy } from "@/lib/studio-content";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 60;
+
+const context: Record<string, string> = {
+  workup:
+    "When good freelance leads are scattered across listings, finding work becomes a job in itself. Workup is designed around the moment you decide whether an opportunity is worth pursuing.",
+  keelix:
+    "Getting a build to work is one milestone. Understanding what it left exposed is another. Keelix is being built around that second question.",
+  leanloop:
+    "A completed task tells you that the work got done. It takes a different view to see what it cost. LeanLoop is being built to make that cost easier to understand.",
+};
 
 async function getProduct(slug: string) {
   const product = (await getPublicProducts()).find(
@@ -47,13 +55,9 @@ export default async function ProductPage({ params }: Props) {
             <DraftNotice>[DUMMY] Working product description</DraftNotice>
           )}
           {product.oneLiner && <p>{product.oneLiner}</p>}
+          {Object.hasOwn(context, slug) && <p>{context[slug]}</p>}
         </Intro>
         <div className="mt-5 flex flex-wrap items-center gap-4">
-          {product.earlyAccessUrl && (
-            <a href={product.earlyAccessUrl} className={actionLink}>
-              Get early access
-            </a>
-          )}
           {product.productUrl && (
             <a href={product.productUrl} className={textLink}>
               Visit {product.name}
@@ -94,6 +98,16 @@ export default async function ProductPage({ params }: Props) {
           </Link>
         </Section>
       )}
+      <Section alternate>
+        <h2 className="font-display text-h2">Explore the portfolio</h2>
+        <p className="mt-3 max-w-reading text-muted">
+          See the other products we’re developing and the problems each one
+          takes on.
+        </p>
+        <Link href="/products" className={textLink}>
+          All products
+        </Link>
+      </Section>
     </>
   );
 }

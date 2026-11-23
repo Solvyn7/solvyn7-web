@@ -16,16 +16,19 @@ const labels = Object.fromEntries(caseBlocks);
 
 const caseStudies = {
   workup: [
-    "Freelance listings are spread across multiple sources.",
-    "Bring listings into one inbox and show why each match appeared.",
+    "Freelancers sift through opportunities across several sources. A promising title can hide a poor fit if the budget, requirements, or contract details only become clear further down the listing.",
+    "Bring opportunities into one inbox and put the reasons for a match alongside the listing. The design should help someone decide which lead is worth a closer look.",
+    "Start with the list and the match detail. Make the handoff between the two clear enough that someone can review several leads without losing their place.",
   ],
   keelix: [
-    "Working problem statement pending review.",
-    "Approach and implementation details pending review.",
+    "A working prototype is easy to share, but it can be difficult to tell what it exposes. A builder needs a practical way to decide what to review before putting an app in front of users.",
+    "Organize findings around the next action. Give builders enough context to understand the issue, decide whether it applies, and prioritize what to address.",
+    "The design direction is to make the review readable to a builder who is comfortable shipping software and may be unfamiliar with security terminology.",
   ],
   leanloop: [
-    "Working problem statement pending review.",
-    "Approach and implementation details pending review.",
+    "The cost to run an AI workflow can be hard to relate to the number of useful outcomes it produces. A workflow with retries can look inexpensive when viewed one call at a time.",
+    "Use the completed task as the unit of comparison. Make it possible to reason about the cost of the outcome before deciding which workflow to keep or change.",
+    "Keep the main view focused on the relationship between the outcome and its cost. Put useful context close enough that a reader can understand what the number represents.",
   ],
 };
 
@@ -77,7 +80,8 @@ export default async function CaseStudyPage({
       </>
     );
   if (!isStaging() || !Object.hasOwn(caseStudies, slug)) notFound();
-  const [problem, approach] = caseStudies[slug as keyof typeof caseStudies];
+  const [problem, approach, buildNotes] =
+    caseStudies[slug as keyof typeof caseStudies];
 
   return (
     <>
@@ -101,7 +105,7 @@ export default async function CaseStudyPage({
           </div>
           <div>
             <dt className="text-h3">Solution and build notes</dt>
-            <dd>Verified details will be added when available.</dd>
+            <dd>{buildNotes}</dd>
           </div>
           <div>
             <dt className="text-h3">Results</dt>
@@ -109,7 +113,11 @@ export default async function CaseStudyPage({
           </div>
           <div>
             <dt className="text-h3">Lessons and next steps</dt>
-            <dd>Pending product review.</dd>
+            <dd>
+              Review this design against realistic examples before drawing
+              conclusions about its impact. Use those observations to decide
+              what to improve before release.
+            </dd>
           </div>
         </dl>
         <div className="mt-6">

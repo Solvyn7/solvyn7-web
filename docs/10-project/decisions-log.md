@@ -47,8 +47,14 @@ Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended
 | D-040 | 2026-11-23 | Approve the protected Phase 1B staging preview of commit 7c614c6. No changes requested. | Confirmed | Owner |
 | D-041 | 2026-11-24 | Implement the private dashboard using invite-only Better Auth with mandatory Owner/Admin authenticator enrollment, MongoDB transactions for records and activity, private Vercel Blob, and Resend contact sync. Use a protected preview and local integration checks pending hosted credentials. | Confirmed | Owner approved the verification approach. Implementation choices follow the existing dashboard requirements. |
 | D-042 | 2026-11-24 | Approve Phase 1C based on the protected Vercel preview and authenticated local verification. | Confirmed | Owner approved 1C.22. Hosted activation remains tracked in Q-027. |
+| D-043 | 2026-11-24 | Approved legal text is unavailable. Keep the Privacy, Terms, and Cookie drafts marked and leave the legal launch gates open. | Confirmed | Owner clarified the approval status. |
+| D-044 | 2026-11-24 | Launch with the three products marked Coming soon and omit early-access calls to action. | Confirmed | Supersedes the early-access CTA in D-017 and closes Q-008 for launch. |
+| D-045 | 2026-11-24 | Approve the completed Phase 1 design package, including public wireframes, component states, dashboard screens, and accessibility review. | Confirmed | Owner approved 1A.11. |
+| D-046 | 2026-11-24 | Refine the public site with a centered wordmark, compact navigation, a right-side menu, search, three appearance modes, the supplied small studio mark, and a more detailed portfolio and editorial page copy. | Confirmed | Owner requested the public-site revision using the supplied reference screenshots. |
+| D-047 | 2026-11-24 | Use direct header links and centered search and menu dialogs. Show provisional pricing, Careers, and other draft destinations in the review menu in local development and Vercel Preview. | Confirmed | Owner requested temporary visibility for design and content review. |
+| D-048 | 2026-11-24 | Keep the main destinations as direct header links and group the remaining destinations in Portfolio, Studio, Policies, and Preview dropdowns. | Confirmed | Owner requested that the full navigation also be available directly from the header. Preview links keep their existing environment scope. |
 
 ## Contradictions and resolutions
 - First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7 and Workup (D-022).
-- Plan says Workup is not launched, while the demo site is live with sign-up and prices. Resolved by the "Coming soon" label. The exact early access offer is Pending.
+- Plan says Workup is not launched, while the demo site is live with sign-up and prices. Resolved by the "Coming soon" label. Early access is out of launch scope (D-044).
 - "Mobile" service versus "not iOS". Resolved as Android only.
