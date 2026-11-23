@@ -32,6 +32,7 @@ Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended
 | D-025 | 2026-11-23 | Launch the public website and Phase 1 dashboard together. | Confirmed | Owner |
 | D-026 | 2026-11-23 | Workup is nearly built and prelaunch, intended for useworkup.com. Keelix and LeanLoop are building and their domains are undecided. | Confirmed | Owner |
 | D-027 | 2026-11-23 | Service package prices are provisional. | Confirmed | Owner |
+| D-028 | 2026-11-23 | Proceed with the initial public app scaffold and tooling in tasks 1B.1 through 1B.9. | Confirmed | Owner |
 
 ## Contradictions and resolutions
 - First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7 and Workup (D-022).

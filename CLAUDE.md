@@ -4,7 +4,7 @@ Instructions for Claude and any AI agent working in this repository.
 
 ## 1. Project context
 
-SOLVYN7 is a product studio. It builds and owns its products (Workup, LeanLoop, Keelix) and sells fixed-price services. The owner is a solo founder who plans to add two people later. Phase 0 is documentation only.
+SOLVYN7 is a product studio. It builds and owns its products (Workup, LeanLoop, Keelix) and sells fixed-price services. The owner is a solo founder who plans to add two people later. The owner authorized the initial scaffold and tooling tasks 1B.1 through 1B.9.
 
 Read in this order: `docs/00-index.md`, `docs/10-project/decisions-log.md`, then the doc for your task.
 

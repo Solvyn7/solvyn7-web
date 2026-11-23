@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --surface: #fff;
+  --ink: #000;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #000;
+  --ink: #fff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --surface: #000;
+    --ink: #fff;
+  }
+}
+
+@theme inline {
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+}
+
+body {
+  @apply bg-background text-foreground;
+}

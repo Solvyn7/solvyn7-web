@@ -26,3 +26,4 @@ Batch 3 topics are marked B3. Owner answers by ID.
 | Q-020 (B3) | Social channels to launch with | Marketing | Owner |
 | Q-021 | Marketing budget | Channels | Owner |
 | Q-022 | Competitor and inspiration list (three more) | Positioning | Owner |
+| Q-023 | Which license should apply to the code, and which GitHub repository and Vercel project should host it? | Repository policy, branch protection, and preview deployments | Owner |

@@ -2,7 +2,7 @@
 
 > A product studio. We build and own our products, and we help other teams ship theirs.
 
-**Status:** Phase 0, documentation only. No website code exists yet.
+**Status:** Initial project scaffold. Public pages and dashboard features are planned.
 **Last updated:** 2026-11-19
 
 ## 1. Overview
@@ -59,16 +59,22 @@ solvyn7/
 
 ## 6. Setup
 
-There is nothing to install in Phase 0. Open the docs in any Markdown viewer.
-
-When the scaffold starts, the recommended stack is (see `docs/08-technical/architecture.md`):
+Use Node.js 22.13 or newer and npm.
 
 ```bash
-# Recommended, not yet confirmed
-npx create-next-app@latest solvyn7-web --typescript --tailwind --eslint --app
+npm ci
+npm run dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
 
-Requirements: Node.js LTS, a MongoDB Atlas project, a Vercel account, a Resend account. Check each provider's current limits and pricing before you commit.
+Copy `.env.example` to `.env.local` and set `MONGODB_URI` when testing database-backed functionality. The starter page builds without a database.
+
+For remote setup, use `main` as the production branch, require the GitHub Actions `verify` check before merging, and connect the GitHub repository to Vercel for pull request previews. Configure a separate MongoDB database and credentials for previews before testing database-backed functionality there.
 
 ## 7. Development guidelines
 

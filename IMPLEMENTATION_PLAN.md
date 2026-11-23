@@ -36,14 +36,14 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 |---|---|---|
 | 0. Foundation and owner decisions | 5 | 20 |
 | 1A. Design | 0 | 11 |
-| 1B. Public website | 0 | 42 |
+| 1B. Public website | 5 | 42 |
 | 1C. Dashboard Phase 1 | 0 | 22 |
 | 1D. Launch readiness | 0 | 15 |
 | 2. Advanced operations | 0 | 21 |
 | 3. Content and growth | 0 | 11 |
 | Future | 0 | 7 |
 | Document maintenance | 0 | 5 |
-| **Overall** | **5** | **154 (3%)** |
+| **Overall** | **10** | **154 (6%)** |
 
 ---
 
@@ -100,14 +100,16 @@ Dependency: 0.5 done.
 Dependency: 0.14, 0.12 and 1A.11 done unless the task says otherwise.
 
 ### 1B-1. Setup
+
+2026-11-23: The owner authorized tasks 1B.1–1B.9 (D-028). License and GitHub branch protection require the owner’s repository decision (Q-023). The MongoDB connection requires an environment-specific URI. Vercel preview deployment requires a linked Git repository and Vercel project.
 - [ ] 1B.1 AGENT Create the repo, `.gitignore`, license decision (ask owner), branch rules.
-- [ ] 1B.2 AGENT Scaffold Next.js App Router with TypeScript strict. Docs: `docs/08-technical/architecture.md`.
-- [ ] 1B.3 AGENT Configure ESLint, Prettier, commit lint (Conventional Commits).
+- [x] 1B.2 AGENT Scaffold Next.js App Router with TypeScript strict. Docs: `docs/08-technical/architecture.md`.
+- [x] 1B.3 AGENT Configure ESLint, Prettier, commit lint (Conventional Commits).
 - [ ] 1B.4 AGENT Configure Tailwind with design tokens from 1A.4.
-- [ ] 1B.5 AGENT Set up GitHub Actions: lint, type check, test, build.
-- [ ] 1B.6 AGENT Add `.env.example` and environment handling. No secrets committed.
+- [x] 1B.5 AGENT Configure GitHub Actions: lint, type check, test, build. Hosted execution awaits the remote repository.
+- [x] 1B.6 AGENT Add `.env.example` and environment handling. No secrets committed.
 - [ ] 1B.7 AGENT Connect to MongoDB. Create Mongoose models for Phase 1. Docs: `data-models.md`.
-- [ ] 1B.8 AGENT Set up Vitest and Playwright.
+- [x] 1B.8 AGENT Set up Vitest and Playwright.
 - [ ] 1B.9 AGENT Set up preview deploys on Vercel.
 
 ### 1B-2. Shared UI
