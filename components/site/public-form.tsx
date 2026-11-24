@@ -15,7 +15,7 @@ import {
 
 const initial: FormResult = { status: "idle" };
 
-export function PublicForm({ kind }: { kind: FormKind }) {
+export function PublicForm({ kind, selectedService }: { kind: FormKind; selectedService?: string }) {
   const [state, action, pending] = useActionState(
     submitPublicForm.bind(null, kind),
     initial,
@@ -59,7 +59,7 @@ export function PublicForm({ kind }: { kind: FormKind }) {
             autoComplete="organization"
             maxLength={120}
           />
-          <Select {...field("service")} label="Service" required>
+          <Select {...field("service")} defaultValue={state.values?.service ?? selectedService} label="Service" required>
             <option value="">Choose a service</option>
             {serviceOptions.map((option) => (
               <option key={option}>{option}</option>
@@ -141,10 +141,10 @@ export function PublicForm({ kind }: { kind: FormKind }) {
         required
       />
       <Link className="w-fit text-small underline" href="/privacy">
-        Read the privacy draft
+        Read the privacy policy
       </Link>
       <Button type="submit" pending={pending} className="w-fit">
-        {pending ? "Sending…" : "Submit"}
+        {pending ? "Sending…" : kind === "contact" ? "Send message" : "Submit"}
       </Button>
     </form>
   );

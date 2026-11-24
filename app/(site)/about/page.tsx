@@ -1,131 +1,144 @@
 import Link from "next/link";
-import { DraftNotice, Section, textLink } from "@/components/site/content-layout";
-import { isStaging } from "@/lib/public-content";
+import {
+  actionLink,
+  Section,
+  textLink,
+} from "@/components/site/content-layout";
+import {
+  EditorialHeading,
+  IntroCallCard,
+  PageHero,
+} from "@/components/site/editorial-layout";
 import { createPageMetadata } from "@/lib/seo";
 
 const values = [
   [
-    "Make the everyday task easier",
-    "Start with the work someone needs to get done. Give the common path the most attention and make the next action clear and unambiguous.",
+    "Simplicity",
+    "Give the everyday task the clearest path. Remove steps that add work without helping the user.",
   ],
   [
-    "Put decisions in the open",
-    "Explain what a project includes, what needs a decision, and what changes when a new requirement appears. No hidden surprises.",
+    "Craft",
+    "Finish the details people notice in use, from understandable error messages to consistent interfaces.",
   ],
   [
-    "Build for the next owner",
-    "Treat maintainable code, clear handoffs, minimal dependencies, and sensible defaults as an essential part of the work.",
+    "Speed",
+    "Share working builds each week so decisions happen while changes are still small.",
   ],
   [
-    "Stay close to the problem",
-    "Use a working prototype or a real example early to learn what deserves more time and what can be safely simplified.",
+    "Honesty",
+    "Be clear about what is live, what is in development, and what is planned.",
+  ],
+  [
+    "Ownership",
+    "We own the software we operate. Clients own the code, designs, and accounts for the work we build for them.",
+  ],
+  [
+    "Reliability",
+    "Agree on dates and raise changes early so teams can plan around them.",
+  ],
+  [
+    "Security",
+    "Start with safe defaults and collect only the data the product needs.",
+  ],
+  [
+    "Transparency",
+    "Put scope, milestones, and prices in writing. Explain the trade-offs when requirements change.",
+  ],
+  [
+    "Long-term thinking",
+    "Keep code maintainable and write the documentation the next owner will need.",
+  ],
+  [
+    "Customer focus",
+    "Start with the job someone is trying to do, then decide what the software should help them do next.",
   ],
 ];
 
 export const metadata = createPageMetadata({
   title: "About the Studio | SOLVYN7",
   description:
-    "Learn about SOLVYN7, an independent product studio that builds its own software and helps other teams ship theirs.",
+    "Meet SOLVYN7, an independent product studio building its own software and helping other teams ship theirs.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
     <>
-      {/* Editorial Hero */}
-      <Section className="pt-8 sm:pt-14 pb-10">
-        <div className="max-w-4xl">
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-muted">
-              <span className="size-1.5 rounded-full bg-accent" />
-              Studio Overview
-            </span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal leading-[1.12] tracking-tight text-foreground">
-            About SOLVYN7
-          </h1>
-          <p className="mt-4 font-sans text-lg sm:text-xl font-medium text-muted leading-relaxed">
-            An independent technology studio building software we own and helping forward-thinking teams ship products people rely on.
-          </p>
-
-          <div className="mt-8 grid gap-4 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-            <p>
-              We’re an independent product studio. We build and operate our own software and work with other teams on fixed-price projects.
-            </p>
-            <p>
-              Our products start with specific questions about how people find work, understand what a build left open, and account for the cost of a completed task.
-            </p>
+      <PageHero
+        title="About SOLVYN7"
+        headline="An independent studio that builds and owns software."
+        description="We build our own products and help other teams ship theirs. We work with founders and small teams on fixed-price projects with a written scope."
+      >
+        <Link href="/products" className={actionLink}>
+          Explore our products →
+        </Link>
+        <Link href="/services" className={textLink}>
+          Explore services →
+        </Link>
+      </PageHero>
+      <Section alternate>
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <EditorialHeading
+            label="Mission and vision"
+            title="Build products people can rely on."
+          >
+            We’re building a studio known for useful software and a portfolio of
+            profitable products we can keep improving over time.
+          </EditorialHeading>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <article className="space-y-3 rounded-2xl border border-border bg-surface-subtle p-6">
+              <h3 className="font-serif text-2xl text-foreground">
+                Products we own
+              </h3>
+              <p className="text-sm leading-relaxed text-muted">
+                Workup helps freelancers assess leads. LeanLoop focuses on the
+                cost of successful AI tasks. Keelix helps builders understand
+                what an AI-built app exposes.
+              </p>
+              <Link href="/products" className={textLink}>
+                See the portfolio →
+              </Link>
+            </article>
+            <article className="space-y-3 rounded-2xl border border-border bg-surface-subtle p-6">
+              <h3 className="font-serif text-2xl text-foreground">
+                Software for your team
+              </h3>
+              <p className="text-sm leading-relaxed text-muted">
+                Client projects span design, web, Android, desktop, and AI
+                integrations. We agree on the work up front, review progress
+                together, and document what we deliver.
+              </p>
+              <Link href="/process" className={textLink}>
+                See how we work →
+              </Link>
+            </article>
           </div>
         </div>
       </Section>
-
-      {/* Mission Section */}
-      <Section alternate className="py-12 sm:py-16">
-        <div className="max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Mission & Purpose
-          </span>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
-            What we’re working toward
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed">
-            Our mission is to build useful products and help other teams ship theirs. We’re building a studio with several sustainable software products.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/products" className={textLink}>
-              Explore our software portfolio →
-            </Link>
-            <Link href="/contact" className={textLink}>
-              Contact the studio →
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      {/* Core Values Section */}
-      <Section className="py-14 sm:py-20">
-        <div className="max-w-2xl mb-10">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Principles
-          </span>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
-            Our values
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed">
-            These four guidelines anchor our daily engineering decisions, client relationships, and product roadmaps.
-          </p>
-        </div>
-
-        <ul className="grid gap-6 sm:grid-cols-2">
-          {values.map(([value, description], idx) => (
+      <Section>
+        <EditorialHeading label="Studio values" title="What guides the work">
+          These principles shape how we decide what to build, communicate with
+          clients, and hand over the work.
+        </EditorialHeading>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {values.map(([title, description]) => (
             <li
-              key={value}
-              className="rounded-2xl border border-border/80 bg-surface-subtle/50 p-6 flex flex-col justify-between hover:border-control-border transition-colors"
+              key={title}
+              className="rounded-2xl border border-border bg-surface-subtle p-5 sm:p-6"
             >
-              <div>
-                <span className="font-mono text-xs text-muted">0{idx + 1}</span>
-                <h3 className="mt-3 font-sans text-lg font-semibold tracking-tight text-foreground">
-                  {value}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-muted leading-relaxed">
-                  {description}
-                </p>
-              </div>
+              <h3 className="text-base font-semibold text-foreground">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {description}
+              </p>
             </li>
           ))}
         </ul>
       </Section>
-
-      {/* Staging / Team info */}
-      {isStaging() && (
-        <Section alternate className="py-12 sm:py-16">
-          <h2 className="mb-4 font-serif text-2xl font-normal text-foreground">Team</h2>
-          <DraftNotice>
-            [DUMMY] Founder bio and team information pending
-          </DraftNotice>
-        </Section>
-      )}
+      <Section alternate>
+        <IntroCallCard />
+      </Section>
     </>
   );
 }

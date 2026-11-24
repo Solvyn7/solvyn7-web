@@ -12,19 +12,25 @@ export const metadata = createPageMetadata({
 export default function TermsPage() {
   return (
     <LegalDraft
+      policy="terms"
       title="Terms and conditions"
+      description="How the studio site and project inquiries work."
       sections={[
         [
           "Website and inquiries",
-          "The studio website describes our products and services. An inquiry starts a conversation about scope and availability.",
+          "The studio site describes our products, services, and availability. Sending an inquiry or booking an intro call starts a conversation about scope and fit.",
         ],
         [
-          "Project work",
-          "Individual projects will use a separate written agreement covering scope, price, ownership, payment, and delivery.",
+          "Project quotes",
+          "The packages describe typical deliverables. We confirm the price, milestones, and boundaries of the work in a written quote for your project.",
         ],
         [
-          "Items for legal review",
-          "Confirm the operating entity, governing law, liability, intellectual property, and dispute terms before publishing a final policy.",
+          "Project agreements",
+          "A separate written agreement covers payment, delivery, ownership, and changes to the agreed scope.",
+        ],
+        [
+          "Product availability",
+          "Product pages show the current release status. Details for products in development can change as the work progresses.",
         ],
       ]}
     />

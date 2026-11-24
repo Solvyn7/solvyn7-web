@@ -13,7 +13,7 @@
 
 - Set `SITE_URL` to the canonical production origin when it is ready for indexing. With no origin, canonical links and absolute social image URLs are omitted, the starter requests no indexing, and the sitemap is empty. Vercel preview builds also request no indexing.
 - `app/sitemap.ts` lists implemented, indexable public pages and visible products with approved copy. Admin and Coming Soon are omitted and disallowed in production robots rules.
-- Provisional pricing stays unlinked, noindex, and off the sitemap (D-038). Keep the page crawlable if it later relies on a page-level `noindex` directive.
+- Pricing is linked from the site and stays off the XML sitemap. Keep it crawlable so search engines can see its page-level `noindex` directive.
 - Use `createPageMetadata` for titles, descriptions, canonicals, and Open Graph and Twitter metadata. Supply a page-specific image where available. The default card is served at `/social-image`. Use `JsonLd` to serialize verified structured data.
 
 ## 2. Meta rules

@@ -1,13 +1,18 @@
+import Link from "next/link";
+import {
+  EditorialHeading,
+  IntroCallCard,
+  PageHero,
+} from "@/components/site/editorial-layout";
 import { notFound } from "next/navigation";
 import {
   DraftNotice,
-  Intro,
-  ProjectLink,
+  textLink,
   Section,
 } from "@/components/site/content-layout";
 import { ProductImage } from "@/components/site/product-showcase";
 import { getPublicProducts, isStaging } from "@/lib/public-content";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, type SitePath } from "@/lib/seo";
 import { readCaseStudy } from "@/lib/studio-content";
 import { caseBlocks } from "@/lib/admin/modules";
 
@@ -32,111 +37,115 @@ const caseStudies = {
   ],
 };
 
-export const metadata = createPageMetadata({
-  title: "Draft Product Case Study | SOLVYN7",
-  description: "A staging preview of the SOLVYN7 product case study template.",
-  path: "/products",
-  index: false,
-});
+type Props = { params: Promise<{ slug: string }> };
 
-export default async function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const product = (await getPublicProducts()).find(
+    (item) => item.slug === slug,
+  );
+  return createPageMetadata({
+    title: product
+      ? product.name + " case study | SOLVYN7"
+      : "Product case study | SOLVYN7",
+    description: "Read the product decisions and build notes from SOLVYN7.",
+    path: ("/products/" + slug + "/case-study") as SitePath,
+    index: false,
+  });
+}
+
+const draftHeadings = ["Problem", "Approach", "Solution and build notes"];
+
+export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
   const product = (await getPublicProducts()).find(
     (item) => item.slug === slug,
   );
   if (!product) notFound();
+
   const published = await readCaseStudy(slug);
+  const draft =
+    isStaging() && Object.hasOwn(caseStudies, slug)
+      ? caseStudies[slug as keyof typeof caseStudies]
+      : undefined;
+  if (!published && !draft) notFound();
 
-  if (published)
-    return (
-      <>
-        <Section className="pt-8 sm:pt-14 pb-10">
-          <Intro title={`${product.name} case study`}>
-            <p className="font-mono text-xs text-muted">A SOLVYN7 Case Study</p>
-          </Intro>
-        </Section>
-        <Section alternate className="py-12">
-          <div className="max-w-4xl mx-auto">
-            <ProductImage slug={slug} name={product.name} />
-          </div>
-        </Section>
-        <Section className="py-12 sm:py-16">
-          <dl className="grid max-w-reading gap-8">
-            {published.sections.map(({ key, body, isPlaceholder }) => (
-              <div
-                key={key}
-                className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2"
-              >
-                <dt className="font-serif text-xl font-normal text-foreground">
-                  {labels[key] ?? key}
-                </dt>
-                <dd className="text-sm sm:text-base text-muted leading-relaxed whitespace-pre-wrap break-words">
-                  {isPlaceholder && (
-                    <div className="mb-2">
-                      <DraftNotice>[DUMMY] Flagged content</DraftNotice>
-                    </div>
-                  )}
-                  {body}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-10">
-            <ProjectLink />
-          </div>
-        </Section>
-      </>
-    );
-
-  if (!isStaging() || !Object.hasOwn(caseStudies, slug)) notFound();
-  const [problem, approach, buildNotes] =
-    caseStudies[slug as keyof typeof caseStudies];
+  const sections =
+    published?.sections ??
+    (draft ?? []).map((body, index) => ({
+      key: draftHeadings[index],
+      body,
+      isPlaceholder: false,
+    }));
 
   return (
     <>
-      <Section className="pt-8 sm:pt-14 pb-10">
-        <Intro title={`${product.name} case study`}>
-          <DraftNotice>[DUMMY] Staging case study</DraftNotice>
-          <p className="font-mono text-xs text-muted">Architecture & Product Rationale</p>
-        </Intro>
-      </Section>
-      <Section alternate className="py-12">
-        <div className="max-w-4xl mx-auto">
+      <PageHero
+        title={product.name + " case study"}
+        headline="The problem, the decisions, and the build."
+        description={
+          published
+            ? "A closer look at the work behind this SOLVYN7 product."
+            : "A staging preview of the design rationale. Results are pending launch."
+        }
+      >
+        {!published && <DraftNotice>[DUMMY] Staging case study</DraftNotice>}
+        <Link href={"/products/" + slug} className={textLink}>
+          Back to {product.name} →
+        </Link>
+      </PageHero>
+      {Object.hasOwn(caseStudies, slug) && (
+        <Section alternate>
           <ProductImage slug={slug} name={product.name} />
+        </Section>
+      )}
+      <Section>
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div className="lg:sticky lg:top-24">
+            <EditorialHeading label="Case study" title="Inside the build" />
+            <nav
+              aria-label="Case study sections"
+              className="mt-4 border-t border-border pt-4"
+            >
+              <ul className="grid gap-2">
+                {sections.map(({ key }, index) => (
+                  <li key={key}>
+                    <a
+                      className={textLink}
+                      href={"#case-section-" + (index + 1)}
+                    >
+                      {labels[key] ?? key}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <div className="grid min-w-0 gap-4">
+            {sections.map(({ key, body, isPlaceholder }, index) => (
+              <section
+                id={"case-section-" + (index + 1)}
+                key={key}
+                className="scroll-mt-24 rounded-2xl border border-border bg-surface-subtle p-5 sm:p-7"
+              >
+                <h2 className="font-serif text-2xl text-foreground">
+                  {labels[key] ?? key}
+                </h2>
+                {isPlaceholder && (
+                  <div className="mt-3">
+                    <DraftNotice>[DUMMY] Flagged content</DraftNotice>
+                  </div>
+                )}
+                <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-muted sm:text-base">
+                  {body}
+                </p>
+              </section>
+            ))}
+          </div>
         </div>
       </Section>
-      <Section className="py-12 sm:py-16">
-        <dl className="grid max-w-reading gap-6">
-          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
-            <dt className="font-serif text-xl font-normal text-foreground">Problem</dt>
-            <dd className="text-sm sm:text-base text-muted leading-relaxed">{problem}</dd>
-          </div>
-          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
-            <dt className="font-serif text-xl font-normal text-foreground">Approach</dt>
-            <dd className="text-sm sm:text-base text-muted leading-relaxed">{approach}</dd>
-          </div>
-          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
-            <dt className="font-serif text-xl font-normal text-foreground">Solution and build notes</dt>
-            <dd className="text-sm sm:text-base text-muted leading-relaxed">{buildNotes}</dd>
-          </div>
-          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
-            <dt className="font-serif text-xl font-normal text-foreground">Results</dt>
-            <dd className="text-sm sm:text-base text-muted leading-relaxed">Results will appear after launch.</dd>
-          </div>
-          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
-            <dt className="font-serif text-xl font-normal text-foreground">Lessons and next steps</dt>
-            <dd className="text-sm sm:text-base text-muted leading-relaxed">
-              Review this design against realistic examples before drawing conclusions about its impact. Use those observations to decide what to improve before release.
-            </dd>
-          </div>
-        </dl>
-        <div className="mt-10">
-          <ProjectLink />
-        </div>
+      <Section alternate>
+        <IntroCallCard />
       </Section>
     </>
   );

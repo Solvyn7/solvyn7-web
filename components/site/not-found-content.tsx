@@ -1,34 +1,28 @@
 import Link from "next/link";
-import { Section } from "./content-layout";
+import { actionLink, Section, textLink } from "./content-layout";
+import { ColumnSketchIllustration } from "./editorial-illustrations";
 
 export function NotFoundContent() {
   return (
     <Section className="pt-12 sm:pt-20 pb-20">
-      <div className="max-w-2xl mx-auto text-center space-y-6">
-        <span className="font-mono text-xs text-muted">404 — Not Found</span>
+      <div className="mx-auto max-w-2xl space-y-6 rounded-3xl border border-border bg-surface-subtle p-6 sm:p-12">
+        <span className="font-mono text-xs text-muted">Error 404</span>
         <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-foreground">
           This page took a wrong turn.
         </h1>
-        <p className="text-sm sm:text-base text-muted leading-relaxed max-w-md mx-auto">
-          The link you followed may have changed, or the page may have been moved. Try one of these destinations to get back on track.
+        <p className="text-sm sm:text-base text-muted leading-relaxed max-w-md">
+          The link you followed may have changed, or the page may have been
+          moved. Try one of these destinations to get back on track.
         </p>
-        <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/"
-            className="inline-flex min-h-10 items-center justify-center rounded-full bg-foreground px-5 py-2 text-xs sm:text-sm font-medium text-background hover:opacity-90 transition-opacity"
-          >
+        <ColumnSketchIllustration />
+        <div className="pt-4 flex flex-wrap items-center gap-4">
+          <Link href="/" className={actionLink}>
             Home →
           </Link>
-          <Link
-            href="/products"
-            className="inline-flex min-h-10 items-center justify-center rounded-full border border-control-border bg-surface-subtle px-5 py-2 text-xs sm:text-sm font-medium text-foreground hover:bg-surface transition-colors"
-          >
+          <Link href="/products" className={textLink}>
             Products
           </Link>
-          <Link
-            href="/contact"
-            className="inline-flex min-h-10 items-center justify-center rounded-full border border-control-border bg-surface-subtle px-5 py-2 text-xs sm:text-sm font-medium text-foreground hover:bg-surface transition-colors"
-          >
+          <Link href="/contact" className={textLink}>
             Contact
           </Link>
         </div>

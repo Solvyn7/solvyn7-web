@@ -5,27 +5,27 @@ import leanloop from "@/sample/pro2.png";
 import keelix from "@/sample/pro3.png";
 import type { getPublicProducts } from "@/lib/public-content";
 import { actionLink, DraftNotice } from "./content-layout";
-import { StudioMark } from "./wordmark";
+import { IntroCallCard } from "./editorial-layout";
 
 const images = { workup, leanloop, keelix };
 const productNotes: Record<string, { category: string; description: string }> =
-  {
-    workup: {
-      category: "Freelance lead inbox",
-      description:
-        "See freelance and contract opportunities in one place, with enough context to decide which leads are worth your time.",
-    },
-    keelix: {
-      category: "Build security review",
-      description:
-        "Get a clearer view of what an AI-built app exposes before you share it with the people who will use it.",
-    },
-    leanloop: {
-      category: "AI workflow costs",
-      description:
-        "Understand what a successful run costs so you can make more informed decisions about the workflows you keep.",
-    },
-  };
+{
+  workup: {
+    category: "Freelance lead inbox",
+    description:
+      "See freelance and contract opportunities in one place, with enough context to decide which leads are worth your time.",
+  },
+  keelix: {
+    category: "Build security review",
+    description:
+      "Get a clearer view of what an AI-built app exposes before you share it with the people who will use it.",
+  },
+  leanloop: {
+    category: "AI workflow costs",
+    description:
+      "Understand what a successful run costs so you can make more informed decisions about the workflows you keep.",
+  },
+};
 
 export function ProductImage({ slug, name }: { slug: string; name: string }) {
   const image = Object.hasOwn(images, slug)
@@ -43,38 +43,36 @@ export function ProductImage({ slug, name }: { slug: string; name: string }) {
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
         />
       </div>
-      <figcaption className="mt-2 text-xs text-muted flex items-center justify-between">
+      {/* <figcaption className="mt-2 text-xs text-muted flex items-center justify-between">
         <span>Prelaunch preview</span>
         <span className="font-mono text-[11px]">SOLVYN7 Product</span>
-      </figcaption>
+      </figcaption> */}
     </figure>
   );
 }
 
 export function ProductShowcase({
   products,
+  showIntroCall = false,
 }: {
+  showIntroCall?: boolean;
   products: Awaited<ReturnType<typeof getPublicProducts>>;
 }) {
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_2.5fr]">
-      <div className="self-start lg:sticky lg:top-24 space-y-4">
-        <div className="flex items-center gap-3">
-          <StudioMark />
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Portfolio
-          </span>
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
+      <div className="min-w-0 self-start lg:sticky lg:top-24">
+        <div className="border-t-2 border-accent pt-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">Studio portfolio</p>
+          <h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight text-foreground sm:text-4xl">
+            Software for decisions people make every day.
+          </h2>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+            See how we approach freelance lead discovery, AI workflow costs, and release readiness in our own products.
+          </p>
         </div>
-        <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
-          Our products
-        </h2>
-        <p className="max-w-xs text-xs sm:text-sm text-muted leading-relaxed">
-          Three independent software products in active development, each built
-          to make a difficult operational decision clearer.
-        </p>
       </div>
 
-      <div className="grid gap-14 sm:gap-20">
+      <div className="grid min-w-0 gap-8 sm:gap-12">
         {products.map((product) => {
           const notes = Object.hasOwn(productNotes, product.slug)
             ? productNotes[product.slug]
@@ -82,13 +80,13 @@ export function ProductShowcase({
           return (
             <article
               key={product.slug}
-              className="rounded-3xl border border-border bg-surface-subtle/80 p-6 sm:p-8 space-y-6 transition-all duration-200 hover:border-control-border hover:bg-surface"
+              className="space-y-6 rounded-3xl border border-border bg-surface-subtle/50 p-4 transition-colors hover:border-control-border sm:p-6"
             >
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex min-w-0 items-center gap-3.5">
                   <span
                     aria-hidden="true"
-                    className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border bg-surface font-serif text-xl text-foreground font-semibold shadow-xs"
+                    className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border font-serif text-xl text-foreground font-semibold shadow-xs"
                   >
                     {product.name.slice(0, 1).toUpperCase()}
                   </span>
@@ -100,7 +98,7 @@ export function ProductShowcase({
                       {product.name}
                     </Link>
                     <p className="text-xs text-muted">
-                      {notes?.category ?? "A SOLVYN7 company"}
+                      {notes?.category ?? "A SOLVYN7 product"}
                     </p>
                   </div>
                 </div>
@@ -125,9 +123,13 @@ export function ProductShowcase({
                 <DraftNotice>[DUMMY] Working product description</DraftNotice>
               )}
 
-              <div className="space-y-2">
+
+
+              <ProductImage slug={product.slug} name={product.name} />
+
+              <div className="space-y-1">
                 <h3 className="font-serif text-2xl font-normal tracking-tight text-foreground">
-                  {product.oneLiner || product.name}
+                  {product.oneLiner || notes?.category || product.name}
                 </h3>
                 {(product.description || notes?.description) && (
                   <p className="max-w-reading text-sm sm:text-base text-muted leading-relaxed">
@@ -136,9 +138,7 @@ export function ProductShowcase({
                 )}
               </div>
 
-              <ProductImage slug={product.slug} name={product.name} />
-
-              <div className="pt-2 flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/80 pt-4">
                 <Link
                   href={`/products/${product.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent transition-colors"
@@ -152,6 +152,7 @@ export function ProductShowcase({
             </article>
           );
         })}
+        {showIntroCall && <IntroCallCard />}
         {!products.length && (
           <p className="text-sm text-muted">Product announcements will appear here.</p>
         )}

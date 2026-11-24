@@ -40,7 +40,7 @@ const work = [
 const studio = [
   {
     href: "/about",
-    label: "About",
+    label: "About us",
     description: "Meet the studio and see what guides our work.",
   },
   {
@@ -74,11 +74,6 @@ const policies = [
 ];
 const reviewPages = [
   {
-    href: "/pricing",
-    label: "Pricing draft",
-    description: "Review provisional service packages.",
-  },
-  {
     href: "/careers",
     label: "Careers",
     description: "Preview hiring and application layouts.",
@@ -101,45 +96,41 @@ const home = {
 };
 const suggested = [work[0], work[1], work[2], work[3]];
 
-// Anthropic pill style trigger
-const triggerClass =
-  "inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface-subtle/80 px-3 py-1 text-xs font-medium text-foreground transition-all duration-feedback hover:bg-surface-hover hover:border-control-border focus-visible:outline-2 focus-visible:outline-focus";
-
-const activeTriggerClass =
-  "bg-surface border-control-border font-semibold shadow-xs";
-
-export function PrimaryLinks({
-  side,
-  products,
-  articles,
-  preview,
-}: {
-  side: "left" | "right";
+type NavigationDestinations = {
   products: SearchEntry[];
+  caseStudies: SearchEntry[];
   articles: SearchEntry[];
   preview: SearchEntry[];
-}) {
+  pricingHref: string;
+};
+
+function headerNavigation({ products, caseStudies, articles, preview, pricingHref }: NavigationDestinations) {
+  const pricing = { href: pricingHref, label: "Pricing", description: "Compare service packages." };
+  return {
+    links: [...work.slice(0, 3), pricing, studio[3]],
+    groups: [
+      { title: "Company", entries: [home, ...studio.slice(0, 3), work[3], ...articles, ...(preview.length ? [...reviewPages, ...preview] : [])] },
+      { title: "Portfolio", entries: [work[0], ...products, ...caseStudies] },
+      { title: "Policy", entries: policies },
+    ],
+  };
+}
+
+const triggerClass =
+  "inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface-subtle/80 px-3.5 py-1 text-[13px] font-normal text-foreground transition-all duration-feedback hover:border-accent-orange hover:text-accent-orange focus-visible:outline-2 focus-visible:outline-focus";
+
+const activeTriggerClass =
+  "bg-surface border-control-border font-medium shadow-xs";
+
+export function PrimaryLinks({ side, ...destinations }: NavigationDestinations & { side: "left" | "right" }) {
   const pathname = usePathname();
-  const links =
-    side === "left" ? work.slice(0, 3) : [studio[1], studio[3], work[3]];
-  const groups =
-    side === "left"
-      ? [
-          { title: "Portfolio", entries: products },
-          { title: "Studio", entries: [studio[0], studio[2], ...articles] },
-        ]
-      : [
-          { title: "Policies", entries: policies },
-          ...(preview.length
-            ? [{ title: "Preview", entries: [...reviewPages, ...preview] }]
-            : []),
-        ];
+  const { links, groups } = headerNavigation(destinations);
   return (
     <nav
       aria-label={side === "left" ? "Work" : "Studio shortcuts"}
       className="flex flex-wrap items-center justify-center gap-1.5 xl:justify-start"
     >
-      {links.map(({ href, label }) => {
+      {side === "left" && links.map(({ href, label }) => {
         const isActive = pathname === href;
         return (
           <Link
@@ -152,7 +143,7 @@ export function PrimaryLinks({
           </Link>
         );
       })}
-      {groups
+      {side === "right" && groups
         .filter(({ entries }) => entries.length)
         .map(({ title, entries }) => (
           <details
@@ -193,24 +184,21 @@ export function PrimaryLinks({
               </svg>
             </summary>
             <ul
-              className={
-                "absolute top-[calc(100%+6px)] z-30 min-w-52 max-h-80 overflow-auto rounded-xl border border-border bg-background/98 p-1.5 shadow-overlay backdrop-blur-md " +
-                (side === "left" ? "left-0" : "right-0")
-              }
+              className="absolute right-0 top-[calc(100%+6px)] z-30 min-w-52 max-h-80 overflow-auto rounded-xl border border-border bg-background/98 p-1.5 shadow-overlay backdrop-blur-md"
             >
               {entries.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}
                     aria-current={pathname === href ? "page" : undefined}
-                    className="flex min-h-8.5 items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-surface transition-colors aria-[current=page]:bg-surface aria-[current=page]:font-semibold"
+                    className="flex min-h-8.5 items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-normal text-foreground hover:bg-surface-hover hover:text-accent-orange focus-visible:text-accent-orange transition-colors aria-[current=page]:bg-surface aria-[current=page]:font-medium"
                     onClick={(event) => {
                       const disclosure = event.currentTarget.closest("details");
                       if (disclosure) disclosure.open = false;
                     }}
                   >
                     <span>{label}</span>
-                    <span aria-hidden="true" className="text-muted text-[10px]">
+                    <span aria-hidden="true" className="text-[10px]">
                       →
                     </span>
                   </Link>
@@ -260,6 +248,7 @@ function MenuCategory({
     <div className="border-b border-border/60 last:border-b-0">
       <button
         type="button"
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between py-4 text-left"
       >
@@ -292,7 +281,7 @@ function MenuCategory({
                 href={href}
                 onClick={close}
                 aria-current={pathname === href ? "page" : undefined}
-                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors aria-[current=page]:text-foreground aria-[current=page]:font-semibold"
+                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-normal text-muted hover:bg-surface-hover hover:text-accent-orange transition-colors aria-[current=page]:text-foreground aria-[current=page]:font-medium"
               >
                 <span>{label}</span>
                 <span aria-hidden="true" className="text-xs">→</span>
@@ -361,35 +350,19 @@ function SiteDialog({
   );
 }
 
-export function SiteTools({
-  products,
-  articles,
-  preview,
-}: {
-  products: SearchEntry[];
-  articles: SearchEntry[];
-  preview: SearchEntry[];
-}) {
+export function SiteTools(destinations: NavigationDestinations) {
+  const { products, caseStudies, articles, preview } = destinations;
+  const { links, groups } = headerNavigation(destinations);
   const search = useRef<HTMLDialogElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
   const searchButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [query, setQuery] = useState("");
 
-  const menuCategories = [
-    { label: "Work", entries: [home, ...work] },
-    { label: "Products", entries: products },
-    { label: "Studio", entries: studio },
-    { label: "Legal", entries: policies },
-    ...(preview.length
-      ? [{ label: "Preview", entries: [...reviewPages, ...preview] }]
-      : []),
-  ];
-
   const searchGroups = [
-    { label: "Work", entries: [home, ...work] },
-    { label: "Products", entries: products },
-    { label: "Studio", entries: studio },
+    { label: "Work", entries: [home, ...links, work[3]] },
+    { label: "Products", entries: [...products, ...caseStudies] },
+    { label: "Company", entries: studio.slice(0, 3) },
     { label: "Journal articles", entries: articles },
     { label: "Policies", entries: policies },
     {
@@ -470,7 +443,7 @@ export function SiteTools({
             <p role="status" className="text-sm text-muted">
               {results.length
                 ? results.length +
-                  (results.length === 1 ? " result" : " results")
+                (results.length === 1 ? " result" : " results")
                 : "No matches. Try a product or service name."}
             </p>
             <ul className="grid gap-1">
@@ -523,12 +496,17 @@ export function SiteTools({
           <ThemeSwitch />
         </div>
         <nav aria-label="Site menu" className="grid gap-0">
-          {menuCategories
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href} onClick={() => menu.current?.close()} className="border-b border-border/60 py-4 text-xl font-semibold tracking-tight hover:text-accent-orange">
+              {label}
+            </Link>
+          ))}
+          {groups
             .filter(({ entries }) => entries.length > 0)
-            .map(({ label, entries }) => (
+            .map(({ title, entries }) => (
               <MenuCategory
-                key={label}
-                title={label}
+                key={title}
+                title={title}
                 entries={entries}
                 close={() => menu.current?.close()}
               />

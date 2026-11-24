@@ -47,7 +47,7 @@ Terms become contract text only after legal review. See [legal](legal-requiremen
 Extra platforms, custom integrations, complex data, admin dashboards, compliance needs, rush timelines.
 
 ## 5. Pricing page rules (Confirmed)
-Page exists at `/pricing`. No navigation, footer, sitemap or inbound page links. Share by direct link only. Using `noindex` is Recommended, pending Q-011.
+The public header links to `/pricing`, which shares the current homepage package cards. The route remains `noindex` and stays off the XML sitemap.
 
 ## 6. Open items
 Final numbers, desktop framework, currency display, revision policy, project cap.

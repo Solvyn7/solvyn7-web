@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { newsletterEnabled } from "@/lib/newsletter-availability";
 import { NewsletterForm } from "./newsletter-form";
-import { readStudioSettings, socialChannels } from "@/lib/studio-settings";
+import { readStudioSettings } from "@/lib/studio-settings";
+import { studioSocialLinks } from "@/lib/public-contact";
 import { StudioMark, Wordmark } from "./wordmark";
 
 const groups = [
@@ -31,6 +32,15 @@ const groups = [
       ["/privacy", "Privacy"],
       ["/terms", "Terms"],
       ["/cookies", "Cookies"],
+    ],
+  },
+  {
+    label: "Resources",
+    links: [
+      ["/start", "Start a project"],
+      ["/careers", "Careers"],
+      ["/coming-soon", "Status"],
+      ["/admin/sign-in", "Dashboard"],
     ],
   },
 ];
@@ -68,28 +78,17 @@ function SocialIcon({ channel }: { channel: string }) {
 }
 
 export async function SiteFooter() {
-  const { socialUrls } = await readStudioSettings();
-  const links = socialChannels.flatMap((channel) => {
-    const href = socialUrls?.[channel];
-    if (!href) return [];
-    try {
-      const url = new URL(href);
-      return url.protocol === "https:" && !url.username && !url.password
-        ? [{ channel, href: url.href }]
-        : [];
-    } catch {
-      return [];
-    }
-  });
+  const socialLinks = studioSocialLinks(await readStudioSettings());
 
   return (
     <footer className="border-t border-[#222] bg-black text-white">
       <div className="mx-auto max-w-7xl px-gutter py-12 sm:py-16">
+        {/* Top: 4-column navigation + mission column */}
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] items-start pb-12 border-b border-[#222]">
-          {/* Multi-column Navigation */}
+          {/* 4-column Footer Navigation */}
           <nav
             aria-label="Footer"
-            className="grid grid-cols-2 gap-8 sm:grid-cols-3"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-4"
           >
             {groups.map(({ label, links }) => (
               <div key={label} className="space-y-3">
@@ -108,16 +107,11 @@ export async function SiteFooter() {
                     </li>
                   ))}
                 </ul>
-                {label === "Products" && (
-                  <p className="pt-2 text-[11px] text-[#999] font-mono">
-                    A SOLVYN7 company
-                  </p>
-                )}
               </div>
             ))}
           </nav>
 
-          {/* Right Column: Mission Manifesto & Action Links (Exact Anthropic Pattern) */}
+          {/* Right Column: Mission & Actions */}
           <div className="space-y-6 lg:pl-8 lg:border-l lg:border-[#222]">
             <div className="flex items-center gap-3">
               <StudioMark />
@@ -170,27 +164,27 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Social Channels */}
+        {/* Bottom Bar: Copyright left, Social icons right */}
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[#999]">
           <p>© 2026 SOLVYN7. All rights reserved.</p>
 
-          {links.length > 0 && (
-            <nav
-              aria-label="Social"
-              className="flex items-center gap-4"
-            >
-              {links.map(({ channel, href }) => (
-                <a
-                  key={channel}
-                  href={href}
-                  aria-label={channel}
-                  className="size-8 rounded-full border border-[#222] bg-[#111] flex items-center justify-center text-white/80 hover:text-white hover:border-[#333] transition-colors"
-                >
-                  <SocialIcon channel={channel} />
-                </a>
-              ))}
-            </nav>
-          )}
+          <nav
+            aria-label="Social"
+            className="flex items-center gap-3"
+          >
+            {socialLinks.map(({ channel, href }) => (
+              <a
+                key={channel}
+                href={href}
+                aria-label={channel}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="size-9 rounded-full border border-[#222] bg-[#111] flex items-center justify-center text-white/70 hover:text-white hover:border-[#444] hover:bg-[#1a1a1a] transition-colors"
+              >
+                <SocialIcon channel={channel} />
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

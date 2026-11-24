@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/editorial-layout";
 import Link from "next/link";
 import {
   DraftNotice,
@@ -36,73 +37,24 @@ export default async function JournalPage() {
   return (
     <>
       {/* Journal Hero Section */}
-      <Section className="pt-8 sm:pt-14 pb-10">
-        <div className="max-w-4xl">
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-muted">
-              <span className="size-1.5 rounded-full bg-accent" />
-              Studio Publications
-            </span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal leading-[1.12] tracking-tight text-foreground">
-            Journal
-          </h1>
-          <p className="mt-4 font-sans text-lg sm:text-xl font-medium text-muted leading-relaxed">
-            Engineering notes and product dispatches. We document what we build, the architecture behind our products, and the lessons learned along the way.
-          </p>
-
-          <p className="mt-6 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-            This journal documents architectural decisions, real-world deployment challenges, and product insights from our studio team.
-          </p>
-        </div>
-
-        {/* Featured Highlight Stat / Quote Cards */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-3 border-t border-b border-border/80 py-8">
-          <div>
-            <span className="font-serif text-3xl sm:text-4xl font-normal text-foreground">
-              3
-            </span>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-foreground">
-              Active Software Products
-            </p>
-            <p className="mt-1 text-xs text-muted leading-relaxed">
-              Workup, LeanLoop, and Keelix solving distinct workflow problems.
-            </p>
-          </div>
-          <div>
-            <span className="font-serif text-3xl sm:text-4xl font-normal text-foreground">
-              100%
-            </span>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-foreground">
-              Fixed-Scope Transparency
-            </p>
-            <p className="mt-1 text-xs text-muted leading-relaxed">
-              Predictable pricing, agreed milestones, and complete client handoffs.
-            </p>
-          </div>
-          <div>
-            <span className="font-serif text-3xl sm:text-4xl font-normal text-foreground">
-              1
-            </span>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-foreground">
-              Independent Studio
-            </p>
-            <p className="mt-1 text-xs text-muted leading-relaxed">
-              Self-directed roadmap, craft-focused execution, and sustainable code.
-            </p>
-          </div>
-        </div>
-      </Section>
+      <PageHero
+        title="Journal"
+        headline="Notes from building and running software."
+        description="Product updates, engineering decisions, and practical lessons from the work behind Workup, LeanLoop, and Keelix."
+      >
+        <Link href="/products" className={textLink}>
+          Explore our products →
+        </Link>
+      </PageHero>
 
       {/* Main Journal Feed */}
       <Section alternate className="py-12 sm:py-16">
         <div className="mb-8 flex items-center justify-between border-b border-border/80 pb-4">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
-            All Articles & Updates
+            Articles and updates
           </h2>
           <span className="text-xs text-muted font-mono">
-            {posts.length ? `${posts.length} Dispatches` : "Archived & Active"}
+            {posts.length ? `${posts.length} Dispatches` : ""}
           </span>
         </div>
 
@@ -130,9 +82,7 @@ export default async function JournalPage() {
                   </div>
 
                   <h3 className="font-sans text-lg font-semibold tracking-tight text-foreground group-hover:text-accent transition-colors">
-                    <Link href={`/journal/${post.slug}`} className="hover:underline">
-                      {post.title}
-                    </Link>
+                    {post.title}
                   </h3>
 
                   {post.excerpt && (
@@ -143,8 +93,19 @@ export default async function JournalPage() {
                 </div>
 
                 <div className="mt-5 pt-3 border-t border-border/60 flex items-center justify-between text-xs font-medium text-foreground">
-                  <span>Read article</span>
-                  <span aria-hidden="true" className="text-muted group-hover:translate-x-1 transition-transform">→</span>
+                  <Link
+                    href={"/journal/" + post.slug}
+                    className={textLink}
+                    aria-label={"Read article: " + post.title}
+                  >
+                    Read article
+                  </Link>
+                  <span
+                    aria-hidden="true"
+                    className="text-muted group-hover:translate-x-1 transition-transform"
+                  >
+                    →
+                  </span>
                 </div>
               </article>
             ))}
@@ -160,12 +121,16 @@ export default async function JournalPage() {
                   <DraftNotice>[DUMMY] Sample article</DraftNotice>
                 </div>
                 <h3 className="font-sans text-xl font-semibold tracking-tight text-foreground">
-                  <Link href="/journal/studio-preview" className="hover:underline">
+                  <Link
+                    href="/journal/studio-preview"
+                    className="hover:underline"
+                  >
                     What we’re building at SOLVYN7
                   </Link>
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-muted leading-relaxed">
-                  Preview of the studio announcement layout and decision rationale.
+                  Preview of the studio announcement layout and decision
+                  rationale.
                 </p>
               </div>
               <div className="mt-5 pt-3 border-t border-border/60 flex items-center justify-between text-xs font-medium text-foreground">
@@ -176,14 +141,15 @@ export default async function JournalPage() {
             </article>
           </div>
         ) : (
-          <div className="rounded-2xl border border-border bg-surface-subtle/50 p-8 text-center max-w-xl mx-auto">
+          <div className="max-w-2xl rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8">
             <h3 className="font-serif text-2xl font-normal text-foreground">
-              From the studio
+              The journal is just getting started
             </h3>
             <p className="mt-3 text-sm text-muted leading-relaxed">
-              Our products are currently in prelaunch and active development. Explore the questions and workflows we’re solving in our product showcase.
+              There are no published articles yet. Explore the portfolio to see
+              what we’re working on.
             </p>
-            <div className="mt-6 flex justify-center">
+            <div className="mt-6 flex">
               <Link href="/products" className={textLink}>
                 Explore the products →
               </Link>

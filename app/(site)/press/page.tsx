@@ -1,6 +1,8 @@
+import Image from "next/image";
+import { EditorialHeading, PageHero } from "@/components/site/editorial-layout";
 import Link from "next/link";
 import brandDark from "@/sample/solvyn7-dark.png";
-import brandLight from "@/sample/solvyn7-light.png";
+import brandLight from "@/sample/solvyn7-ligh.png";
 import { Section, textLink } from "@/components/site/content-layout";
 import { createPageMetadata, studioDescription } from "@/lib/seo";
 
@@ -11,71 +13,86 @@ export const metadata = createPageMetadata({
   path: "/press",
 });
 
+const wordmarks = [
+  {
+    label: "Light background",
+    image: brandLight,
+    file: "solvyn7-light.png",
+    background: "bg-white",
+  },
+  {
+    label: "Dark background",
+    image: brandDark,
+    file: "solvyn7-dark.png",
+    background: "bg-black",
+  },
+];
+
 export default function PressPage() {
   return (
     <>
-      <Section className="pt-8 sm:pt-14 pb-10">
-        <div className="max-w-3xl">
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-muted">
-              <span className="size-1.5 rounded-full bg-accent" />
-              Brand & Assets
-            </span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal leading-[1.12] tracking-tight text-foreground">
-            Press and media
-          </h1>
-
-          <div className="mt-6 space-y-4 text-sm sm:text-base text-muted leading-relaxed">
-            <p>{studioDescription}</p>
+      <PageHero
+        title="Press and media"
+        headline="Studio background and official brand assets."
+        description={studioDescription}
+      >
+        <Link href="/contact#send-a-message" className={textLink}>
+          Send a press inquiry →
+        </Link>
+      </PageHero>
+      <Section alternate>
+        <EditorialHeading label="Brand assets" title="Wordmark downloads">
+          Choose the version that fits your background.
+        </EditorialHeading>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {wordmarks.map(({ label, image, file, background }) => (
+            <article
+              key={file}
+              className="overflow-hidden rounded-3xl border border-border bg-surface-subtle"
+            >
+              <div className={"relative aspect-[16/7] " + background}>
+                <Image
+                  src={image}
+                  alt={"SOLVYN7 wordmark on a " + label.toLowerCase()}
+                  fill
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-5">
+                <h3 className="font-semibold text-foreground">{label}</h3>
+                <a download={file} href={image.src} className={textLink}>
+                  Download {label.toLowerCase()} wordmark PNG{" "}
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+      <Section>
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <EditorialHeading
+            label="Studio background"
+            title="Independent by design"
+          >
+            {studioDescription}
+          </EditorialHeading>
+          <div className="space-y-4 border-t border-border pt-5 text-sm leading-relaxed text-muted sm:text-base">
             <p>
-              Download the official studio wordmark below. For interviews, product questions, or media commentary, contact our studio team with your deadline and publication details.
+              For interviews, product questions, or commentary, include your
+              publication, deadline, and the topic you’re covering. Select Press
+              in the contact form.
             </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/contact#send-a-message" className={textLink}>
+                Contact press →
+              </Link>
+              <Link href="/about" className={textLink}>
+                About the studio →
+              </Link>
+            </div>
           </div>
-        </div>
-      </Section>
-
-      <Section alternate className="py-12 sm:py-16">
-        <div className="max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Official Marks
-          </span>
-          <h2 className="mt-2 mb-6 font-serif text-2xl font-normal text-foreground">
-            Wordmark downloads
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <a
-              download="solvyn7-light.png"
-              href={brandLight.src}
-              className="flex items-center justify-between rounded-xl border border-border bg-surface-subtle p-4 text-xs sm:text-sm font-medium text-foreground hover:bg-surface hover:border-control-border transition-colors"
-            >
-              <span>Light background wordmark (JPEG)</span>
-              <span className="text-muted">⤓</span>
-            </a>
-            <a
-              download="solvyn7-dark.jpeg"
-              href={brandDark.src}
-              className="flex items-center justify-between rounded-xl border border-border bg-surface-subtle p-4 text-xs sm:text-sm font-medium text-foreground hover:bg-surface hover:border-control-border transition-colors"
-            >
-              <span>Dark background wordmark (JPEG)</span>
-              <span className="text-muted">⤓</span>
-            </a>
-          </div>
-        </div>
-      </Section>
-
-      <Section className="py-12 sm:py-16">
-        <div className="max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Inquiries
-          </span>
-          <h2 className="mt-2 mb-4 font-serif text-2xl font-normal text-foreground">
-            Press inquiries
-          </h2>
-          <Link href="/contact" className={textLink}>
-            Contact the studio →
-          </Link>
         </div>
       </Section>
     </>

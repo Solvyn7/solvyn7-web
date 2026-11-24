@@ -1,78 +1,83 @@
-import { notFound } from "next/navigation";
-import { Card } from "@/components/ui/content";
+import Link from "next/link";
 import {
-  DraftNotice,
-  Intro,
-  ProjectLink,
+  actionLink,
   Section,
+  textLink,
 } from "@/components/site/content-layout";
-import { isStaging } from "@/lib/public-content";
+import {
+  EditorialHeading,
+  EditorialPoints,
+  IntroCallCard,
+  PageHero,
+} from "@/components/site/editorial-layout";
 import { createPageMetadata } from "@/lib/seo";
+import { PricingCards } from "@/components/site/studio-sections";
+
+const scope = [
+  [
+    "What determines the quote?",
+    "The quote depends on the agreed deliverables, platform, integrations, data requirements, and schedule. We put the price and scope in writing before work begins.",
+  ],
+  [
+    "How do scope changes work?",
+    "We’ll explain what the change adds, how it affects the timeline, and what it costs before we start the additional work.",
+  ],
+  [
+    "What about external costs?",
+    "We identify hosting, domains, app store fees, and third-party usage during scoping so you can budget for those separately.",
+  ],
+  [
+    "What do we own at handoff?",
+    "Your team receives the agreed code, design files, and setup documentation. We’ll walk through the release and the accounts your team will manage.",
+  ],
+] as const;
 
 export const metadata = createPageMetadata({
-  title: "Provisional Packages | SOLVYN7",
-  description: "Staging preview of provisional SOLVYN7 service packages.",
+  title: "Fixed-Price Software Packages | SOLVYN7",
+  description:
+    "Compare SOLVYN7’s landing page, brand, product build, and ongoing software packages.",
   path: "/pricing",
   index: false,
 });
 
-const packages = [
-  [
-    "Landing Page Sprint",
-    "$500",
-    "5–7 days",
-    "One responsive marketing page, basic SEO, contact form, and deployment.",
-  ],
-  [
-    "Design Sprint",
-    "From $800",
-    "1–2 weeks",
-    "Brand basics, user flows, interface designs, and a prototype.",
-  ],
-  [
-    "Product Build",
-    "From $2,500",
-    "3–6 weeks",
-    "A scoped MVP, deployment, and handoff.",
-  ],
-  [
-    "Product Partner",
-    "From $1,000 per month",
-    "Monthly",
-    "Agreed hours for fixes, small features, and monitoring.",
-  ],
-];
-
 export default function PricingPage() {
-  if (!isStaging()) notFound();
   return (
     <>
+      <PageHero
+        title="Pricing"
+        headline="Fixed-price packages with the scope in writing."
+        description="Choose the package closest to the result you need. We’ll confirm the deliverables, milestones, and final quote together before work starts. Prices are in USD."
+      >
+        <Link href="/start" className={actionLink}>
+          Get a project quote →
+        </Link>
+        <Link href="/process" className={textLink}>
+          See how we work →
+        </Link>
+      </PageHero>
       <Section>
-        <Intro title="Service packages">
-          <DraftNotice>[DUMMY] Provisional pricing and timelines</DraftNotice>
-        </Intro>
+        <div className="mb-10">
+          <EditorialHeading label="Packages" title="Compare the work included">
+            Start with a focused launch, scope a complete build, or get ongoing
+            help with software you already run.
+          </EditorialHeading>
+        </div>
+        <PricingCards />
       </Section>
       <Section alternate>
-        <h2 className="mb-6 text-h2">Compare packages</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {packages.map(([name, price, timeline, details]) => (
-            <Card key={name}>
-              <h3 className="text-h3">{name}</h3>
-              <p className="my-2 font-semibold">
-                {price} · {timeline}
-              </p>
-              <p>{details}</p>
-            </Card>
-          ))}
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <EditorialHeading
+            label="Scope and quotes"
+            title="What your quote covers"
+          >
+            We agree on what you’ll receive, what the project costs, and when
+            you’ll review progress.
+          </EditorialHeading>
+          <EditorialPoints points={scope} />
         </div>
       </Section>
       <Section>
-        <h2 className="mb-4 text-h2">Scope and quotes</h2>
-        <p className="mb-5">
-          The final quote depends on the agreed scope, integrations, and
-          delivery requirements.
-        </p>
-        <ProjectLink />
+        <IntroCallCard />
       </Section>
     </>
   );

@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
-import { Intro, Section } from "@/components/site/content-layout";
+import Link from "next/link";
+import { PageHero } from "@/components/site/editorial-layout";
+import { Section, textLink } from "@/components/site/content-layout";
 import { NewsletterConfirmation } from "@/components/site/newsletter-form";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -23,21 +25,33 @@ export default async function NewsletterPage({
   const { mode } = await params;
   if (mode !== "confirm" && mode !== "unsubscribe") notFound();
   const { token } = await searchParams;
+  const confirming = mode === "confirm";
   return (
-    <Section>
-      <Intro
+    <>
+      <PageHero
         title={
-          mode === "confirm"
+          confirming
             ? "Confirm your subscription"
             : "Unsubscribe from the newsletter"
         }
+        headline="Manage your SOLVYN7 email updates."
+        description={
+          confirming
+            ? "Confirm to receive occasional updates from the studio."
+            : "Use the button below to stop receiving studio updates."
+        }
       />
-      <div className="mt-6">
-        <NewsletterConfirmation
-          mode={mode}
-          token={typeof token === "string" ? token : ""}
-        />
-      </div>
-    </Section>
+      <Section alternate>
+        <div className="max-w-xl space-y-5 rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8">
+          <NewsletterConfirmation
+            mode={mode}
+            token={typeof token === "string" ? token : ""}
+          />
+          <Link href="/" className={textLink}>
+            Return to SOLVYN7 →
+          </Link>
+        </div>
+      </Section>
+    </>
   );
 }

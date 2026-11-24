@@ -4,6 +4,8 @@
 @utility studio-palette-light {
   color-scheme: light;
   --studio-background: #ffffff;
+  --studio-scrollbar-thumb: #000;
+  --studio-accent-orange: #ae3815;
   --studio-surface: #f5f5f5;
   --studio-surface-subtle: #fafafa;
   --studio-surface-hover: #ebebeb;
@@ -21,6 +23,8 @@
 @utility studio-palette-dark {
   color-scheme: dark;
   --studio-background: #000000;
+  --studio-scrollbar-thumb: #fff;
+  --studio-accent-orange: #ff8055;
   --studio-surface: #111111;
   --studio-surface-subtle: #0a0a0a;
   --studio-surface-hover: #1a1a1a;
@@ -62,6 +66,7 @@
 }
 
 @theme inline {
+  --color-accent-orange: var(--studio-accent-orange);
   --color-background: var(--studio-background);
   --color-surface: var(--studio-surface);
   --color-surface-subtle: var(--studio-surface-subtle);
@@ -79,11 +84,9 @@
 }
 
 @theme static {
-  --color-accent: #6366F1;
-  --color-accent-hover: #e5572a;
+  --color-accent: #2563eb;
+  --color-accent-hover: #b43d19;
   --color-on-accent: #ffffff;
-  --color-accent-blue: #6a9bcc;
-  --color-accent-green: #788c5d;
 
   --font-serif: "Newsreader", "Tiempos Headline", "Ivar Headline", Georgia, serif;
   --font-display: "Newsreader", "Tiempos Headline", "Ivar Headline", Georgia, serif;
@@ -165,6 +168,26 @@ html:has(dialog[open]) {
 :focus-visible {
   outline: 2px solid var(--studio-focus);
   outline-offset: 2px;
+}
+
+/* Match scrollbars to the active palette, including inverted sections. */
+:root,
+.section-alternate {
+  scrollbar-color: var(--studio-scrollbar-thumb) var(--studio-background);
+}
+
+.home-card-track {
+  scrollbar-width: none;
+}
+
+.home-card-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-card-track {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
