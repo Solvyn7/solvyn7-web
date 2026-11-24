@@ -1,4 +1,11 @@
-import { DraftNotice, Section } from "@/components/site/content-layout";
+import Link from "next/link";
+import { EditorialHeading, PageHero } from "@/components/site/editorial-layout";
+import {
+  actionLink,
+  DraftNotice,
+  Section,
+  textLink,
+} from "@/components/site/content-layout";
 import { isStaging } from "@/lib/public-content";
 import { PublicForm } from "@/components/site/public-form";
 import { createPageMetadata } from "@/lib/seo";
@@ -19,29 +26,38 @@ export default async function CareersPage() {
 
   return (
     <>
-      <Section className="pt-8 sm:pt-14 pb-10">
-        <div className="max-w-3xl">
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-muted">
-              <span className="size-1.5 rounded-full bg-accent" />
-              Join the Studio
-            </span>
+      <PageHero
+        title="Careers"
+        headline="Help build software people rely on."
+        description="Our work spans product design, development, and the practical details of running software after release."
+      >
+        {enabled ? (
+          <a href="#apply" className={actionLink}>
+            Introduce yourself →
+          </a>
+        ) : (
+          <Link href="/about" className={actionLink}>
+            Meet the studio →
+          </Link>
+        )}
+        <Link href="/process" className={textLink}>
+          How we work →
+        </Link>
+      </PageHero>
+      {jobs.length === 0 && (!preview || enabled) && (
+        <Section alternate>
+          <div className="rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8">
+            <EditorialHeading
+              label="Open roles"
+              title="No roles are posted right now."
+            >
+              {enabled
+                ? "You can still introduce yourself and share work that reflects how you think."
+                : "Learn how we work and explore the products we’re building."}
+            </EditorialHeading>
           </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal leading-[1.12] tracking-tight text-foreground">
-            Careers
-          </h1>
-
-          <div className="mt-6 space-y-4 text-sm sm:text-base text-muted leading-relaxed">
-            <p>
-              We build and operate our own software alongside client projects. Our work spans product design, development, and the practical details of running software after release.
-            </p>
-            {jobs.length === 0 && (
-              <p className="text-sm text-muted">No roles are posted right now.</p>
-            )}
-          </div>
-        </div>
-      </Section>
+        </Section>
+      )}
 
       {preview && jobs.length === 0 && (
         <Section alternate className="py-12 sm:py-16">
@@ -51,10 +67,14 @@ export default async function CareersPage() {
               Product designer
             </h2>
             <p className="text-sm sm:text-base text-muted leading-relaxed">
-              This sample role shows how we describe our work. A product designer helps turn a brief into clear flows, builds clickable prototypes around important decisions, and works with engineering through implementation.
+              This sample role shows how we describe our work. A product
+              designer helps turn a brief into clear flows, builds clickable
+              prototypes around important decisions, and works with engineering
+              through implementation.
             </p>
             <p className="text-sm sm:text-base text-muted leading-relaxed">
-              A useful portfolio shows the starting problem, the alternatives you considered, and what you learned from the outcome.
+              A useful portfolio shows the starting problem, the alternatives
+              you considered, and what you learned from the outcome.
             </p>
           </div>
         </Section>
@@ -90,7 +110,7 @@ export default async function CareersPage() {
 
       {(enabled || preview) && (
         <Section className="py-14 sm:py-20">
-          <div className="max-w-3xl space-y-6">
+          <div id="apply" className="max-w-3xl scroll-mt-24 space-y-6">
             <h2 className="font-serif text-3xl font-normal text-foreground">
               Introduce yourself
             </h2>

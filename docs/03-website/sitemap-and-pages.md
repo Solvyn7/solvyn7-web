@@ -10,7 +10,7 @@ Dummy content on any page must carry the placeholder flag. See [placeholder regi
 /about                 About Us
 /services              Services
 /process               Process / How We Work
-/pricing               Pricing (UNLINKED, indexing pending)
+/pricing               Pricing (linked, noindex, omitted from XML sitemap)
 /start                 Start a Project (intake form, Recommended addition)
 /careers               Careers
 /contact               Contact

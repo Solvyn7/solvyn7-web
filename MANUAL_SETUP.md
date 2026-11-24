@@ -52,3 +52,11 @@ npm run test:e2e
 - Approve go-live after staging verification and the final QA pass. After the production smoke test, publish the Journal announcement and share it on your chosen channels.
 
 The current release status and task owners are in the [implementation plan](IMPLEMENTATION_PLAN.md).
+
+## Google Calendar intro calls
+
+Create an appointment schedule on the studio’s Google Calendar. Use Pakistan time (Asia/Karachi) and set weekday starts at 6, 7, 8, and 9 p.m. For 30-minute calls, add four separate 30-minute availability periods each weekday so Calendar offers only those four starts. Enable calendar conflict checks and choose Google Meet if calls should use it.
+
+Set `GOOGLE_CALENDAR_BOOKING_URL` to the schedule’s public booking link. To show the slot picker on the Contact page, also set `GOOGLE_CALENDAR_BOOKING_EMBED_URL` to the iframe `src` from Google Calendar’s inline booking page option. Set the variables before building or deploying. With neither value set, Contact accepts call requests by message.
+
+[Create an appointment schedule](https://support.google.com/calendar/answer/10729749) · [Share or embed the booking page](https://support.google.com/calendar/answer/10733297)

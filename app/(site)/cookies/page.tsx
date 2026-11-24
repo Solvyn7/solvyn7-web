@@ -12,15 +12,21 @@ export const metadata = createPageMetadata({
 export default function CookiesPage() {
   return (
     <LegalDraft
+      policy="cookies"
       title="Cookie policy"
+      description="Browser storage and analytics choices."
       sections={[
         [
           "Theme preference",
-          "Your browser keeps your light or dark theme selection in local storage.",
+          "The site remembers your light, dark, or system theme preference in your browser.",
         ],
         [
-          "Optional technologies",
-          "The studio site does not currently load an optional analytics integration. Review hosted platform behavior and any future integrations before finalizing this policy.",
+          "Analytics preferences",
+          "When optional analytics are enabled on the site, the preference control lets you allow or reject them. Your browser saves that choice and you can change it at the bottom of the site.",
+        ],
+        [
+          "External booking",
+          "If you open the Google Calendar booking page or load the inline calendar, you’re using Google’s service. It can use its own browser storage.",
         ],
       ]}
     />

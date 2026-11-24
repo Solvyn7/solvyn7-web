@@ -12,19 +12,25 @@ export const metadata = createPageMetadata({
 export default function PrivacyPage() {
   return (
     <LegalDraft
+      policy="privacy"
       title="Privacy policy"
+      description="How the site handles information you share."
       sections={[
         [
-          "What we collect",
-          "The project, contact, and careers forms collect the fields shown before submission. We use those details to respond to your request or review your interest.",
+          "Information you submit",
+          "Project and contact forms collect contact details and the information you provide about your inquiry. Careers intake, when open, also collects a portfolio or CV link.",
+        ],
+        [
+          "What we use it for",
+          "We use those details to respond to inquiries, discuss project scope, or review applications. The newsletter uses the email address you supply to confirm and manage a subscription.",
         ],
         [
           "Site preferences and spam prevention",
-          "This site stores your theme choice in your browser. We use short-lived submission counters to limit spam.",
+          "Your theme is saved in your browser. We use short-lived submission counters to help prevent spam. Optional analytics preferences are described in the cookie policy.",
         ],
         [
-          "Items for legal review",
-          "Confirm the operating entity, retention periods, service providers, and the contact process for privacy requests before publishing a final policy.",
+          "Intro calls and privacy questions",
+          "If you choose to use the Google Calendar booking flow, Google handles the appointment details. Contact the studio with questions about information you’ve shared.",
         ],
       ]}
     />

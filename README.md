@@ -33,7 +33,7 @@ Products: **Workup** is nearly built and prelaunch, with `useworkup.com` as its 
 ## 4. Main features (planned)
 
 - Public website: Home, About, Services, Process, Careers, Contact, Journal, Products and case studies, legal pages, 404, Coming Soon.
-- An unlinked pricing draft available in staging mode only.
+- A Pricing page linked from the public header. It shares the homepage package cards and stays out of search indexing.
 - A private admin dashboard. Phase 1 covers inquiries, content, products, media, newsletter list, careers and roles. Phase 2 adds analytics views, social, campaigns, bookings, reports and automation.
 
 ## 5. Project structure

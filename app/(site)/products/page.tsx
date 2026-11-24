@@ -1,4 +1,10 @@
-import { ProjectLink, Section } from "@/components/site/content-layout";
+import Link from "next/link";
+import { Section, textLink } from "@/components/site/content-layout";
+import {
+  EditorialHeading,
+  EditorialPoints,
+  PageHero,
+} from "@/components/site/editorial-layout";
 import { ProductShowcase } from "@/components/site/product-showcase";
 import { getPublicProducts } from "@/lib/public-content";
 import { createPageMetadata } from "@/lib/seo";
@@ -7,54 +13,59 @@ export const revalidate = 60;
 export const metadata = createPageMetadata({
   title: "Products Built by SOLVYN7",
   description:
-    "Explore the software products we build and operate at SOLVYN7, including Workup, LeanLoop, and Keelix.",
+    "Explore the software products we build at SOLVYN7, including Workup, LeanLoop, and Keelix.",
   path: "/products",
 });
+
+const productApproach = [
+  [
+    "Start with a real decision",
+    "Which lead should I pursue? What did a successful task cost? What should I review before sharing a build? Each product starts with one question that needs a clearer answer.",
+  ],
+  [
+    "Put the reason next to the answer",
+    "A match score, a cost figure, or a finding is more useful when you can see how it was reached and decide what to do next.",
+  ],
+  [
+    "Publish the current status",
+    "Check each product page for its current status. Prelaunch products introduce what we’re building and who it’s meant to help.",
+  ],
+] as const;
 
 export default async function ProductsPage() {
   const products = await getPublicProducts();
 
   return (
     <>
-      {/* Editorial Hero */}
-      <Section className="pt-8 sm:pt-14 pb-10">
-        <div className="max-w-4xl">
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-muted">
-              <span className="size-1.5 rounded-full bg-accent" />
-              Studio Software
-            </span>
-          </div>
-
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-normal leading-[1.12] tracking-tight text-foreground">
-            Products
-          </h1>
-
-          <div className="mt-8 grid gap-4 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-            <p>
-              We build software for decisions that are harder than they need to be. Explore what each product is intended to help with and see where it stands today.
-            </p>
-          </div>
+      <PageHero
+        title="Products"
+        headline="Independent software for specific, everyday work."
+        description="We build and own products for freelancers, AI teams, and people shipping software. Explore the workflows behind each product and see where it stands today."
+      >
+        <a href="#portfolio" className={textLink}>
+          Explore the portfolio ↓
+        </a>
+      </PageHero>
+      <Section alternate>
+        <div id="portfolio" className="scroll-mt-24">
+          <ProductShowcase products={products} showIntroCall />
         </div>
       </Section>
-
-      {/* Flagship Product Showcase */}
-      <Section alternate className="py-12 sm:py-16">
-        <ProductShowcase products={products} />
-      </Section>
-
-      {/* Project Inquiry CTA */}
-      <Section className="py-14 sm:py-20 text-center">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
-            Have a product idea to build?
-          </h2>
-          <p className="mt-4 mb-8 text-sm sm:text-base text-muted leading-relaxed">
-            We partner with founders and product teams to design, architect, and ship new tools on a fixed-scope basis.
-          </p>
-          <div className="flex justify-center">
-            <ProjectLink />
+      <Section>
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <div className="space-y-4">
+            <EditorialHeading
+              label="Product approach"
+              title="How we choose what to build"
+            >
+              We want each product to make one part of someone’s work easier to
+              understand and act on.
+            </EditorialHeading>
+            <Link href="/about" className={textLink}>
+              Meet the studio →
+            </Link>
           </div>
+          <EditorialPoints points={productApproach} />
         </div>
       </Section>
     </>

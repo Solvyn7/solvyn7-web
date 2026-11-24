@@ -1,5 +1,6 @@
 import { Section } from "@/components/site/content-layout";
-import { Wordmark } from "@/components/site/wordmark";
+import { CompassRoseIllustration } from "@/components/site/editorial-illustrations";
+import { PageHero, EditorialHeading } from "@/components/site/editorial-layout";
 import { NewsletterForm } from "@/components/site/newsletter-form";
 import { newsletterEnabled } from "@/lib/newsletter-availability";
 import { createPageMetadata } from "@/lib/seo";
@@ -14,30 +15,38 @@ export const metadata = createPageMetadata({
 
 export default function ComingSoonPage() {
   return (
-    <Section className="pt-16 sm:pt-24 pb-20">
-      <div className="max-w-2xl mx-auto text-center space-y-6">
-        <div className="flex justify-center mb-4">
-          <Wordmark />
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-1 text-xs font-medium text-muted">
-          <span className="size-1.5 rounded-full bg-accent" />
-          Prelaunch Mode
-        </span>
-        <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-foreground">
-          Coming soon
-        </h1>
-        <p className="text-sm sm:text-base text-muted leading-relaxed max-w-md mx-auto">
-          We’re getting the SOLVYN7 studio website and flagship software products ready to launch.
-        </p>
-        {newsletterEnabled() && (
-          <div className="mt-8 max-w-md mx-auto pt-6 border-t border-border/80">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted mb-3">
-              Receive launch updates
-            </h2>
-            <NewsletterForm />
+    <>
+      <PageHero
+        title="Coming soon"
+        headline="Independent software from SOLVYN7."
+        description="We’re preparing the studio website and developing Workup, LeanLoop, and Keelix."
+      />
+      <Section alternate>
+        <div className="grid items-center gap-8 lg:grid-cols-2">
+          <div className="rounded-3xl border border-border bg-surface-subtle p-6">
+            <CompassRoseIllustration />
           </div>
-        )}
-      </div>
-    </Section>
+          <div className="min-w-0">
+            <EditorialHeading
+              label="Studio launch"
+              title={
+                newsletterEnabled()
+                  ? "Get the launch update"
+                  : "What we’re building"
+              }
+            >
+              {newsletterEnabled()
+                ? "Leave your email to hear when there’s news from the studio."
+                : "Our products focus on freelance lead discovery, AI workflow costs, and release readiness."}
+            </EditorialHeading>
+            {newsletterEnabled() && (
+              <div className="mt-6">
+                <NewsletterForm />
+              </div>
+            )}
+          </div>
+        </div>
+      </Section>
+    </>
   );
 }
