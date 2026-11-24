@@ -10,7 +10,7 @@ import {
   type RefObject,
 } from "react";
 import { ThemeSwitch } from "./theme-switch";
-import { StudioMark } from "./wordmark";
+import { Wordmark } from "./wordmark";
 
 export type SearchEntry = { href: string; label: string; description: string };
 
@@ -100,8 +100,13 @@ const home = {
   description: "Return to the studio homepage.",
 };
 const suggested = [work[0], work[1], work[2], work[3]];
+
+// Anthropic pill style trigger
 const triggerClass =
-  "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-control px-2.5 text-small font-medium hover:bg-surface";
+  "inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface-subtle/80 px-3 py-1 text-xs font-medium text-foreground transition-all duration-feedback hover:bg-surface-hover hover:border-control-border focus-visible:outline-2 focus-visible:outline-focus";
+
+const activeTriggerClass =
+  "bg-surface border-control-border font-semibold shadow-xs";
 
 export function PrimaryLinks({
   side,
@@ -132,25 +137,28 @@ export function PrimaryLinks({
   return (
     <nav
       aria-label={side === "left" ? "Work" : "Studio shortcuts"}
-      className="relative grid grid-cols-3 items-center justify-items-center gap-x-1 sm:grid-cols-5 xl:flex"
+      className="flex flex-wrap items-center justify-center gap-1.5 xl:justify-start"
     >
-      {links.map(({ href, label }) => (
-        <Link
-          key={href}
-          href={href}
-          className={triggerClass + " aria-[current=page]:underline"}
-          aria-current={pathname === href ? "page" : undefined}
-        >
-          {label}
-        </Link>
-      ))}
+      {links.map(({ href, label }) => {
+        const isActive = pathname === href;
+        return (
+          <Link
+            key={href}
+            href={href}
+            className={`${triggerClass} ${isActive ? activeTriggerClass : ""}`}
+            aria-current={isActive ? "page" : undefined}
+          >
+            {label}
+          </Link>
+        );
+      })}
       {groups
         .filter(({ entries }) => entries.length)
         .map(({ title, entries }) => (
           <details
             key={title}
             name="header-nav"
-            className="group xl:relative"
+            className="group relative"
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget))
                 event.currentTarget.open = false;
@@ -169,14 +177,25 @@ export function PrimaryLinks({
               }
             >
               {title}
-              <span aria-hidden="true" className="group-open:rotate-180">
-                ⌄
-              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                className="size-3 text-muted transition-transform duration-feedback group-open:rotate-180"
+              >
+                <path
+                  d="m4 6 4 4 4-4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </summary>
             <ul
               className={
-                "absolute inset-x-0 top-full z-20 max-h-72 overflow-auto rounded-panel border border-border bg-background p-2 shadow-overlay xl:w-56 " +
-                (side === "left" ? "xl:right-auto" : "xl:left-auto")
+                "absolute top-[calc(100%+6px)] z-30 min-w-52 max-h-80 overflow-auto rounded-xl border border-border bg-background/98 p-1.5 shadow-overlay backdrop-blur-md " +
+                (side === "left" ? "left-0" : "right-0")
               }
             >
               {entries.map(({ href, label }) => (
@@ -184,13 +203,16 @@ export function PrimaryLinks({
                   <Link
                     href={href}
                     aria-current={pathname === href ? "page" : undefined}
-                    className="flex min-h-11 items-center rounded-control px-2 text-small hover:bg-surface aria-[current=page]:underline"
+                    className="flex min-h-8.5 items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-surface transition-colors aria-[current=page]:bg-surface aria-[current=page]:font-semibold"
                     onClick={(event) => {
                       const disclosure = event.currentTarget.closest("details");
                       if (disclosure) disclosure.open = false;
                     }}
                   >
-                    {label}
+                    <span>{label}</span>
+                    <span aria-hidden="true" className="text-muted text-[10px]">
+                      →
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -204,7 +226,8 @@ export function PrimaryLinks({
 function UtilityIcon({ name }: { name: "search" | "menu" | "close" }) {
   const paths = {
     search: "M10.5 3.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM16 16l4 4",
-    menu: "M4 7h16M4 12h16M4 17h10",
+    // Anthropic signature 2-bar minimalist menu
+    menu: "M3.5 8.5h17M3.5 15.5h17",
     close: "m6 6 12 12M18 6 6 18",
   };
   return (
@@ -213,54 +236,72 @@ function UtilityIcon({ name }: { name: "search" | "menu" | "close" }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={1.75}
       strokeLinecap="round"
-      className="size-[18px]"
+      className="size-4"
     >
       <path d={paths[name]} />
     </svg>
   );
 }
 
-function EntryGrid({
+function MenuCategory({
+  title,
   entries,
   close,
-  compact = false,
 }: {
+  title: string;
   entries: SearchEntry[];
   close: () => void;
-  compact?: boolean;
 }) {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
   return (
-    <ul
-      className={
-        compact
-          ? "grid gap-2 sm:grid-cols-2"
-          : "grid gap-2 min-[375px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-      }
-    >
-      {entries.map(({ href, label, description }) => (
-        <li key={href} className="min-w-0">
-          <Link
-            href={href}
-            onClick={close}
-            aria-current={pathname === href ? "page" : undefined}
-            className="group block h-full rounded-control border border-border bg-surface px-3 py-3 hover:border-control-border"
-          >
-            <span className="flex items-start justify-between gap-2 text-small font-semibold group-hover:underline">
-              {label}
-              <span aria-hidden="true" className="shrink-0 text-muted">
-                ↗
-              </span>
-            </span>
-            <span className="mt-1 block text-small text-muted">
-              {description}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="border-b border-border/60 last:border-b-0">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-between py-4 text-left"
+      >
+        <span className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+          {title}
+        </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          className={
+            "size-4 text-muted transition-transform duration-200 " +
+            (open ? "rotate-180" : "")
+          }
+        >
+          <path
+            d="m4 6 4 4 4-4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+      {open && (
+        <ul className="pb-4 pl-1 grid gap-1">
+          {entries.map(({ href, label }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                onClick={close}
+                aria-current={pathname === href ? "page" : undefined}
+                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors aria-[current=page]:text-foreground aria-[current=page]:font-semibold"
+              >
+                <span>{label}</span>
+                <span aria-hidden="true" className="text-xs">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -283,8 +324,8 @@ function SiteDialog({
       ref={dialog}
       aria-labelledby={id}
       className={
-        "fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-auto overscroll-contain rounded-panel border border-border bg-background p-0 text-foreground shadow-overlay backdrop:bg-black/60 " +
-        (wide ? "max-w-6xl sm:max-h-[84dvh]" : "max-w-2xl")
+        "fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] overflow-auto overscroll-contain rounded-2xl border border-border bg-background p-0 text-foreground shadow-overlay backdrop:bg-black/50 backdrop:backdrop-blur-xs " +
+        (wide ? "max-w-6xl sm:max-h-[90dvh]" : "max-w-4xl")
       }
       onClose={onClose}
       onPointerDown={(event) => {
@@ -301,21 +342,20 @@ function SiteDialog({
       }}
     >
       <div>
-        <div className="sticky top-0 z-10 flex items-center gap-3 bg-background px-4 py-4 sm:px-7">
-          <StudioMark />
-          <h2 id={id} className="min-w-0 flex-1 font-display text-h3">
-            {title}
-          </h2>
+        <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-border/70 bg-background/95 px-5 py-4 backdrop-blur-md sm:px-8">
+          <Wordmark />
+          <h2 id={id} className="sr-only">{title}</h2>
+          <div className="min-w-0 flex-1" />
           <button
             type="button"
             aria-label={wide ? "Close menu" : "Close search"}
-            className={triggerClass}
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle hover:bg-surface-hover text-foreground transition-colors"
             onClick={() => dialog.current?.close()}
           >
             <UtilityIcon name="close" />
           </button>
         </div>
-        <div className="grid gap-6 px-4 pb-4 sm:px-7 sm:pb-7">{children}</div>
+        <div className="grid gap-6 p-5 sm:p-8">{children}</div>
       </div>
     </dialog>
   );
@@ -335,7 +375,18 @@ export function SiteTools({
   const searchButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const [query, setQuery] = useState("");
-  const groups = [
+
+  const menuCategories = [
+    { label: "Work", entries: [home, ...work] },
+    { label: "Products", entries: products },
+    { label: "Studio", entries: studio },
+    { label: "Legal", entries: policies },
+    ...(preview.length
+      ? [{ label: "Preview", entries: [...reviewPages, ...preview] }]
+      : []),
+  ];
+
+  const searchGroups = [
     { label: "Work", entries: [home, ...work] },
     { label: "Products", entries: products },
     { label: "Studio", entries: studio },
@@ -346,8 +397,9 @@ export function SiteTools({
       entries: preview.length ? [...reviewPages, ...preview] : [],
     },
   ];
+
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const results = groups
+  const results = searchGroups
     .flatMap(({ entries }) => entries)
     .filter(({ label, description }) =>
       terms.every((term) =>
@@ -377,7 +429,7 @@ export function SiteTools({
         type="button"
         aria-label="Search site"
         aria-haspopup="dialog"
-        className={triggerClass}
+        className="inline-flex size-8.5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle/80 hover:bg-surface-hover hover:border-control-border text-foreground transition-all duration-feedback focus-visible:outline-2 focus-visible:outline-focus"
         onClick={() => search.current?.showModal()}
       >
         <UtilityIcon name="search" />
@@ -387,12 +439,13 @@ export function SiteTools({
         type="button"
         aria-label="Open menu"
         aria-haspopup="dialog"
-        className={triggerClass}
+        className="inline-flex size-8.5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle/80 hover:bg-surface-hover hover:border-control-border text-foreground transition-all duration-feedback focus-visible:outline-2 focus-visible:outline-focus"
         onClick={() => menu.current?.showModal()}
       >
         <UtilityIcon name="menu" />
       </button>
 
+      {/* Search Dialog */}
       <SiteDialog
         dialog={search}
         title="Search SOLVYN7"
@@ -401,64 +454,84 @@ export function SiteTools({
           searchButton.current?.focus();
         }}
       >
-        <input
-          autoFocus
-          type="search"
-          aria-label="Search pages and products"
-          placeholder="Try Workup or web development"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          className="min-h-12 w-full rounded-control border border-control-border bg-surface px-3 text-body"
-        />
+        <div className="relative">
+          <input
+            autoFocus
+            type="search"
+            aria-label="Search pages and products"
+            placeholder="Search products, services, notes..."
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            className="min-h-12 w-full rounded-xl border border-control-border bg-surface-subtle px-4 text-sm text-foreground placeholder:text-muted focus:border-foreground focus:outline-none"
+          />
+        </div>
         {terms.length ? (
-          <div className="grid gap-3">
-            <p role="status" className="text-small text-muted">
+          <div className="grid gap-4">
+            <p role="status" className="text-sm text-muted">
               {results.length
                 ? results.length +
                   (results.length === 1 ? " result" : " results")
                 : "No matches. Try a product or service name."}
             </p>
-            <EntryGrid
-              entries={results}
-              compact
-              close={() => search.current?.close()}
-            />
+            <ul className="grid gap-1">
+              {results.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => search.current?.close()}
+                    className="flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-surface-subtle transition-colors"
+                  >
+                    <span>{label}</span>
+                    <span aria-hidden="true" className="text-sm text-muted">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         ) : (
-          <div className="grid gap-3">
-            <div>
-              <h3 className="font-semibold">Quick links</h3>
-              <p className="text-small text-muted">
-                Open a popular destination without typing a query.
-              </p>
-            </div>
-            <EntryGrid
-              entries={suggested}
-              compact
-              close={() => search.current?.close()}
-            />
+          <div className="grid gap-4">
+            <h3 className="text-xl font-semibold tracking-tight text-foreground">
+              Quick links
+            </h3>
+            <ul className="grid gap-1">
+              {suggested.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => search.current?.close()}
+                    className="flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors"
+                  >
+                    <span>{label}</span>
+                    <span aria-hidden="true" className="text-sm">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </SiteDialog>
 
+      {/* Menu Dialog — Categorized with large headings and dropdowns */}
       <SiteDialog
         dialog={menu}
         title="Explore SOLVYN7"
         wide
         onClose={() => menuButton.current?.focus()}
       >
-        <ThemeSwitch />
-        <nav aria-label="Site menu" className="grid gap-6">
-          {groups
+        <div className="flex items-center justify-between border-b border-border/70 pb-4">
+          <span className="text-sm font-medium text-muted">Theme preference</span>
+          <ThemeSwitch />
+        </div>
+        <nav aria-label="Site menu" className="grid gap-0">
+          {menuCategories
             .filter(({ entries }) => entries.length > 0)
             .map(({ label, entries }) => (
-              <section key={label} className="grid gap-2">
-                <h3 className="text-small font-semibold text-muted">{label}</h3>
-                <EntryGrid
-                  entries={entries}
-                  close={() => menu.current?.close()}
-                />
-              </section>
+              <MenuCategory
+                key={label}
+                title={label}
+                entries={entries}
+                close={() => menu.current?.close()}
+              />
             ))}
         </nav>
       </SiteDialog>

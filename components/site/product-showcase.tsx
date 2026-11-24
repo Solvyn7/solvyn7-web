@@ -33,18 +33,19 @@ export function ProductImage({ slug, name }: { slug: string; name: string }) {
     : undefined;
   if (!image) return null;
   return (
-    <figure>
-      <div className="relative aspect-[16/8] overflow-hidden rounded-panel border border-border bg-surface">
+    <figure className="group">
+      <div className="relative aspect-[16/9] sm:aspect-[16/8] overflow-hidden rounded-2xl border border-border bg-surface-subtle shadow-xs transition-all duration-300 group-hover:border-control-border">
         <Image
           src={image}
           alt={`${name} interface preview`}
           fill
           sizes="(min-width: 1024px) 70vw, 100vw"
-          className="object-cover object-top"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
         />
       </div>
-      <figcaption className="mt-1 text-small text-muted">
-        Prelaunch preview
+      <figcaption className="mt-2 text-xs text-muted flex items-center justify-between">
+        <span>Prelaunch preview</span>
+        <span className="font-mono text-[11px]">SOLVYN7 Product</span>
       </figcaption>
     </figure>
   );
@@ -56,51 +57,61 @@ export function ProductShowcase({
   products: Awaited<ReturnType<typeof getPublicProducts>>;
 }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_2.65fr]">
-      <div className="self-start lg:sticky lg:top-8">
-        <StudioMark />
-        <h2 className="mt-4 font-display text-h2">Our products</h2>
-        <p className="mt-3 max-w-xs text-small text-muted">
-          Three products in development, each built around a specific decision
-          people make at work.
+    <div className="grid gap-10 lg:grid-cols-[1fr_2.5fr]">
+      <div className="self-start lg:sticky lg:top-24 space-y-4">
+        <div className="flex items-center gap-3">
+          <StudioMark />
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Portfolio
+          </span>
+        </div>
+        <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
+          Our products
+        </h2>
+        <p className="max-w-xs text-xs sm:text-sm text-muted leading-relaxed">
+          Three independent software products in active development, each built
+          to make a difficult operational decision clearer.
         </p>
       </div>
+
       <div className="grid gap-14 sm:gap-20">
         {products.map((product) => {
           const notes = Object.hasOwn(productNotes, product.slug)
             ? productNotes[product.slug]
             : undefined;
           return (
-            <article key={product.slug} className="grid gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
+            <article
+              key={product.slug}
+              className="rounded-3xl border border-border bg-surface-subtle/80 p-6 sm:p-8 space-y-6 transition-all duration-200 hover:border-control-border hover:bg-surface"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/80 pb-5">
+                <div className="flex min-w-0 items-center gap-3.5">
                   <span
                     aria-hidden="true"
-                    className="grid size-11 shrink-0 place-items-center rounded-control border border-border bg-surface font-display text-xl"
+                    className="grid size-12 shrink-0 place-items-center rounded-2xl border border-border bg-surface font-serif text-xl text-foreground font-semibold shadow-xs"
                   >
                     {product.name.slice(0, 1).toUpperCase()}
                   </span>
                   <div>
                     <Link
                       href={`/products/${product.slug}`}
-                      className="font-semibold hover:underline hover:underline-offset-4"
+                      className="font-sans text-xl font-bold tracking-tight text-foreground hover:text-accent transition-colors"
                     >
                       {product.name}
                     </Link>
-                    <p className="text-small text-muted">
-                      {notes?.category ?? "A SOLVYN7 product"}
+                    <p className="text-xs text-muted">
+                      {notes?.category ?? "A SOLVYN7 company"}
                     </p>
                   </div>
                 </div>
+
                 {product.status === "live" && product.productUrl ? (
                   <a className={actionLink} href={product.productUrl}>
-                    Visit {product.name}{" "}
-                    <span aria-hidden="true" className="ml-2">
-                      ↗
-                    </span>
+                    Visit {product.name} <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
-                  <span className="inline-flex min-h-11 items-center rounded-control border border-control-border px-4 text-small">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-control-border bg-surface px-3.5 py-1 text-xs font-medium text-muted">
+                    <span className="size-1.5 rounded-full bg-accent" />
                     {product.status === "live"
                       ? "Live"
                       : product.status === "early_access"
@@ -109,24 +120,41 @@ export function ProductShowcase({
                   </span>
                 )}
               </div>
+
               {product.draft && (
                 <DraftNotice>[DUMMY] Working product description</DraftNotice>
               )}
-              <div>
-                <h3 className="font-display text-h3">
+
+              <div className="space-y-2">
+                <h3 className="font-serif text-2xl font-normal tracking-tight text-foreground">
                   {product.oneLiner || product.name}
                 </h3>
                 {(product.description || notes?.description) && (
-                  <p className="mt-2 max-w-reading text-muted">
+                  <p className="max-w-reading text-sm sm:text-base text-muted leading-relaxed">
                     {notes?.description ?? product.description}
                   </p>
                 )}
               </div>
+
               <ProductImage slug={product.slug} name={product.name} />
+
+              <div className="pt-2 flex items-center justify-between">
+                <Link
+                  href={`/products/${product.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent transition-colors"
+                >
+                  Explore {product.name} details <span aria-hidden="true">→</span>
+                </Link>
+                <span className="text-xs text-muted font-mono">
+                  A SOLVYN7 company
+                </span>
+              </div>
             </article>
           );
         })}
-        {!products.length && <p>Product announcements will appear here.</p>}
+        {!products.length && (
+          <p className="text-sm text-muted">Product announcements will appear here.</p>
+        )}
       </div>
     </div>
   );

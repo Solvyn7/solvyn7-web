@@ -4,7 +4,7 @@ export function Badge({ className = "", ...props }: ComponentProps<"span">) {
   return (
     <span
       {...props}
-      className={`inline-flex rounded-full border border-control-border px-2 py-1 text-small ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-subtle px-3 py-0.5 text-xs font-medium text-muted ${className}`}
     />
   );
 }
@@ -13,7 +13,7 @@ export function Card({ className = "", ...props }: ComponentProps<"div">) {
   return (
     <div
       {...props}
-      className={`rounded-panel border border-border bg-surface p-6 ${className}`}
+      className={`rounded-2xl border border-border bg-surface-subtle/80 p-6 shadow-xs transition-all duration-200 hover:border-control-border hover:bg-surface ${className}`}
     />
   );
 }

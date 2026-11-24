@@ -25,38 +25,38 @@ export async function SiteHeader() {
       })),
     preview: isStaging()
       ? [
-          {
-            href: "/journal/studio-preview",
-            label: "Studio journal sample",
-            description:
-              "Read a draft article about how we choose product ideas.",
-          },
-          ...products
-            .filter(({ slug }) =>
-              ["workup", "keelix", "leanloop"].includes(slug),
-            )
-            .map(({ slug, name }) => ({
-              href: "/products/" + slug + "/case-study",
-              label: name + " case study",
-              description: "Review the product’s draft case study.",
-            })),
-        ]
+        {
+          href: "/journal/studio-preview",
+          label: "Studio journal sample",
+          description:
+            "Read a draft article about how we choose product ideas.",
+        },
+        ...products
+          .filter(({ slug }) =>
+            ["workup", "keelix", "leanloop"].includes(slug),
+          )
+          .map(({ slug, name }) => ({
+            href: "/products/" + slug + "/case-study",
+            label: name + " case study",
+            description: "Review the product’s draft case study.",
+          })),
+      ]
       : [],
   };
   return (
-    <header className="relative bg-background">
-      <div className="mx-auto grid min-h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-gutter">
-        <div className="col-span-3 row-start-2 xl:col-span-1 xl:col-start-1 xl:row-start-1">
+    <header className="sticky top-1 z-40 bg-background/90 backdrop-blur-md transition-colors">
+      <div className="mx-auto grid min-h-14 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-gutter py-2 xl:py-2.5">
+        <div className="hidden xl:col-span-1 xl:col-start-1 xl:row-start-1 xl:block xl:pt-0">
           <PrimaryLinks side="left" {...destinations} />
         </div>
-        <div className="col-start-2 row-start-1 flex min-h-16 items-center">
+        <div className="col-start-1 xl:col-start-2 row-start-1 flex min-h-12 items-center px-4 xl:justify-center">
           <Wordmark />
         </div>
-        <div className="contents xl:col-start-3 xl:row-start-1 xl:flex xl:items-center xl:justify-end xl:gap-1">
-          <div className="col-span-3 row-start-3">
+        <div className="contents xl:col-start-3 xl:row-start-1 xl:flex xl:items-center xl:justify-end xl:gap-2">
+          <div className="hidden xl:block xl:pt-0">
             <PrimaryLinks side="right" {...destinations} />
           </div>
-          <div className="col-start-3 row-start-1 flex items-center justify-end">
+          <div className="col-start-3 row-start-1 flex items-center justify-end gap-1.5">
             <SiteTools {...destinations} />
           </div>
         </div>

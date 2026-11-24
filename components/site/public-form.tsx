@@ -86,8 +86,8 @@ export function PublicForm({ kind }: { kind: FormKind }) {
         </Select>
       )}
       {kind !== "careers" && (
-        <div className="grid gap-1">
-          <label htmlFor={`${kind}-message`}>
+        <div className="grid gap-1.5">
+          <label htmlFor={`${kind}-message`} className="text-xs font-semibold uppercase tracking-wider text-muted">
             {kind === "project" ? "Project description" : "Message"}
           </label>
           <textarea
@@ -104,11 +104,11 @@ export function PublicForm({ kind }: { kind: FormKind }) {
             aria-describedby={
               state.fields?.message ? `${kind}-message-error` : undefined
             }
-            className="rounded-control border border-control-border bg-background px-3 py-2"
+            className="min-h-28 w-full rounded-xl border border-control-border bg-surface-subtle/70 px-4 py-2.5 text-sm text-foreground placeholder:text-muted focus:border-foreground focus:bg-background focus:outline-none transition-all"
           />
           {state.fields?.message && (
-            <p id={`${kind}-message-error`} className="text-small">
-              Error: {state.fields.message}
+            <p id={`${kind}-message-error`} className="text-xs font-medium text-danger">
+              <strong>Error:</strong> {state.fields.message}
             </p>
           )}
         </div>

@@ -50,77 +50,91 @@ export default async function CaseStudyPage({
   );
   if (!product) notFound();
   const published = await readCaseStudy(slug);
+
   if (published)
     return (
       <>
-        <Section>
-          <Intro title={`${product.name} case study`} />
+        <Section className="pt-8 sm:pt-14 pb-10">
+          <Intro title={`${product.name} case study`}>
+            <p className="font-mono text-xs text-muted">A SOLVYN7 Case Study</p>
+          </Intro>
         </Section>
-        <Section alternate>
-          <ProductImage slug={slug} name={product.name} />
+        <Section alternate className="py-12">
+          <div className="max-w-4xl mx-auto">
+            <ProductImage slug={slug} name={product.name} />
+          </div>
         </Section>
-        <Section>
-          <dl className="grid max-w-reading gap-6">
+        <Section className="py-12 sm:py-16">
+          <dl className="grid max-w-reading gap-8">
             {published.sections.map(({ key, body, isPlaceholder }) => (
-              <div key={key}>
-                <dt className="text-h3">{labels[key] ?? key}</dt>
-                <dd className="whitespace-pre-wrap break-words">
+              <div
+                key={key}
+                className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2"
+              >
+                <dt className="font-serif text-xl font-normal text-foreground">
+                  {labels[key] ?? key}
+                </dt>
+                <dd className="text-sm sm:text-base text-muted leading-relaxed whitespace-pre-wrap break-words">
                   {isPlaceholder && (
-                    <DraftNotice>[DUMMY] Flagged content</DraftNotice>
+                    <div className="mb-2">
+                      <DraftNotice>[DUMMY] Flagged content</DraftNotice>
+                    </div>
                   )}
                   {body}
                 </dd>
               </div>
             ))}
           </dl>
-          <div className="mt-6">
+          <div className="mt-10">
             <ProjectLink />
           </div>
         </Section>
       </>
     );
+
   if (!isStaging() || !Object.hasOwn(caseStudies, slug)) notFound();
   const [problem, approach, buildNotes] =
     caseStudies[slug as keyof typeof caseStudies];
 
   return (
     <>
-      <Section>
+      <Section className="pt-8 sm:pt-14 pb-10">
         <Intro title={`${product.name} case study`}>
           <DraftNotice>[DUMMY] Staging case study</DraftNotice>
+          <p className="font-mono text-xs text-muted">Architecture & Product Rationale</p>
         </Intro>
       </Section>
-      <Section alternate>
-        <ProductImage slug={slug} name={product.name} />
+      <Section alternate className="py-12">
+        <div className="max-w-4xl mx-auto">
+          <ProductImage slug={slug} name={product.name} />
+        </div>
       </Section>
-      <Section>
+      <Section className="py-12 sm:py-16">
         <dl className="grid max-w-reading gap-6">
-          <div>
-            <dt className="text-h3">Problem</dt>
-            <dd>{problem}</dd>
+          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
+            <dt className="font-serif text-xl font-normal text-foreground">Problem</dt>
+            <dd className="text-sm sm:text-base text-muted leading-relaxed">{problem}</dd>
           </div>
-          <div>
-            <dt className="text-h3">Approach</dt>
-            <dd>{approach}</dd>
+          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
+            <dt className="font-serif text-xl font-normal text-foreground">Approach</dt>
+            <dd className="text-sm sm:text-base text-muted leading-relaxed">{approach}</dd>
           </div>
-          <div>
-            <dt className="text-h3">Solution and build notes</dt>
-            <dd>{buildNotes}</dd>
+          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
+            <dt className="font-serif text-xl font-normal text-foreground">Solution and build notes</dt>
+            <dd className="text-sm sm:text-base text-muted leading-relaxed">{buildNotes}</dd>
           </div>
-          <div>
-            <dt className="text-h3">Results</dt>
-            <dd>Results will appear after launch.</dd>
+          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
+            <dt className="font-serif text-xl font-normal text-foreground">Results</dt>
+            <dd className="text-sm sm:text-base text-muted leading-relaxed">Results will appear after launch.</dd>
           </div>
-          <div>
-            <dt className="text-h3">Lessons and next steps</dt>
-            <dd>
-              Review this design against realistic examples before drawing
-              conclusions about its impact. Use those observations to decide
-              what to improve before release.
+          <div className="rounded-2xl border border-border bg-surface-subtle/60 p-6 space-y-2">
+            <dt className="font-serif text-xl font-normal text-foreground">Lessons and next steps</dt>
+            <dd className="text-sm sm:text-base text-muted leading-relaxed">
+              Review this design against realistic examples before drawing conclusions about its impact. Use those observations to decide what to improve before release.
             </dd>
           </div>
         </dl>
-        <div className="mt-6">
+        <div className="mt-10">
           <ProjectLink />
         </div>
       </Section>

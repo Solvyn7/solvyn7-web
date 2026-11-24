@@ -13,18 +13,18 @@ export function Toast({ message, tone = "status", onDismiss }: ToastProps) {
     <div
       className={
         message
-          ? "flex items-center gap-3 rounded-panel border border-control-border bg-surface p-3 shadow-overlay"
+          ? "flex items-center gap-3 rounded-2xl border border-border bg-surface-subtle p-3.5 shadow-overlay backdrop-blur-md"
           : undefined
       }
     >
       <div
-        className={tone === "status" && message ? undefined : "sr-only"}
+        className={tone === "status" && message ? "text-xs sm:text-sm text-foreground" : "sr-only"}
         role="status"
       >
         {tone === "status" ? message : null}
       </div>
       <div
-        className={tone === "error" && message ? undefined : "sr-only"}
+        className={tone === "error" && message ? "text-xs sm:text-sm text-danger font-medium" : "sr-only"}
         role="alert"
       >
         {tone === "error" && message ? (
@@ -34,7 +34,7 @@ export function Toast({ message, tone = "status", onDismiss }: ToastProps) {
         ) : null}
       </div>
       {message && onDismiss && (
-        <Button variant="secondary" onClick={onDismiss}>
+        <Button variant="secondary" onClick={onDismiss} className="text-xs">
           Dismiss
         </Button>
       )}
