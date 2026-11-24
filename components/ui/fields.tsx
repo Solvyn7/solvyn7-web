@@ -3,7 +3,7 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 type FieldProps = { label: ReactNode; hint?: ReactNode; error?: string };
 
 const fieldClass =
-  "min-h-11 w-full rounded-control border border-control-border bg-background px-3 py-2 text-foreground aria-invalid:border-2 disabled:cursor-not-allowed disabled:opacity-60";
+  "min-h-11 w-full rounded-xl border border-control-border bg-surface-subtle/70 px-4 py-2.5 text-sm text-foreground placeholder:text-muted focus:border-foreground focus:bg-background focus:outline-none transition-all aria-invalid:border-2 aria-invalid:border-danger disabled:cursor-not-allowed disabled:opacity-60";
 
 function useField(
   id: string | undefined,
@@ -33,12 +33,12 @@ function FieldMessages({
   return (
     <>
       {hintId && (
-        <p id={hintId} className="text-small text-muted">
+        <p id={hintId} className="text-xs text-muted leading-relaxed">
           {hint}
         </p>
       )}
       {errorId && (
-        <p id={errorId} className="text-small text-danger">
+        <p id={errorId} className="text-xs font-medium text-danger">
           <strong>Error:</strong> {error}
         </p>
       )}
@@ -58,8 +58,10 @@ export function Input({
 }: ComponentProps<"input"> & FieldProps) {
   const field = useField(id, description, hint, error);
   return (
-    <div className="grid gap-1">
-      <label htmlFor={field.id}>{label}</label>
+    <div className="grid gap-1.5">
+      <label htmlFor={field.id} className="text-xs font-semibold uppercase tracking-wider text-muted">
+        {label}
+      </label>
       <input
         {...props}
         id={field.id}
@@ -89,8 +91,10 @@ export function Select({
 }: ComponentProps<"select"> & FieldProps) {
   const field = useField(id, description, hint, error);
   return (
-    <div className="grid gap-1">
-      <label htmlFor={field.id}>{label}</label>
+    <div className="grid gap-1.5">
+      <label htmlFor={field.id} className="text-xs font-semibold uppercase tracking-wider text-muted">
+        {label}
+      </label>
       <select
         {...props}
         id={field.id}
@@ -120,16 +124,16 @@ export function Checkbox({
 }: Omit<ComponentProps<"input">, "type"> & FieldProps) {
   const field = useField(id, description, hint, error);
   return (
-    <div className="grid gap-1">
+    <div className="grid gap-1.5">
       <label
         htmlFor={field.id}
-        className="inline-flex min-h-11 w-fit items-center gap-3"
+        className="inline-flex min-h-9 w-fit items-center gap-3 cursor-pointer text-xs sm:text-sm text-foreground/90"
       >
         <input
           {...props}
           type="checkbox"
           id={field.id}
-          className={`size-5 shrink-0 accent-primary disabled:opacity-60 ${className}`}
+          className={`size-4.5 shrink-0 rounded border-control-border accent-accent disabled:opacity-60 ${className}`}
           aria-describedby={field.describedBy}
           aria-invalid={error ? true : invalid}
         />

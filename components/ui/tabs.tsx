@@ -56,7 +56,7 @@ export function Tabs({
       <div
         role="tablist"
         aria-label={label}
-        className="flex flex-wrap gap-2 border-b border-border"
+        className="flex flex-wrap gap-2 border-b border-border/80"
       >
         {items.map((item, index) => (
           <button
@@ -72,7 +72,7 @@ export function Tabs({
             aria-selected={active?.id === item.id}
             disabled={item.disabled}
             tabIndex={active?.id === item.id ? 0 : -1}
-            className="min-h-11 border-b-2 border-transparent px-3 py-2 enabled:hover:bg-surface aria-selected:border-primary disabled:opacity-60"
+            className="min-h-10 border-b-2 border-transparent px-4 py-2 text-xs sm:text-sm font-medium text-muted transition-colors enabled:hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground aria-selected:font-semibold disabled:opacity-40"
             onClick={() => setValue(item.id)}
             onKeyDown={(event) => handleKey(event, item.id)}
           >
@@ -88,7 +88,7 @@ export function Tabs({
           aria-labelledby={`${id}-tab-${index}`}
           hidden={active?.id !== item.id}
           tabIndex={0}
-          className="py-4"
+          className="py-5"
         >
           {item.content}
         </div>

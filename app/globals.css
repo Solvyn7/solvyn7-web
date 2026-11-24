@@ -1,31 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 
 @utility studio-palette-light {
   color-scheme: light;
-  --studio-background: #fff;
+  --studio-background: #ffffff;
   --studio-surface: #f5f5f5;
-  --studio-foreground: #000;
-  --studio-muted: #595959;
-  --studio-border: #d4d4d4;
-  --studio-control-border: #737373;
-  --studio-primary: #000;
-  --studio-on-primary: #fff;
-  --studio-focus: #000;
+  --studio-surface-subtle: #fafafa;
+  --studio-surface-hover: #ebebeb;
+  --studio-foreground: #000000;
+  --studio-muted: #666666;
+  --studio-border: #e5e5e5;
+  --studio-control-border: #d4d4d4;
+  --studio-primary: #000000;
+  --studio-on-primary: #ffffff;
+  --studio-focus: #000000;
   --studio-wordmark-light: block;
   --studio-wordmark-dark: none;
 }
 
 @utility studio-palette-dark {
   color-scheme: dark;
-  --studio-background: #000;
-  --studio-surface: #171717;
-  --studio-foreground: #fff;
-  --studio-muted: #b3b3b3;
-  --studio-border: #404040;
-  --studio-control-border: #8c8c8c;
-  --studio-primary: #fff;
-  --studio-on-primary: #000;
-  --studio-focus: #fff;
+  --studio-background: #000000;
+  --studio-surface: #111111;
+  --studio-surface-subtle: #0a0a0a;
+  --studio-surface-hover: #1a1a1a;
+  --studio-foreground: #ffffff;
+  --studio-muted: #999999;
+  --studio-border: #222222;
+  --studio-control-border: #333333;
+  --studio-primary: #ffffff;
+  --studio-on-primary: #000000;
+  --studio-focus: #ffffff;
   --studio-wordmark-light: none;
   --studio-wordmark-dark: block;
 }
@@ -59,6 +64,8 @@
 @theme inline {
   --color-background: var(--studio-background);
   --color-surface: var(--studio-surface);
+  --color-surface-subtle: var(--studio-surface-subtle);
+  --color-surface-hover: var(--studio-surface-hover);
   --color-foreground: var(--studio-foreground);
   --color-muted: var(--studio-muted);
   --color-border: var(--studio-border);
@@ -72,14 +79,19 @@
 }
 
 @theme static {
-  --color-accent: #d97757;
-  --color-on-accent: #000;
+  --color-accent: #6366F1;
+  --color-accent-hover: #e5572a;
+  --color-on-accent: #ffffff;
+  --color-accent-blue: #6a9bcc;
+  --color-accent-green: #788c5d;
 
-  --font-display: Georgia, serif;
-  --font-sans: system-ui, sans-serif;
-  --font-mono: ui-monospace, monospace;
+  --font-serif: "Newsreader", "Tiempos Headline", "Ivar Headline", Georgia, serif;
+  --font-display: "Newsreader", "Tiempos Headline", "Ivar Headline", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Geist Sans", "Styrene", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
   --text-display: clamp(2.5rem, 1.717rem + 3.478vw, 4.5rem);
-  --text-display--line-height: 1.05;
+  --text-display--line-height: 1.08;
   --text-display--font-weight: 400;
   --text-h1: clamp(2rem, 1.413rem + 2.609vw, 3.5rem);
   --text-h1--line-height: 1.1;
@@ -93,23 +105,23 @@
   --text-h4: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);
   --text-h4--line-height: 1.3;
   --text-h4--font-weight: 600;
-  --text-body: clamp(1rem, 0.951rem + 0.217vw, 1.125rem);
-  --text-body--line-height: 1.6;
+  --text-body: clamp(0.9375rem, 0.901rem + 0.163vw, 1.0625rem);
+  --text-body--line-height: 1.62;
   --text-body--font-weight: 400;
-  --text-small: 0.875rem;
+  --text-small: 0.8125rem;
   --text-small--line-height: 1.5;
   --text-small--font-weight: 400;
-  --text-code: 0.875rem;
+  --text-code: 0.8125rem;
   --text-code--line-height: 1.5;
   --text-code--font-weight: 400;
 
   --spacing: 0.25rem;
   --spacing-gutter: clamp(1rem, 0.217rem + 3.478vw, 3rem);
-  --spacing-section: clamp(4rem, 2.435rem + 6.957vw, 8rem);
-  --container-reading: 65ch;
-  --radius-control: 0.375rem;
-  --radius-panel: 0.75rem;
-  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 20%);
+  --spacing-section: clamp(3.5rem, 2.2rem + 5vw, 7rem);
+  --container-reading: 68ch;
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 12%);
   --ease-detail: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -127,12 +139,7 @@ body,
 }
 
 body {
-  @apply font-sans text-body;
-}
-
-::selection {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  @apply font-sans text-body antialiased selection:bg-accent selection:text-on-accent;
 }
 
 .public-content {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import darkWordmark from "../../sample/solvyn7-dark.jpeg";
-import lightWordmark from "../../sample/solvyn7-light.jpeg";
+import darkWordmark from "../../sample/solvyn7-dark.png";
+import lightWordmark from "../../sample/solvyn7-ligh.png";
 import lightMark from "@/sample/Gemini_Generated_Image_docvk9docvk9docv.jpeg";
 import darkMark from "@/sample/Gemini_Generated_Image_lpay3xlpay3xlpay.jpeg";
 
