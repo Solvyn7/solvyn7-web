@@ -1,6 +1,6 @@
 # SOLVYN7 Implementation Plan
 
-Last updated: 2026-11-24
+Last updated: 2026-11-25
 Audience: AI agents (primary), the owner (progress tracking).
 Source of truth for scope: `docs/`. This file is the source of truth for order and progress.
 
@@ -30,22 +30,30 @@ Tag legend: `OWNER` needs the owner. `AGENT` the agent does it. `BOTH` shared. `
 
 ## 1. Quick status
 
-Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
+Current checklist totals, counted on 2026-11-25. The supplied counter is available at `solvyn7-later/scripts/plan-progress.sh`. Phase 1B and 1C approvals refer to staging. Production acceptance is tracked in 1D.
 
 | Phase | Done | Total |
 |---|---|---|
-| 0. Foundation and owner decisions | 5 | 20 |
+| 0. Foundation and owner decisions | 6 | 20 |
 | 1A. Design | 12 | 12 |
 | 1B. Public website | 42 | 42 |
 | 1C. Dashboard Phase 1 | 22 | 22 |
-| 1D. Launch readiness | 2 | 15 |
+| 1D. Launch readiness | 1 | 15 |
 | 2. Advanced operations | 0 | 21 |
 | 3. Content and growth | 0 | 11 |
 | Future | 0 | 7 |
-| Document maintenance | 0 | 5 |
-| **Overall** | **83** | **155 (54%)** |
+| Document maintenance | 1 | 5 |
+| **Overall** | **84** | **155 (54%)** |
 
 ---
+
+## Owner next steps
+
+1. Confirm the legal entity and jurisdiction (Q-001), then send the three legal drafts for qualified review (1D.1).
+2. Confirm domain ownership and the canonical production domain (Q-002, Q-026). This enables DNS, sender verification and Search Console setup.
+3. Approve the four package prices (Q-005) and decide whether Pricing belongs in the public header (1D.10). The site and launch checklist currently differ.
+4. Confirm which placeholder entries may ship (1D.4) and review the shared content rules before accepting the final copy. The content sync is still open.
+5. Configure the production services and dashboard owner access (Q-026, Q-027). Verify inquiry delivery, newsletter confirmation, backups, monitoring and final QA before the go/no-go decision.
 
 ## Phase 0. Foundation and owner decisions (P0)
 
@@ -65,7 +73,7 @@ Run `bash scripts/plan-progress.sh` to refresh. Last recorded:
 - [ ] 0.11 OWNER Answer Q-015 to Q-022 (dashboard scope, stack, booking, email, analytics, socials, budget, competitors).
 - [ ] 0.12 OWNER Approve the stack in `docs/08-technical/architecture.md`. Q-016. Done when: decisions log row D-021 changes to Confirmed.
 - [ ] 0.13 OWNER Approve `docs/09-delivery/roadmap.md` and this plan.
-- [ ] 0.14 OWNER Give explicit "start coding" approval. Done when: logged in decisions log. **Unlocks all 1B tasks.**
+- [x] 0.14 OWNER Give explicit "start coding" approval. Done when: logged in decisions log. **Unlocks all 1B tasks.** Coding authorization recorded in `docs/10-project/decisions-log.md` (D-028, D-033). Owner confirmed the website, UI and styling complete on 2026-11-25.
 
 ### 0C. Company setup (P0, owner actions)
 - [ ] 0.15 OWNER Verify domain availability at a registrar. Docs: `domain-and-handles.md`.
@@ -92,7 +100,7 @@ Dependency: 0.5 done.
 - [x] 1A.8 AGENT Define component states in [design-system.md](docs/04-design/design-system.md#4-component-inventory-recommended).
 - [x] 1A.9 AGENT Design Phase 1 admin screens and tables in [dashboard-layout.md](docs/04-design/dashboard-layout.md).
 - [x] 1A.10 AGENT Review contrast, keyboard focus, reflow, and motion in [accessibility-review.md](docs/04-design/accessibility-review.md).
-- [x] 1A.11 OWNER Sign off on the completed Phase 1 design package. Q-025 closed by owner approval on 2026-11-24 (D-045).
+- [x] 1A.11 OWNER Sign off on the completed Phase 1 design package. Q-025 closed by owner approval on 2026-11-24 (D-045). Owner reconfirmed completion on 2026-11-25.
 
 ---
 
@@ -193,12 +201,12 @@ See [manual setup](MANUAL_SETUP.md) and [deployment](DEPLOYMENT.md) for launch p
 - [ ] 1D.2 AGENT Replace legal drafts with approved text. Remove draft markers after legal sign-off.
 - [ ] 1D.3 OWNER Final price numbers approved and loaded.
 - [ ] 1D.4 BOTH Resolve every Open row in `placeholder-register.md` or record an owner override.
-- [x] 1D.5 AGENT Verify all three products are Coming soon with no early-access calls to action (D-044). Verified on the local production build on 2026-11-24.
+- [x] 1D.5 AGENT Verify all three products are Coming soon with no early-access calls to action (D-044). Verified on the local production build on 2026-11-24. All three seed records still have that status in `content/products.json`. Only Workup is currently public (`lib/public-content.ts`).
 - [ ] 1D.6 AGENT Production environment: database, keys, domain, DNS, SPF, DKIM, DMARC. Docs: `deployment-maintenance.md` and `DEPLOYMENT.md`. Pending domain purchase and production credentials.
 - [ ] 1D.7 AGENT Search Console verified, sitemap submitted, analytics live. Pending the production domain and Vercel analytics activation.
 - [ ] 1D.8 AGENT Uptime and error monitoring live. BLOCKED(provider choice).
 - [ ] 1D.9 AGENT Backups configured and a restore tested. Pending production MongoDB and Blob storage.
-- [x] 1D.10 AGENT Pricing page check: unlinked, noindex, not in sitemap. Verified 2026-11-24 with local staging-mode HTTP checks, production-build browser tests, and the indexable sitemap unit test.
+- [ ] 1D.10 AGENT Pricing page check: unlinked, noindex, not in sitemap. Reopened 2026-11-25. The header offers Pricing (`components/site/site-header.tsx`), while `app/(site)/pricing/page.tsx` disables indexing and `app/sitemap.ts` omits the route. Confirm the intended link policy before release.
 - [ ] 1D.11 AGENT Final QA run: tests, accessibility, performance, content audit. [Local preflight passed](docs/09-delivery/testing-quality.md#8-phase-1d-local-preflight). Recheck with approved content and configured hosted services before release.
 - [ ] 1D.12 OWNER Go or no-go decision. Logged.
 - [ ] 1D.13 AGENT Production release and smoke test.
@@ -238,7 +246,7 @@ Before each integration task: verify the provider's current requirements and cos
 
 ## Phase 3. Content and growth (P2 and P3, continuous)
 
-- [ ] 3.1 OWNER Launch announcement and first two Journal posts. Docs: `content-strategy.md`.
+- [ ] 3.1 OWNER Launch announcement and first two Journal posts. Two posts exist in `content/journal.ts`. Public launch announcement and distribution still need owner confirmation. Docs: `content-strategy.md`.
 - [ ] 3.2 BOTH Keyword research with a real tool. Update `seo-guidelines.md`.
 - [ ] 3.3 BOTH Set KPI targets after 60 days of data. Docs: `analytics-and-kpis.md`.
 - [ ] 3.4 OWNER Replace dummy case studies with real ones after each product launches.
@@ -262,7 +270,7 @@ Before each integration task: verify the provider's current requirements and cos
 ---
 
 ## Document maintenance tasks (any time, P1)
-- [ ] D.1 AGENT After the UI review, update `design-system.md` and `README.md`.
+- [x] D.1 AGENT After the UI review, update `design-system.md` and `README.md`. Verified 2026-11-25 in `docs/04-design/design-system.md` §2 and the Phase 1 status in `README.md`.
 - [ ] D.2 AGENT Keep `decisions-log.md` current. Check at every phase end.
 - [ ] D.3 AGENT Keep `open-questions.md` current. Close answered rows.
 - [ ] D.4 AGENT Cross-check all docs for contradictions at each phase end. Search for retired names.

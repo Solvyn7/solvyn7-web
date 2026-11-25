@@ -1,7 +1,10 @@
+import { NewsletterSection } from "@/components/site/newsletter-section";
 import Link from "next/link";
 import { BookingCalendar } from "@/components/site/booking-calendar";
 import {
+  accentActionLink,
   actionLink,
+  secondaryActionLink,
   Section,
   textLink,
 } from "@/components/site/content-layout";
@@ -36,10 +39,10 @@ export default async function ContactPage() {
         headline="Tell us what you’re working on."
         description="Book a free intro call for a project conversation, or send a message about one of our products, a partnership, or a press inquiry."
       >
-        <a href="#book-a-call" className={actionLink}>
+        <a href="#book-a-call" className={accentActionLink}>
           Book an intro call →
         </a>
-        <a href="#send-a-message" className={textLink}>
+        <a href="#send-a-message" className={secondaryActionLink}>
           Send a message ↓
         </a>
       </PageHero>
@@ -142,6 +145,7 @@ export default async function ContactPage() {
           </article>
         </div>
       </Section>
+      <NewsletterSection />
     </>
   );
 }

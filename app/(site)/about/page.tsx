@@ -1,3 +1,4 @@
+import { NewsletterSection } from "@/components/site/newsletter-section";
 import Link from "next/link";
 import {
   actionLink,
@@ -9,50 +10,8 @@ import {
   IntroCallCard,
   PageHero,
 } from "@/components/site/editorial-layout";
+import { StudioAboutSection, StudioProcessSection } from "@/components/site/studio-sections";
 import { createPageMetadata } from "@/lib/seo";
-
-const values = [
-  [
-    "Simplicity",
-    "Give the everyday task the clearest path. Remove steps that add work without helping the user.",
-  ],
-  [
-    "Craft",
-    "Finish the details people notice in use, from understandable error messages to consistent interfaces.",
-  ],
-  [
-    "Speed",
-    "Share working builds each week so decisions happen while changes are still small.",
-  ],
-  [
-    "Honesty",
-    "Be clear about what is live, what is in development, and what is planned.",
-  ],
-  [
-    "Ownership",
-    "We own the software we operate. Clients own the code, designs, and accounts for the work we build for them.",
-  ],
-  [
-    "Reliability",
-    "Agree on dates and raise changes early so teams can plan around them.",
-  ],
-  [
-    "Security",
-    "Start with safe defaults and collect only the data the product needs.",
-  ],
-  [
-    "Transparency",
-    "Put scope, milestones, and prices in writing. Explain the trade-offs when requirements change.",
-  ],
-  [
-    "Long-term thinking",
-    "Keep code maintainable and write the documentation the next owner will need.",
-  ],
-  [
-    "Customer focus",
-    "Start with the job someone is trying to do, then decide what the software should help them do next.",
-  ],
-];
 
 export const metadata = createPageMetadata({
   title: "About the Studio | SOLVYN7",
@@ -76,7 +35,9 @@ export default function AboutPage() {
           Explore services →
         </Link>
       </PageHero>
-      <Section alternate>
+      <StudioAboutSection showAboutLink={false} palette="dark" />
+      <StudioProcessSection headingId="about-process" palette="light" />
+      <Section palette="dark">
         <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.4fr]">
           <EditorialHeading
             label="Mission and vision"
@@ -91,9 +52,8 @@ export default function AboutPage() {
                 Products we own
               </h3>
               <p className="text-sm leading-relaxed text-muted">
-                Workup helps freelancers assess leads. LeanLoop focuses on the
-                cost of successful AI tasks. Keelix helps builders understand
-                what an AI-built app exposes.
+                WorkUp brings freelance opportunities into one inbox and shows
+                why a lead may fit your skills and preferences.
               </p>
               <Link href="/products" className={textLink}>
                 See the portfolio →
@@ -115,30 +75,10 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
-      <Section>
-        <EditorialHeading label="Studio values" title="What guides the work">
-          These principles shape how we decide what to build, communicate with
-          clients, and hand over the work.
-        </EditorialHeading>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {values.map(([title, description]) => (
-            <li
-              key={title}
-              className="rounded-2xl border border-border bg-surface-subtle p-5 sm:p-6"
-            >
-              <h3 className="text-base font-semibold text-foreground">
-                {title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {description}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section alternate>
+      <Section palette="light">
         <IntroCallCard />
       </Section>
+      <NewsletterSection palette="dark" />
     </>
   );
 }

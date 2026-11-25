@@ -1,5 +1,7 @@
+import { editorialCard, editorialCardFooter, editorialCardLabel } from "./editorial-card-styles";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Section, textLink, type SectionPalette } from "./content-layout";
 import { serviceCatalog } from "@/lib/service-catalog";
 import {
   ColumnSketchIllustration,
@@ -20,7 +22,15 @@ const serviceArtwork = [
   { category: "Support", Illustration: MosaicCloudsIllustration },
 ];
 
-const processSteps = [
+type ProcessStep = {
+  num: string;
+  title: string;
+  description: string;
+  details: readonly [string, string, string, string];
+  link?: { href: string; label: string };
+};
+
+const processSteps: readonly ProcessStep[] = [
   {
     num: "01",
     title: "Discovery",
@@ -217,23 +227,23 @@ export function ServiceCards({
                 : `/services#${id}`
             }
             id={overview ? id : undefined}
-            className="group flex snap-start scroll-mt-24 flex-col justify-between rounded-2xl border border-border/80 bg-surface-subtle/50 p-4 transition-all duration-200 hover:border-control-border hover:bg-surface"
+            className={editorialCard + " snap-start scroll-mt-24"}
           >
             <div>
               <div className="mb-3">
-                <span className="inline-flex items-center gap-1 rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-medium text-muted border border-border/60">
+                <span className={editorialCardLabel}>
                   {category}
                 </span>
               </div>
               <Illustration />
-              <h3 className="mt-4 font-sans text-base font-semibold tracking-tight text-foreground group-hover:text-accent transition-colors">
+              <h3 className="mt-4 font-sans text-base font-semibold tracking-tight text-foreground transition-colors">
                 {title}
               </h3>
               <p className="mt-1.5 text-xs text-muted leading-relaxed line-clamp-3">
                 {description}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-xs font-medium text-muted group-hover:text-foreground">
+            <div className={editorialCardFooter}>
               <span>{overview ? "Start a project" : "Overview"}</span>
               <span
                 aria-hidden="true"
@@ -249,31 +259,134 @@ export function ServiceCards({
   );
 }
 
+export function StudioAboutSection({
+  showAboutLink = true,
+  palette,
+}: {
+  showAboutLink?: boolean;
+  palette?: SectionPalette;
+}) {
+  return (
+  <Section palette={palette} className="py-14 sm:py-20">
+    <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] items-start">
+      <div>
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+          About Us
+        </span>
+        <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
+          A studio that builds its own products
+        </h2>
+        <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+          We&apos;re not an agency that only builds for others. We operate our own
+          software products — which means we understand real production
+          challenges, not just theoretical ones.
+        </p>
+      </div>
+      <div className="space-y-4">
+        <p className="text-sm sm:text-base text-muted leading-relaxed">
+          Operating our own software keeps us close to what happens after
+          release: database migrations, user questions, latency spikes, and
+          the true cost of maintenance.
+        </p>
+        <p className="text-sm sm:text-base text-muted leading-relaxed">
+          We bring that real-world ownership perspective to every client
+          engagement. When we design and code for your team, we build tools
+          that can be cleanly maintained, extended, and trusted.
+        </p>
+        <div className="pt-4 flex flex-wrap gap-6 text-sm font-semibold text-foreground">
+          <div>
+            <span className="block text-2xl sm:text-3xl font-bold ">3+</span>
+            Products in development
+          </div>
+          <div>
+            <span className="block text-2xl sm:text-3xl font-bold ">100%</span>
+            Fixed-price projects
+          </div>
+          <div>
+            <span className="block text-2xl sm:text-3xl font-bold ">Weekly</span>
+            Working software reviews
+          </div>
+        </div>
+        {showAboutLink && (
+          <div className="pt-2">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent-orange transition-colors"
+            >
+              About the studio <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
+  </Section>
+  );
+}
+
+type ProcessSectionContent = {
+  heading: string;
+  link: { href: string; label: string };
+  stageLabel: string;
+  steps: readonly ProcessStep[];
+};
+
+export function StudioProcessSection({
+  headingId,
+  palette,
+  alternate = true,
+  content,
+}: {
+  headingId: string;
+  alternate?: boolean;
+  palette?: SectionPalette;
+  content?: ProcessSectionContent;
+}) {
+  return (
+    <Section alternate={alternate} palette={palette} className="py-12 sm:py-16">
+      <div className="mb-8 flex items-center justify-between border-b border-border/80 pb-4">
+        <h2 id={headingId} className="text-xs font-semibold uppercase tracking-wider text-muted">
+          {content?.heading ?? "Our process"}
+        </h2>
+        <Link href={content?.link.href ?? "/process"} className={textLink}>
+          {content?.link.label ?? "See the full process"} →
+        </Link>
+      </div>
+
+      <ProcessCards labelledBy={headingId} steps={content?.steps} stageLabel={content?.stageLabel} />
+    </Section>
+  );
+}
+
 export function ProcessCards({
   labelledBy,
   overview = false,
+  steps = processSteps,
+  stageLabel = "Project stage",
 }: {
   labelledBy: string;
   overview?: boolean;
+  steps?: readonly ProcessStep[];
+  stageLabel?: string;
 }) {
   return (
     <CardTrack labelledBy={labelledBy}>
-      {processSteps.map((step) => (
+      {steps.map((step) => (
         <article
           key={step.title}
           id={overview ? `stage-${step.num}` : undefined}
-          className="group flex snap-start scroll-mt-24 flex-col justify-between rounded-2xl border border-border bg-surface-subtle/90 p-6 sm:p-7 transition-all duration-200 hover:border-control-border hover:bg-surface hover:shadow-xs"
+          className="group flex snap-start scroll-mt-24 flex-col justify-between rounded-2xl border border-border bg-surface-subtle/90 p-6 sm:p-7 transition-all duration-200  hover:bg-surface hover:shadow-xs"
         >
+          {/* hover:border-accent-orange */}
           <div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-medium text-muted border border-border/70">
-                <span className="size-1 rounded-full bg-accent" />
-                Project stage
+                {/* <span className="size-1 rounded-full bg-accent-orange" /> */}
+                {stageLabel}
               </span>
               <span className="text-xs text-muted font-sans">{step.num}</span>
             </div>
 
-            <h3 className="mt-4 font-sans text-xl font-semibold tracking-tight text-foreground group-hover:text-accent transition-colors">
+            <h3 className="mt-4 font-sans text-xl font-semibold tracking-tight text-foreground transition-colors">
               {step.title}
             </h3>
             <p className="mt-2.5 text-xs sm:text-sm text-muted leading-relaxed">
@@ -287,7 +400,7 @@ export function ProcessCards({
                 <span className="text-foreground font-medium">
                   {step.details[0]}
                 </span>
-                <span className="text-muted group-hover:text-foreground transition-colors">
+                <span className="text-muted transition-colors">
                   {step.details[1]}
                 </span>
               </div>
@@ -300,10 +413,10 @@ export function ProcessCards({
             </div>
 
             <Link
-              href={overview ? "/start" : `/process#stage-${step.num}`}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-surface px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground transition-colors hover:border-accent-orange hover:text-accent-orange"
+              href={step.link?.href ?? (overview ? "/start" : `/process#stage-${step.num}`)}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-surface px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground transition-colors hover:border-transparent hover:bg-accent-hover hover:text-on-accent"
             >
-              {overview ? "Start a project" : "See this stage"} →
+              {step.link?.label ?? (overview ? "Start a project" : "See this stage")} →
             </Link>
           </div>
         </article>
@@ -322,7 +435,7 @@ export function PricingCards() {
             "group relative flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-all duration-200 " +
             (tier.highlighted
               ? "border-accent bg-accent/5 shadow-md hover:shadow-lg"
-              : "border-border bg-surface-subtle/50 hover:border-control-border hover:bg-surface hover:shadow-xs")
+              : "border-border bg-surface-subtle/50 hover:border-accent-orange hover:bg-surface hover:shadow-xs")
           }
         >
           {tier.highlighted && (
@@ -369,7 +482,7 @@ export function PricingCards() {
               "mt-8 inline-flex w-full items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-feedback " +
               (tier.highlighted
                 ? "bg-accent text-on-accent hover:bg-accent-hover hover:shadow-xs"
-                : "border border-control-border bg-surface-subtle text-foreground hover:text-accent-orange hover:border-accent-orange")
+                : "border border-control-border bg-surface-subtle text-foreground hover:border-transparent hover:bg-accent-hover hover:text-on-accent")
             }
           >
             {tier.cta} →

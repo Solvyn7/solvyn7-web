@@ -1,8 +1,13 @@
+import Image from "next/image";
+import showcaseArt from "@/art/art12.png";
+import { NewsletterSection } from "@/components/site/newsletter-section";
 import Link from "next/link";
 import {
   ProjectLink,
   Section,
+  accentActionLink,
   actionLink,
+  secondaryActionLink,
   textLink,
 } from "@/components/site/content-layout";
 import { ProductShowcase } from "@/components/site/product-showcase";
@@ -16,7 +21,7 @@ import {
   studioStructuredData,
 } from "@/lib/seo";
 
-import { PricingCards, ProcessCards, ServiceCards } from "@/components/site/studio-sections";
+import { PricingCards, ServiceCards, StudioAboutSection, StudioProcessSection } from "@/components/site/studio-sections";
 
 export const metadata = createPageMetadata({
   title: "Independent Product Studio & Software Builds | SOLVYN7",
@@ -73,11 +78,11 @@ export default async function Page() {
       {/* ═══ 1. SHOWCASE / HERO ═══ */}
       <Section className="pt-0 sm:pt-0 pb-0">
         <div className="max-w-6xl">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.14] tracking-tight">
-            <span className="font-sans font-bold text-foreground">
+          <h1 data-showcase-heading className="text-[1.70rem] leading-[1.24] tracking-normal sm:text-[2.125rem] md:text-[2.70rem] lg:text-[2.7rem]">
+            <span className="block font-rounded font-bold text-[light-dark(#000,var(--studio-foreground))]">
               We build software that makes hard work clearer.
             </span>{" "}
-            <span className="font-serif font-normal text-foreground">
+            <span className="font-serif font-normal text-[light-dark(#000,var(--studio-foreground))]">
               We build our own products and help teams turn good ideas into tools
               people rely on.
             </span>
@@ -93,7 +98,7 @@ export default async function Page() {
                 href="/products"
                 event="Explore products"
                 trackingEnabled={trackingEnabled}
-                className="inline-flex min-h-10 items-center justify-center rounded-full bg-accent px-5 py-2 text-xs sm:text-sm font-medium text-on-accent transition-all duration-feedback hover:bg-accent-hover hover:shadow-xs"
+                className={accentActionLink}
               >
                 Explore products →
               </TrackedLink>
@@ -101,7 +106,7 @@ export default async function Page() {
                 href="/start"
                 event="Start a project"
                 trackingEnabled={trackingEnabled}
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-control-border px-5 py-2 text-xs sm:text-sm font-medium text-foreground transition-all duration-feedback hover:border-accent-orange hover:text-accent-orange focus-visible:text-accent-orange"
+                className={secondaryActionLink}
               >
                 Start a project
               </TrackedLink>
@@ -110,17 +115,27 @@ export default async function Page() {
         </div>
       </Section>
 
-      {/* Full-width Video */}
-      <div className="mx-auto w-full max-w-7xl mb-8">
+      {/* <div className="mx-auto mb-8 w-full max-w-7xl px-gutter ">
         <video
           autoPlay
           muted
           loop
           playsInline
-          className="h-screen w-full object-cover"
+          width={1920}
+          height={1080}
+          className="block h-auto w-full border border-gray-100"
         >
           <source src="/workup-demo.mp4" type="video/mp4" />
         </video>
+      </div> */}
+
+      <div className="mx-auto mb-8 w-full max-w-7xl px-gutter">
+        <Image
+          src={showcaseArt}
+          alt="A rough stone becomes a precisely drafted cube with an orange face."
+          sizes="(min-width: 80rem) 80rem, 100vw"
+          className="block h-auto w-full border border-gray-100"
+        />
       </div>
 
 
@@ -129,58 +144,7 @@ export default async function Page() {
         <ProductShowcase products={products} showIntroCall />
       </Section>
 
-      {/* ═══ 3. ABOUT US ═══ */}
-      <Section className="py-14 sm:py-20">
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] items-start">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-              About Us
-            </span>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
-              A studio that builds its own products
-            </h2>
-            <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed">
-              We&apos;re not an agency that only builds for others. We operate our own
-              software products — which means we understand real production
-              challenges, not just theoretical ones.
-            </p>
-          </div>
-          <div className="space-y-4">
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              Operating our own software keeps us close to what happens after
-              release: database migrations, user questions, latency spikes, and
-              the true cost of maintenance.
-            </p>
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              We bring that real-world ownership perspective to every client
-              engagement. When we design and code for your team, we build tools
-              that can be cleanly maintained, extended, and trusted.
-            </p>
-            <div className="pt-4 flex flex-wrap gap-6 text-sm font-semibold text-foreground">
-              <div>
-                <span className="block text-2xl sm:text-3xl font-bold ">3+</span>
-                Products in development
-              </div>
-              <div>
-                <span className="block text-2xl sm:text-3xl font-bold ">100%</span>
-                Fixed-price projects
-              </div>
-              <div>
-                <span className="block text-2xl sm:text-3xl font-bold ">Weekly</span>
-                Working software reviews
-              </div>
-            </div>
-            <div className="pt-2">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent transition-colors"
-              >
-                About the studio <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Section>
+      <StudioAboutSection />
 
 
       {/* Services */}
@@ -218,19 +182,7 @@ export default async function Page() {
         </div>
       </Section>
 
-      {/* Process */}
-      <Section alternate className="py-12 sm:py-16">
-        <div className="mb-8 flex items-center justify-between border-b border-border/80 pb-4">
-          <h2 id="home-process" className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Our process
-          </h2>
-          <Link href="/process" className={textLink}>
-            See the full process →
-          </Link>
-        </div>
-
-        <ProcessCards labelledBy="home-process" />
-      </Section>
+      <StudioProcessSection headingId="home-process" />
 
       {/* ═══ 7. WHY US ═══ */}
       <Section className="py-14 sm:py-20">
@@ -297,7 +249,7 @@ export default async function Page() {
       </Section>
 
       {/* ═══ CTA ═══ */}
-      <Section className="py-14 sm:py-20 text-center">
+      <Section className="pt-12 sm:pt-12 text-center">
         <div className="mx-auto max-w-2xl">
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-foreground">
             What are you building?
@@ -311,6 +263,7 @@ export default async function Page() {
           </div>
         </div>
       </Section>
+      <NewsletterSection />
     </>
   );
 }

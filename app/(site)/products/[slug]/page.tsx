@@ -1,3 +1,4 @@
+import { publicPageAvailability } from "@/lib/public-page-availability";
 import {
   EditorialHeading,
   EditorialPoints,
@@ -48,6 +49,7 @@ const productDetails: Record<
 };
 
 async function getProduct(slug: string) {
+  if (!publicPageAvailability.productDetails) notFound();
   const product = (await getPublicProducts()).find(
     (item) => item.slug === slug,
   );
@@ -69,7 +71,9 @@ export async function generateMetadata({ params }: Props) {
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
   const product = await getProduct(slug);
-  const publishedCase = await readCaseStudy(slug);
+  const publishedCase = publicPageAvailability.productCaseStudies
+    ? await readCaseStudy(slug)
+    : null;
   const details = Object.hasOwn(productDetails, slug)
     ? productDetails[slug]
     : undefined;
@@ -156,7 +160,7 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       {/* Case Study Link */}
-      {(publishedCase ||
+      {publicPageAvailability.productCaseStudies && (publishedCase ||
         (isStaging() && ["workup", "leanloop", "keelix"].includes(slug))) && (
         <Section className="py-8">
           <div className="rounded-2xl border border-border bg-surface-subtle/50 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 max-w-3xl">

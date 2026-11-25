@@ -31,23 +31,54 @@ test("the public shell offers a skip link and groups public links and keeps prev
   await expect(
     navigation.getByRole("link", { name: "Products" }),
   ).toBeVisible();
-  await expect(navigation.getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
+  const pricing = navigation.getByRole("link", { name: "Pricing" });
+  await expect(pricing).toHaveAttribute("href", "/pricing");
+  await expect(pricing).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await pricing.hover();
+  await expect(pricing).toHaveCSS("background-color", "rgb(168, 53, 19)");
   const shortcuts = page.getByRole("navigation", { name: "Studio shortcuts" });
   await expect(shortcuts.locator("summary")).toHaveText([/Company/, /Portfolio/, /Policy/]);
   const portfolio = shortcuts.locator("summary").filter({ hasText: /^Portfolio/ });
+  await expect(portfolio).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await portfolio.hover();
+  await expect(portfolio).toHaveCSS("background-color", "rgb(168, 53, 19)");
   await portfolio.click();
-  const workup = shortcuts.getByRole("link", { name: "Workup", exact: true });
-  await expect(workup).toHaveAttribute("href", "/products/workup");
+  const workup = shortcuts.getByRole("link", { name: "WorkUp", exact: true });
+  await expect(workup).toHaveAttribute("href", "/products#workup");
   await page.keyboard.press("Escape");
   await expect(workup).toBeHidden();
   await expect(portfolio).toBeFocused();
   await shortcuts.locator("summary").filter({ hasText: /^Company/ }).click();
   await expect(shortcuts.getByRole("link", { name: "Careers" })).toHaveCount(0);
+  await expect(shortcuts.getByRole("link", { name: "Journal" })).toHaveAttribute("href", "/journal");
+  await expect(shortcuts.locator('a[href^="/journal/"]')).toHaveCount(0);
   await expect(
     page
       .getByRole("navigation", { name: "Footer" })
       .getByRole("link", { name: "Privacy" }),
   ).toHaveAttribute("href", "/privacy");
+
+  const askAi = page.getByRole("navigation", { name: "Ask AI about SOLVYN7" });
+  const providers = [
+    ["ChatGPT", "chatgpt.com"],
+    ["Claude", "claude.ai"],
+    ["Perplexity", "www.perplexity.ai"],
+    ["AI Mode", "www.google.com"],
+    ["Grok", "grok.com"],
+  ];
+  const prompts = [];
+  for (const [name, host] of providers) {
+    const link = askAi.getByRole("link", { name: new RegExp(name) });
+    await expect(link).toHaveAttribute("target", "_blank");
+    const url = new URL((await link.getAttribute("href"))!);
+    expect(url.hostname).toBe(host);
+    if (name === "AI Mode") expect(url.searchParams.get("udm")).toBe("50");
+    prompts.push(url.searchParams.get("q"));
+  }
+  expect(new Set(prompts).size).toBe(1);
+  expect(prompts[0]?.split("\n")).toHaveLength(4);
+  expect(prompts[0]).toContain("SOLVYN7");
+  expect(prompts[0]).toContain("WorkUp");
 });
 
 test("the mobile menu closes on Escape and restores focus", async ({
@@ -64,7 +95,11 @@ test("the mobile menu closes on Escape and restores focus", async ({
   await menu.focus();
   await page.keyboard.press("Enter");
   await expect(navigation.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
-  await navigation.getByRole("link", { name: "Products" }).focus();
+  const productsLink = navigation.getByRole("link", { name: "Products" });
+  await expect(productsLink).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await productsLink.hover();
+  await expect(productsLink).toHaveCSS("background-color", "rgb(168, 53, 19)");
+  await productsLink.focus();
   await page.keyboard.press("Escape");
   await expect(navigation).toBeHidden();
   await expect(menu).toBeFocused();
@@ -87,12 +122,12 @@ test("the theme switch persists the selected palette", async ({ page }) => {
   await expect(theme).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("banner")).toHaveCSS(
     "color",
-    "rgb(255, 255, 255)",
+    "rgb(244, 241, 233)",
   );
   await page.getByRole("button", { name: "System theme" }).click();
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
-    "rgb(255, 255, 255)",
+    "rgb(250, 249, 245)",
   );
 });
 
@@ -111,9 +146,11 @@ test("site search suggests topics and finds public products from another page", 
   await search.fill("pricing");
   await expect(dialog.getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
   await search.fill("leanloop");
-  await dialog.getByRole("link", { name: "LeanLoop" }).click();
+  await expect(dialog.getByRole("link", { name: "LeanLoop" })).toHaveCount(0);
+  await search.fill("workup");
+  await dialog.getByRole("link", { name: "WorkUp" }).click();
   await expect(
-    page.getByRole("heading", { name: "LeanLoop", exact: true }),
+    page.getByRole("heading", { name: "WorkUp", exact: true }),
   ).toBeVisible();
   await expect(dialog).toBeHidden();
   await trigger.click();
@@ -130,15 +167,15 @@ test("the alternate section reverses the active palette", async ({ page }) => {
     .getByRole("main")
     .locator("section.section-alternate")
     .first();
-  await expect(body).toHaveCSS("background-color", "rgb(0, 0, 0)");
-  await expect(alternate).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(body).toHaveCSS("background-color", "rgb(20, 20, 19)");
+  await expect(alternate).toHaveCSS("background-color", "rgb(250, 249, 245)");
 
   await page.locator("html").evaluate((root) => {
     root.dataset.theme = "light";
   });
-  await expect(body).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(alternate).toHaveCSS("background-color", "rgb(0, 0, 0)");
-  await expect(alternate).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(body).toHaveCSS("background-color", "rgb(250, 249, 245)");
+  await expect(alternate).toHaveCSS("background-color", "rgb(20, 20, 19)");
+  await expect(alternate).toHaveCSS("color", "rgb(244, 241, 233)");
 });
 
 test("Services and Process preview the next card and scroll horizontally", async ({
@@ -151,9 +188,9 @@ test("Services and Process preview the next card and scroll horizontally", async
   const services = page.getByRole("region", { name: /Services for designing/ });
   const process = page.getByRole("region", { name: "Our process" });
   const servicesSection = services.locator("xpath=ancestor::section");
-  await expect(servicesSection).toHaveCSS("background-color", "rgb(0, 0, 0)");
+  await expect(servicesSection).toHaveCSS("background-color", "rgb(20, 20, 19)");
   await page.emulateMedia({ colorScheme: "dark" });
-  await expect(servicesSection).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(servicesSection).toHaveCSS("background-color", "rgb(250, 249, 245)");
   await expect(services.getByRole("heading", { level: 3 })).toHaveCount(9);
   await expect(process.getByRole("heading", { name: "Handoff" })).toBeAttached();
 
@@ -178,13 +215,31 @@ test("Services and Process preview the next card and scroll horizontally", async
   }
 });
 
-test("the showcase serves the Workup demo video", async ({ page, request }) => {
+test("the showcase keeps the WorkUp demo available and fits the artwork to the content width", async ({ page, request }) => {
   await page.goto("/");
-  const source = page.locator("main video source").first();
-  await expect(source).toHaveAttribute("src", "/workup-demo.mp4");
+  const artwork = page.getByRole("img", { name: /rough stone becomes/ });
+  await artwork.scrollIntoViewIfNeeded();
+  await expect.poll(() => artwork.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   const response = await request.get("/workup-demo.mp4", {
     headers: { Range: "bytes=0-31" },
   });
   expect(response.status()).toBe(206);
   expect(response.headers()["content-type"]).toContain("video/mp4");
+
+  const ratio = await artwork.evaluate((element) => {
+    const image = element as HTMLImageElement;
+    return image.naturalWidth / image.naturalHeight;
+  });
+  const heading = page.getByRole("main").getByRole("heading", { level: 1 });
+  let desktopWidth = 0;
+  for (const width of [360, 768, 1440, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+    const frame = (await artwork.boundingBox())!;
+    const title = (await heading.boundingBox())!;
+    expect(frame.x).toBeCloseTo(title.x, 0);
+    expect(frame.width / frame.height).toBeCloseTo(ratio, 2);
+    expect(frame.x + frame.width).toBeLessThan(width);
+    if (width === 1440) desktopWidth = frame.width;
+    if (width === 2560) expect(frame.width).toBe(desktopWidth);
+  }
 });

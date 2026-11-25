@@ -72,23 +72,6 @@ const policies = [
     description: "Browser storage and analytics preferences.",
   },
 ];
-const reviewPages = [
-  {
-    href: "/careers",
-    label: "Careers",
-    description: "Preview hiring and application layouts.",
-  },
-  {
-    href: "/coming-soon",
-    label: "Coming soon",
-    description: "See the website holding page.",
-  },
-  {
-    href: "/admin/sign-in",
-    label: "Dashboard sign-in",
-    description: "Open the private dashboard sign-in screen.",
-  },
-];
 const home = {
   href: "/",
   label: "Home",
@@ -98,29 +81,27 @@ const suggested = [work[0], work[1], work[2], work[3]];
 
 type NavigationDestinations = {
   products: SearchEntry[];
-  caseStudies: SearchEntry[];
   articles: SearchEntry[];
-  preview: SearchEntry[];
   pricingHref: string;
 };
 
-function headerNavigation({ products, caseStudies, articles, preview, pricingHref }: NavigationDestinations) {
+function headerNavigation({ products, pricingHref }: NavigationDestinations) {
   const pricing = { href: pricingHref, label: "Pricing", description: "Compare service packages." };
   return {
     links: [...work.slice(0, 3), pricing, studio[3]],
     groups: [
-      { title: "Company", entries: [home, ...studio.slice(0, 3), work[3], ...articles, ...(preview.length ? [...reviewPages, ...preview] : [])] },
-      { title: "Portfolio", entries: [work[0], ...products, ...caseStudies] },
+      { title: "Company", entries: [home, ...studio.slice(0, 3), work[3]] },
+      { title: "Portfolio", entries: [work[0], ...products] },
       { title: "Policy", entries: policies },
     ],
   };
 }
 
-const triggerClass =
-  "inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface-subtle/80 px-3.5 py-1 text-[13px] font-normal text-foreground transition-all duration-feedback hover:border-accent-orange hover:text-accent-orange focus-visible:outline-2 focus-visible:outline-focus";
+const outlineControl =
+  "border border-control-border bg-transparent text-foreground transition-colors duration-feedback hover:border-accent-hover hover:bg-accent-hover hover:text-on-accent focus-visible:outline-2 focus-visible:outline-focus";
 
-const activeTriggerClass =
-  "bg-surface border-control-border font-medium shadow-xs";
+const triggerClass =
+  "inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1 text-[13px] font-normal " + outlineControl;
 
 export function PrimaryLinks({ side, ...destinations }: NavigationDestinations & { side: "left" | "right" }) {
   const pathname = usePathname();
@@ -136,7 +117,7 @@ export function PrimaryLinks({ side, ...destinations }: NavigationDestinations &
           <Link
             key={href}
             href={href}
-            className={`${triggerClass} ${isActive ? activeTriggerClass : ""}`}
+            className={`${triggerClass} ${isActive ? "font-medium underline underline-offset-4" : ""}`}
             aria-current={isActive ? "page" : undefined}
           >
             {label}
@@ -174,7 +155,7 @@ export function PrimaryLinks({ side, ...destinations }: NavigationDestinations &
                 fill="none"
                 stroke="currentColor"
                 strokeWidth={1.5}
-                className="size-3 text-muted transition-transform duration-feedback group-open:rotate-180"
+                className="size-3 transition-transform duration-feedback group-open:rotate-180"
               >
                 <path
                   d="m4 6 4 4 4-4"
@@ -191,7 +172,7 @@ export function PrimaryLinks({ side, ...destinations }: NavigationDestinations &
                   <Link
                     href={href}
                     aria-current={pathname === href ? "page" : undefined}
-                    className="flex min-h-8.5 items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-normal text-foreground hover:bg-surface-hover hover:text-accent-orange focus-visible:text-accent-orange transition-colors aria-[current=page]:bg-surface aria-[current=page]:font-medium"
+                    className="flex min-h-8.5 items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-normal text-foreground hover:bg-accent-hover hover:text-on-accent focus-visible:text-accent-orange transition-colors aria-[current=page]:font-medium"
                     onClick={(event) => {
                       const disclosure = event.currentTarget.closest("details");
                       if (disclosure) disclosure.open = false;
@@ -245,14 +226,14 @@ function MenuCategory({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-border/60 last:border-b-0">
+    <div className="min-w-0">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between py-4 text-left"
+        className={`flex w-full items-center justify-between rounded-xl px-4 py-4 text-left ${outlineControl}`}
       >
-        <span className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+        <span className="text-xl sm:text-2xl font-semibold tracking-tight">
           {title}
         </span>
         <svg
@@ -262,7 +243,7 @@ function MenuCategory({
           stroke="currentColor"
           strokeWidth={1.5}
           className={
-            "size-4 text-muted transition-transform duration-200 " +
+            "size-4 transition-transform duration-200 " +
             (open ? "rotate-180" : "")
           }
         >
@@ -281,7 +262,7 @@ function MenuCategory({
                 href={href}
                 onClick={close}
                 aria-current={pathname === href ? "page" : undefined}
-                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-normal text-muted hover:bg-surface-hover hover:text-accent-orange transition-colors aria-[current=page]:text-foreground aria-[current=page]:font-medium"
+                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-normal text-foreground hover:bg-accent-hover hover:text-on-accent transition-colors aria-[current=page]:font-medium"
               >
                 <span>{label}</span>
                 <span aria-hidden="true" className="text-xs">→</span>
@@ -338,7 +319,7 @@ function SiteDialog({
           <button
             type="button"
             aria-label={wide ? "Close menu" : "Close search"}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle hover:bg-surface-hover text-foreground transition-colors"
+            className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full ${outlineControl}`}
             onClick={() => dialog.current?.close()}
           >
             <UtilityIcon name="close" />
@@ -351,7 +332,7 @@ function SiteDialog({
 }
 
 export function SiteTools(destinations: NavigationDestinations) {
-  const { products, caseStudies, articles, preview } = destinations;
+  const { products, articles } = destinations;
   const { links, groups } = headerNavigation(destinations);
   const search = useRef<HTMLDialogElement>(null);
   const menu = useRef<HTMLDialogElement>(null);
@@ -361,14 +342,10 @@ export function SiteTools(destinations: NavigationDestinations) {
 
   const searchGroups = [
     { label: "Work", entries: [home, ...links, work[3]] },
-    { label: "Products", entries: [...products, ...caseStudies] },
+    { label: "Products", entries: products },
     { label: "Company", entries: studio.slice(0, 3) },
     { label: "Journal articles", entries: articles },
     { label: "Policies", entries: policies },
-    {
-      label: "Preview pages",
-      entries: preview.length ? [...reviewPages, ...preview] : [],
-    },
   ];
 
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -402,7 +379,7 @@ export function SiteTools(destinations: NavigationDestinations) {
         type="button"
         aria-label="Search site"
         aria-haspopup="dialog"
-        className="inline-flex size-8.5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle/80 hover:bg-surface-hover hover:border-control-border text-foreground transition-all duration-feedback focus-visible:outline-2 focus-visible:outline-focus"
+        className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-full ${outlineControl}`}
         onClick={() => search.current?.showModal()}
       >
         <UtilityIcon name="search" />
@@ -412,7 +389,7 @@ export function SiteTools(destinations: NavigationDestinations) {
         type="button"
         aria-label="Open menu"
         aria-haspopup="dialog"
-        className="inline-flex size-8.5 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle/80 hover:bg-surface-hover hover:border-control-border text-foreground transition-all duration-feedback focus-visible:outline-2 focus-visible:outline-focus"
+        className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-full ${outlineControl}`}
         onClick={() => menu.current?.showModal()}
       >
         <UtilityIcon name="menu" />
@@ -452,7 +429,7 @@ export function SiteTools(destinations: NavigationDestinations) {
                   <Link
                     href={href}
                     onClick={() => search.current?.close()}
-                    className="flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-surface-subtle transition-colors"
+                    className="flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-surface-subtle hover:text-accent-orange transition-colors"
                   >
                     <span>{label}</span>
                     <span aria-hidden="true" className="text-sm text-muted">→</span>
@@ -472,7 +449,7 @@ export function SiteTools(destinations: NavigationDestinations) {
                   <Link
                     href={href}
                     onClick={() => search.current?.close()}
-                    className="flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-muted hover:text-foreground hover:bg-surface-subtle transition-colors"
+                    className="flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-muted hover:bg-surface-subtle hover:text-accent-orange transition-colors"
                   >
                     <span>{label}</span>
                     <span aria-hidden="true" className="text-sm">→</span>
@@ -495,9 +472,9 @@ export function SiteTools(destinations: NavigationDestinations) {
           <span className="text-sm font-medium text-muted">Theme preference</span>
           <ThemeSwitch />
         </div>
-        <nav aria-label="Site menu" className="grid gap-0">
+        <nav aria-label="Site menu" className="mt-4 grid gap-2">
           {links.map(({ href, label }) => (
-            <Link key={href} href={href} onClick={() => menu.current?.close()} className="border-b border-border/60 py-4 text-xl font-semibold tracking-tight hover:text-accent-orange">
+            <Link key={href} href={href} onClick={() => menu.current?.close()} className={`rounded-xl px-4 py-4 text-xl font-semibold tracking-tight ${outlineControl}`}>
               {label}
             </Link>
           ))}

@@ -1,4 +1,6 @@
 import "server-only";
+import { publicPageAvailability } from "./public-page-availability";
+import { studioJournal } from "@/content/journal";
 import { cache } from "react";
 import { connectToDatabase } from "./db";
 import { isStaging } from "./public-content";
@@ -12,6 +14,7 @@ export function publishedPostFilter() {
   return {
     deletedAt: { $exists: false },
     isPlaceholder: { $ne: true },
+    ...(!publicPageAvailability.studioJournalSample && { slug: { $ne: "studio-preview" } }),
     $or: [
       { status: "published" },
       { status: "scheduled", publishAt: { $lte: new Date() } },
@@ -25,28 +28,38 @@ export type PublicPost = {
   excerpt?: string;
   body: string;
   category?: string;
+  categories?: readonly string[];
+  format?: "Blog" | "Article";
+  topics?: readonly string[];
+  artwork?: "column" | "compass";
   coverAssetId?: import("mongodb").ObjectId;
   publishAt?: Date;
   seo?: { title?: string; description?: string };
 };
 
-export const readPublicPosts = cache(async () => {
+const journalEntries: PublicPost[] = studioJournal.map(({ published, ...entry }) => ({
+  ...entry,
+  publishAt: new Date(published),
+}));
+
+export const readPublicPosts = cache(async (): Promise<PublicPost[]> => {
   const database = await db();
-  if (!database) return [];
-  return database
+  if (!database) return journalEntries;
+  const posts = await database
     .collection<PublicPost>("posts")
     .find(publishedPostFilter())
     .sort({ publishAt: -1, createdAt: -1 })
     .limit(50)
     .toArray();
+  return [...journalEntries.filter(({ slug }) => !posts.some((post) => post.slug === slug)), ...posts];
 });
 
-export const readPublicPost = cache(async (slug: string) => {
+export const readPublicPost = cache(async (slug: string): Promise<PublicPost | null> => {
+  if (slug === "studio-preview" && !publicPageAvailability.studioJournalSample) return null;
   const database = await db();
-  if (!database) return null;
-  return database
-    .collection<PublicPost>("posts")
+  const post = await database?.collection<PublicPost>("posts")
     .findOne({ ...publishedPostFilter(), slug });
+  return post ?? journalEntries.find((entry) => entry.slug === slug) ?? null;
 });
 
 export async function readPublicPostCover(post: PublicPost) {
