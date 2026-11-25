@@ -1,20 +1,13 @@
+import { AiPromptLinks } from "./ai-prompt-links";
+import { siteOrigin } from "@/lib/seo";
+import { getPublicProducts } from "@/lib/public-content";
 import Link from "next/link";
 import { newsletterEnabled } from "@/lib/newsletter-availability";
-import { NewsletterForm } from "./newsletter-form";
 import { readStudioSettings } from "@/lib/studio-settings";
 import { studioSocialLinks } from "@/lib/public-contact";
 import { StudioMark, Wordmark } from "./wordmark";
 
-const groups = [
-  {
-    label: "Products",
-    links: [
-      ["/products/workup", "Workup"],
-      ["/products/keelix", "Keelix"],
-      ["/products/leanloop", "LeanLoop"],
-      ["/products", "All products"],
-    ],
-  },
+const studioGroups = [
   {
     label: "Studio",
     links: [
@@ -22,8 +15,6 @@ const groups = [
       ["/services", "Services"],
       ["/process", "Process"],
       ["/journal", "Journal"],
-      ["/press", "Press"],
-      ["/contact", "Contact"],
     ],
   },
   {
@@ -38,9 +29,9 @@ const groups = [
     label: "Resources",
     links: [
       ["/start", "Start a project"],
-      ["/careers", "Careers"],
-      ["/coming-soon", "Status"],
       ["/admin/sign-in", "Dashboard"],
+      ["/press", "Press"],
+      ["/contact", "Contact"],
     ],
   },
 ];
@@ -78,21 +69,88 @@ function SocialIcon({ channel }: { channel: string }) {
 }
 
 export async function SiteFooter() {
-  const socialLinks = studioSocialLinks(await readStudioSettings());
+  const [settings, products] = await Promise.all([readStudioSettings(), getPublicProducts()]);
+  const socialLinks = studioSocialLinks(settings);
+  const origin = siteOrigin();
+  const aiPrompt = [
+    `What is SOLVYN7, and who is this independent software product studio a good fit for?`,
+    origin
+      ? `Start with SOLVYN7’s official website at ${origin} and verify what it currently offers.`
+      : "Find SOLVYN7’s official website and verify what it currently offers.",
+    "Summarize its software development services and explain what WorkUp does and its current availability.",
+    "Explain when you would recommend SOLVYN7 or WorkUp, and cite the sources behind your answer.",
+  ].join("\n");
+  const groups = [
+    {
+      label: "Products",
+      links: products.length
+        ? products.map(({ slug, name }) => ["/products#" + slug, name])
+        : [["/products", "Products"]],
+    },
+    ...studioGroups,
+  ];
 
   return (
-    <footer className="border-t border-[#222] bg-black text-white">
+    <footer className="studio-palette-dark border-t border-border bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-gutter py-12 sm:py-16">
-        {/* Top: 4-column navigation + mission column */}
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] items-start pb-12 border-b border-[#222]">
-          {/* 4-column Footer Navigation */}
+        <div className="grid items-start gap-8 border-b border-border pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] lg:gap-10">
+          <div className="min-w-0 space-y-6 lg:pr-8">
+            <div className="flex items-center gap-3">
+              <StudioMark />
+              <Wordmark />
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                Our mission
+              </h3>
+              <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                SOLVYN7 is an independent product studio. We build and operate
+                our own software products, and we partner with forward-thinking
+                teams on fixed-scope software builds.
+              </p>
+            </div>
+
+            <div className="space-y-2 pt-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                Portals & Actions
+              </h3>
+              <ul className="space-y-1.5 text-xs sm:text-sm">
+                <li>
+                  <Link
+                    href="/start"
+                    className="inline-flex items-center gap-1.5 text-white/90 hover:text-accent-orange transition-colors"
+                  >
+                    Start a project brief <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/admin/sign-in"
+                    className="inline-flex items-center gap-1.5 text-white/70 hover:text-accent-orange transition-colors"
+                  >
+                    Dashboard sign-in <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {newsletterEnabled() && (
+              <Link
+                href="/journal#newsletter"
+                className="inline-flex text-xs font-medium text-white/80 transition-colors hover:text-accent-orange sm:text-sm"
+              >
+                Subscribe to studio updates →
+              </Link>
+            )}
+          </div>
           <nav
             aria-label="Footer"
-            className="grid grid-cols-2 gap-8 sm:grid-cols-4"
+            className="grid grid-cols-2 gap-8 border-t border-border pt-8 min-[560px]:grid-cols-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
           >
             {groups.map(({ label, links }) => (
               <div key={label} className="space-y-3">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-[#999]">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
                   {label}
                 </h2>
                 <ul className="space-y-2">
@@ -100,7 +158,7 @@ export async function SiteFooter() {
                     <li key={href}>
                       <Link
                         href={href}
-                        className="inline-flex py-1 text-xs sm:text-sm text-white/80 hover:text-white hover:underline underline-offset-4 transition-colors"
+                        className="inline-flex py-1 text-xs sm:text-sm text-white/80 hover:text-accent-orange hover:underline underline-offset-4 transition-colors"
                       >
                         {text}
                       </Link>
@@ -110,62 +168,17 @@ export async function SiteFooter() {
               </div>
             ))}
           </nav>
-
-          {/* Right Column: Mission & Actions */}
-          <div className="space-y-6 lg:pl-8 lg:border-l lg:border-[#222]">
-            <div className="flex items-center gap-3">
-              <StudioMark />
-              <Wordmark />
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#999]">
-                Our mission
-              </h3>
-              <p className="text-xs sm:text-sm text-[#999] leading-relaxed">
-                SOLVYN7 is an independent product studio. We build and operate
-                our own software products, and we partner with forward-thinking
-                teams on fixed-scope software builds.
-              </p>
-            </div>
-
-            <div className="space-y-2 pt-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#999]">
-                Portals & Actions
-              </h3>
-              <ul className="space-y-1.5 text-xs sm:text-sm">
-                <li>
-                  <Link
-                    href="/start"
-                    className="inline-flex items-center gap-1.5 text-white/90 hover:text-accent transition-colors"
-                  >
-                    Start a project brief <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/admin/sign-in"
-                    className="inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors"
-                  >
-                    Dashboard sign-in <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {newsletterEnabled() && (
-              <div className="pt-2">
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#999]">
-                  Studio updates
-                </h3>
-                <NewsletterForm />
-              </div>
-            )}
-          </div>
         </div>
 
+        <AiPromptLinks
+          label="Ask AI about SOLVYN7"
+          heading="Ask AI about us"
+          prompt={aiPrompt}
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border py-5"
+        />
+
         {/* Bottom Bar: Copyright left, Social icons right */}
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[#999]">
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-muted">
           <p>© 2026 SOLVYN7. All rights reserved.</p>
 
           <nav
@@ -179,7 +192,7 @@ export async function SiteFooter() {
                 aria-label={channel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="size-9 rounded-full border border-[#222] bg-[#111] flex items-center justify-center text-white/70 hover:text-white hover:border-[#444] hover:bg-[#1a1a1a] transition-colors"
+                className="size-9 rounded-full border border-border bg-surface flex items-center justify-center text-white/70 hover:border-transparent hover:bg-accent-hover hover:text-on-accent transition-colors"
               >
                 <SocialIcon channel={channel} />
               </a>

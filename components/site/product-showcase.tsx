@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import workup from "@/sample/pro1.png";
 import leanloop from "@/sample/pro2.png";
 import keelix from "@/sample/pro3.png";
@@ -61,13 +60,13 @@ export function ProductShowcase({
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)]">
       <div className="min-w-0 self-start lg:sticky lg:top-24">
-        <div className="border-t-2 border-accent pt-5">
+        <div className="border-t-2 border-surface-subtle pt-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">Studio portfolio</p>
           <h2 className="mt-3 font-serif text-3xl leading-tight tracking-tight text-foreground sm:text-4xl">
             Software for decisions people make every day.
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            See how we approach freelance lead discovery, AI workflow costs, and release readiness in our own products.
+            See how WorkUp helps freelancers assess opportunities and decide which leads to pursue.
           </p>
         </div>
       </div>
@@ -80,8 +79,10 @@ export function ProductShowcase({
           return (
             <article
               key={product.slug}
-              className="space-y-6 rounded-3xl border border-border bg-surface-subtle/50 p-4 transition-colors hover:border-control-border sm:p-6"
+              id={product.slug}
+              className="scroll-mt-24 space-y-6 rounded-3xl border border-border bg-surface-subtle/50 p-4 transition-colors hover:bg-surface sm:p-6"
             >
+              {/* hover:border-accent-orange */}
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex min-w-0 items-center gap-3.5">
                   <span
@@ -91,12 +92,9 @@ export function ProductShowcase({
                     {product.name.slice(0, 1).toUpperCase()}
                   </span>
                   <div>
-                    <Link
-                      href={`/products/${product.slug}`}
-                      className="font-sans text-xl font-bold tracking-tight text-foreground hover:text-accent transition-colors"
-                    >
+                    <h3 className="font-sans text-xl font-bold tracking-tight text-foreground">
                       {product.name}
-                    </Link>
+                    </h3>
                     <p className="text-xs text-muted">
                       {notes?.category ?? "A SOLVYN7 product"}
                     </p>
@@ -128,9 +126,9 @@ export function ProductShowcase({
               <ProductImage slug={product.slug} name={product.name} />
 
               <div className="space-y-1">
-                <h3 className="font-serif text-2xl font-normal tracking-tight text-foreground">
+                <p className="font-serif text-2xl font-normal tracking-tight text-foreground">
                   {product.oneLiner || notes?.category || product.name}
-                </h3>
+                </p>
                 {(product.description || notes?.description) && (
                   <p className="max-w-reading text-sm sm:text-base text-muted leading-relaxed">
                     {notes?.description ?? product.description}
@@ -138,13 +136,7 @@ export function ProductShowcase({
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/80 pt-4">
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent transition-colors"
-                >
-                  Explore {product.name} details <span aria-hidden="true">→</span>
-                </Link>
+              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border/80 pt-4">
                 <span className="text-xs text-muted font-mono">
                   A SOLVYN7 company
                 </span>

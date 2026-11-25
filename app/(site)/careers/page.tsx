@@ -1,3 +1,5 @@
+import { publicPageAvailability } from "@/lib/public-page-availability";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { EditorialHeading, PageHero } from "@/components/site/editorial-layout";
 import {
@@ -20,6 +22,7 @@ export const metadata = createPageMetadata({
 });
 
 export default async function CareersPage() {
+  if (!publicPageAvailability.careers) notFound();
   const enabled = process.env.CAREERS_INTAKE_ENABLED === "1";
   const preview = isStaging();
   const jobs = enabled ? await readOpenJobs() : [];

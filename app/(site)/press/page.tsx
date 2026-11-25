@@ -1,3 +1,4 @@
+import { NewsletterSection } from "@/components/site/newsletter-section";
 import Image from "next/image";
 import { EditorialHeading, PageHero } from "@/components/site/editorial-layout";
 import Link from "next/link";
@@ -95,6 +96,7 @@ export default function PressPage() {
           </div>
         </div>
       </Section>
+      <NewsletterSection />
     </>
   );
 }

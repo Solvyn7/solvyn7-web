@@ -68,7 +68,7 @@ export function ThemeSwitch() {
       className="flex items-center justify-between gap-3 border-t border-border pt-4"
     >
       <span className="text-small font-semibold">Appearance</span>
-      <div className="flex rounded-full border border-border bg-surface-subtle p-1">
+      <div className="flex rounded-full border border-border p-1">
         {themes.map(({ value, label, path }) => (
           <button
             key={value}
@@ -77,7 +77,7 @@ export function ThemeSwitch() {
             aria-label={label}
             aria-pressed={selected === value}
             onClick={() => selectTheme(value)}
-            className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background shadow-xs"
+            className="grid size-9 place-items-center rounded-full border border-transparent bg-transparent text-foreground transition-colors hover:bg-accent-hover hover:text-on-accent aria-pressed:border-control-border"
           >
             <svg
               aria-hidden="true"

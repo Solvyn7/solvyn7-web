@@ -30,7 +30,7 @@ export const getPublicProducts = cache(async () => {
       }));
 
   return published
-    .filter(({ slug }) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+    .filter(({ slug }) => slug === "workup")
     .map(
       ({
         name,
@@ -43,7 +43,7 @@ export const getPublicProducts = cache(async () => {
         productUrl,
         earlyAccessUrl,
       }) => ({
-        name,
+        name: slug === "workup" ? "WorkUp" : name,
         slug,
         status,
         oneLiner: isPlaceholder && !isStaging() ? undefined : oneLiner,

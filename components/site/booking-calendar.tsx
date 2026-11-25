@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { actionLink, textLink } from "./content-layout";
+import { accentActionLink, actionLink, secondaryActionLink } from "./content-layout";
 
 export function BookingCalendar({
   href,
@@ -24,14 +24,14 @@ export function BookingCalendar({
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          className={actionLink}
+          className={accentActionLink}
           aria-expanded={expanded}
           aria-controls="appointment-calendar"
           onClick={() => setExpanded(!expanded)}
         >
           {expanded ? "Hide calendar" : "Show available times"}
         </button>
-        <a href={href} className={textLink}>
+        <a href={href} className={secondaryActionLink}>
           Open in Google Calendar ↗
         </a>
       </div>

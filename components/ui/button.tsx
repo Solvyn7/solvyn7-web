@@ -2,9 +2,9 @@ import type { ComponentProps } from "react";
 
 const variants = {
   primary:
-    "border-transparent bg-foreground text-background enabled:hover:opacity-90 shadow-xs",
+    "border-transparent bg-foreground text-background enabled:hover:bg-accent-hover enabled:hover:text-on-accent shadow-xs",
   secondary:
-    "border-control-border bg-surface-subtle text-foreground enabled:hover:bg-surface-hover enabled:hover:border-foreground",
+    "border-control-border bg-surface-subtle text-foreground enabled:hover:border-transparent enabled:hover:bg-accent-hover enabled:hover:text-on-accent",
   accent:
     "border-transparent bg-accent text-on-accent enabled:hover:bg-accent-hover shadow-xs",
 };

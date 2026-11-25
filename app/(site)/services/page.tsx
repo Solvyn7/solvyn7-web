@@ -1,3 +1,4 @@
+import { NewsletterSection } from "@/components/site/newsletter-section";
 import Link from "next/link";
 import {
   actionLink,
@@ -78,6 +79,7 @@ export default function ServicesPage() {
       <Section alternate>
         <IntroCallCard />
       </Section>
+      <NewsletterSection />
     </>
   );
 }

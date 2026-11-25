@@ -4,9 +4,6 @@ import { expect, test } from "@playwright/test";
 test("primary public pages render", async ({ page, request }) => {
   const pages = {
     "/products": "Products",
-    "/products/workup": "Workup",
-    "/products/keelix": "Keelix",
-    "/products/leanloop": "LeanLoop",
     "/pricing": "Pricing",
     "/services": "Software development services",
     "/process": "How we work",
@@ -14,7 +11,6 @@ test("primary public pages render", async ({ page, request }) => {
     "/journal": "Journal",
     "/contact": "Contact",
     "/start": "Start a project",
-    "/careers": "Careers",
     "/press": "Press and media",
   };
   test.setTimeout(90_000);
@@ -23,15 +19,24 @@ test("primary public pages render", async ({ page, request }) => {
     await expect(
       page.getByRole("heading", { name: heading, level: 1, exact: true }),
     ).toBeVisible();
-    if (path.startsWith("/products/")) {
-      await expect(
-        page.getByText("Coming soon", { exact: true }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("link", { name: /early access/i }),
-      ).toHaveCount(0);
-    }
   }
+  for (const path of [
+    "/careers",
+    "/journal/studio-preview",
+    "/products/workup",
+    "/products/keelix",
+    "/products/leanloop",
+    "/products/workup/case-study",
+    "/products/keelix/case-study",
+    "/products/leanloop/case-study",
+  ]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
+  await page.goto("/products");
+  const content = page.getByRole("main");
+  await expect(content.getByRole("heading", { name: "WorkUp", exact: true })).toBeVisible();
+  await expect(content.getByText("Coming soon", { exact: true })).toBeVisible();
+  await expect(content.getByText(/Keelix|LeanLoop/)).toHaveCount(0);
   expect((await request.get("/this-page-does-not-exist")).status()).toBe(404);
   await page.goto("/this-page-does-not-exist");
   await expect(
@@ -41,6 +46,119 @@ test("primary public pages render", async ({ page, request }) => {
   await expect(
     page.getByRole("heading", { name: "Coming soon" }),
   ).toBeVisible();
+});
+
+test("the journal filters published entries and links between detail pages", async ({ page }) => {
+  await page.goto("/journal");
+  const blog = page.getByRole("heading", { name: "Why We Built SOLVYN7" });
+  const article = page.getByRole("heading", { name: "How To Scope a First Software Release" });
+  const filters = page.getByRole("navigation", { name: "Journal filters" });
+  const topics = filters.getByRole("group", { name: "Topic", exact: true });
+  await expect(topics.getByRole("link")).toHaveText(["All topics", "Product Development", "Studio Notes", "WorkUp"]);
+
+  await expect(blog).toBeVisible();
+  await expect(article).toBeVisible();
+  const search = page.getByRole("searchbox", { name: "Search the journal" });
+  await search.fill("accountable");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(blog).toBeVisible();
+  await expect(article).toHaveCount(0);
+  await page.getByRole("link", { name: "Clear filters" }).click();
+  await filters.getByRole("link", { name: "Blogs" }).click();
+  await expect(blog).toBeVisible();
+  await expect(article).toHaveCount(0);
+  await topics.getByRole("link", { name: "Product Development" }).click();
+  await expect(page.getByText("No journal entries match these filters.")).toBeVisible();
+  await page.getByRole("link", { name: "Clear filters" }).click();
+  await page.getByRole("link", { name: /Why We Built SOLVYN7/ }).click();
+
+  await expect(blog).toBeVisible();
+  await expect(page.getByText("Published November 25, 2026")).toBeVisible();
+  await expect(page.getByText("10 min read", { exact: true })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Summarize with AI" }).getByRole("link")).toHaveCount(5);
+  await expect(page.getByRole("button", { name: "Share this post" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Send feedback" })).toBeVisible();
+  const sidebar = page.getByRole("navigation", { name: "Journal articles and blogs" });
+  await expect(sidebar.getByRole("link", { name: "Why We Built SOLVYN7" })).toHaveAttribute("aria-current", "page");
+  await sidebar.getByRole("link", { name: "How To Scope a First Software Release" }).click();
+  await expect(article).toBeVisible();
+  await expect(page.getByText("10 min read", { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
+  expect(await page.locator("html").evaluate((root) => root.scrollWidth)).toBe(360);
+});
+
+test("the newsletter ends the main content on related public pages", async ({ page }) => {
+  for (const path of [
+    "/", "/about", "/services", "/process", "/pricing", "/products", "/press",
+    "/journal", "/journal/why-we-built-solvyn7", "/start", "/contact",
+  ]) {
+    await page.goto(path);
+    const newsletter = page.getByRole("region", { name: "Studio Newsletter" });
+    await expect(newsletter).toBeVisible();
+    await expect(page.getByRole("main").locator(":scope > :last-child #newsletter")).toHaveCount(1);
+  }
+  await page.goto("/newsletter/confirm");
+  await expect(page.getByRole("region", { name: "Studio Newsletter" })).toHaveCount(0);
+});
+
+test("the About page uses the homepage sections before its two cards", async ({ page }) => {
+  await page.goto("/");
+  const homepageCards = await page.getByRole("region", { name: "Our process" }).getByRole("heading", { level: 3 }).allTextContents();
+
+  await page.goto("/about");
+  const main = page.getByRole("main");
+  const process = main.getByRole("region", { name: "Our process" });
+  await expect(process.getByRole("heading", { level: 3 })).toHaveText(homepageCards);
+  await expect(main.getByRole("heading", { name: "A studio that builds its own products" })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Products we own" })).toBeVisible();
+  expect(await main.locator("section h2").allTextContents()).toEqual([
+    "A studio that builds its own products",
+    "Our process",
+    "Build products people can rely on.",
+    "Next up: Your product",
+    "Studio Newsletter",
+  ]);
+});
+
+test("About alternates its section palettes and Products reuses the process cards after WorkUp", async ({ page }) => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("/about");
+    const sections = page.getByRole("main").locator(":scope > section");
+    await expect(sections.nth(1)).toHaveCSS("background-color", "rgb(20, 20, 19)");
+    await expect(sections.nth(2)).toHaveCSS("background-color", "rgb(250, 249, 245)");
+    await expect(sections.nth(3)).toHaveCSS("background-color", "rgb(20, 20, 19)");
+    await expect(sections.nth(4)).toHaveCSS("background-color", "rgb(250, 249, 245)");
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/products");
+  const track = page.getByRole("region", { name: "How we build our products" });
+  await expect(track.getByRole("heading", { level: 3 })).toHaveText([
+    "Find the decision", "Scope the first release", "Explain the match", "Share progress and improve",
+  ]);
+  expect(await track.evaluate((element) =>
+    Boolean((document.getElementById("portfolio")?.compareDocumentPosition(element) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING),
+  )).toBe(true);
+  expect(await track.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+});
+
+test("Start shows the shared process cards below the project form", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/start");
+  const main = page.getByRole("main");
+  const form = main.locator("form").first();
+  const track = main.getByRole("region", { name: "What happens after you send your brief" });
+
+  await expect(form).toBeVisible();
+  await expect(track.getByRole("heading", { level: 3 })).toHaveText([
+    "Review your brief", "Clarify the first release", "Agree on the scope", "Plan the kickoff",
+  ]);
+  expect(await track.evaluate((element) => {
+    const projectForm = element.closest("main")?.querySelector("form");
+    return Boolean((projectForm?.compareDocumentPosition(element) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })).toBe(true);
+  expect(await track.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
 });
 
 test("the redesigned pages reflow at the five target widths", async ({
@@ -78,11 +196,9 @@ test("public page states have no critical or serious axe findings", async ({
     "/process",
     "/pricing",
     "/products",
-    "/products/workup",
     "/start",
     "/journal",
     "/press",
-    "/careers",
     "/privacy",
     "/terms",
     "/cookies",
@@ -194,7 +310,6 @@ test("remaining public pages reflow and expose the expected content and actions"
 }) => {
   test.setTimeout(90_000);
   const routes = {
-    "/careers": "Careers",
     "/press": "Press and media",
     "/journal": "Journal",
     "/start": "Start a project",
@@ -204,9 +319,6 @@ test("remaining public pages reflow and expose the expected content and actions"
     "/newsletter/confirm": "Confirm your subscription",
     "/newsletter/unsubscribe": "Unsubscribe from the newsletter",
     "/coming-soon": "Coming soon",
-    "/products/workup": "Workup",
-    "/products/leanloop": "LeanLoop",
-    "/products/keelix": "Keelix",
   };
 
   await page.setViewportSize({ width: 360, height: 800 });

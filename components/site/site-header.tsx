@@ -1,5 +1,5 @@
-import { getPublicProducts, isStaging } from "@/lib/public-content";
-import { readCaseStudy, readPublicPosts } from "@/lib/studio-content";
+import { getPublicProducts } from "@/lib/public-content";
+import { readPublicPosts } from "@/lib/studio-content";
 import { PrimaryLinks, SiteTools } from "./navigation";
 import { Wordmark } from "./wordmark";
 
@@ -8,23 +8,12 @@ export async function SiteHeader() {
     getPublicProducts(),
     readPublicPosts(),
   ]);
-  const staging = isStaging();
-  const caseStudies = await Promise.all(products.map(async ({ slug, name }) => {
-    const preview = staging && ["workup", "keelix", "leanloop"].includes(slug);
-    if (!preview && !(await readCaseStudy(slug))) return null;
-    return {
-      href: "/products/" + slug + "/case-study",
-      label: name + " case study",
-      description: "Read about the product’s design and development.",
-    };
-  }));
   const destinations = {
     pricingHref: "/pricing",
-    caseStudies: caseStudies.filter((study) => study !== null),
     products: products
       .filter((product) => !product.draft)
       .map((product) => ({
-        href: "/products/" + product.slug,
+        href: "/products#" + product.slug,
         label: product.name,
         description: product.oneLiner ?? "Explore the product.",
       })),
@@ -35,16 +24,6 @@ export async function SiteHeader() {
         label: post.title,
         description: post.excerpt ?? "Read the article.",
       })),
-    preview: staging
-      ? [
-        {
-          href: "/journal/studio-preview",
-          label: "Studio journal sample",
-          description:
-            "Read a draft article about how we choose product ideas.",
-        },
-      ]
-      : [],
   };
   return (
     <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-md transition-colors">

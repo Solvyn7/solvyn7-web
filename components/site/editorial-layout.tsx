@@ -16,7 +16,7 @@ export function PageHero({
   return (
     <Section className="pb-8 pt-4 sm:pb-12 sm:pt-6">
       <hgroup className="max-w-5xl text-3xl leading-[1.14] tracking-tight sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-        <h1 className="font-sans font-bold text-foreground">{title}</h1>
+        <h1 className="font-sans font-normal text-foreground">{title}</h1>
         <p className="mt-2 font-serif text-foreground">{headline}</p>
       </hgroup>
       <div className="mt-8 flex flex-col gap-5 border-t border-border/80 pt-4 md:flex-row md:items-center md:justify-between">
@@ -86,7 +86,7 @@ export function EditorialPoints({
 
 export function IntroCallCard() {
   return (
-    <article className="grid gap-6 rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+    <article className="grid gap-6 rounded-3xl border border-border bg-surface-subtle hover:bg-surface p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
       <EditorialHeading label="Free intro call" title="Next up: Your product">
         Tell us what you’re building. We’ll walk you through the work most like
         it on a free intro call.

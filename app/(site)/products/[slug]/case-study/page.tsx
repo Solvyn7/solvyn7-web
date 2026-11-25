@@ -1,3 +1,4 @@
+import { publicPageAvailability } from "@/lib/public-page-availability";
 import Link from "next/link";
 import {
   EditorialHeading,
@@ -40,6 +41,7 @@ const caseStudies = {
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
+  if (!publicPageAvailability.productCaseStudies) notFound();
   const { slug } = await params;
   const product = (await getPublicProducts()).find(
     (item) => item.slug === slug,
@@ -57,6 +59,7 @@ export async function generateMetadata({ params }: Props) {
 const draftHeadings = ["Problem", "Approach", "Solution and build notes"];
 
 export default async function CaseStudyPage({ params }: Props) {
+  if (!publicPageAvailability.productCaseStudies) notFound();
   const { slug } = await params;
   const product = (await getPublicProducts()).find(
     (item) => item.slug === slug,

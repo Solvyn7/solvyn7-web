@@ -83,7 +83,7 @@ export function AnalyticsPreferences() {
               <Button variant="secondary" onClick={() => choose("denied")}>
                 Reject analytics
               </Button>
-              <Button onClick={() => choose("granted")}>Allow analytics</Button>
+              <Button variant="accent" onClick={() => choose("granted")}>Allow analytics</Button>
             </div>
           </div>
         )}
