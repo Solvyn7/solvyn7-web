@@ -5,6 +5,7 @@
   color-scheme: light;
   --studio-background: #faf9f5;
   --studio-scrollbar-thumb: #b8b2a5;
+  --studio-cursor: url("/cursors/arrow-light.svg") 3 2;
   --studio-accent-orange: #ae3815;
   --studio-surface: #f0eee6;
   --studio-surface-subtle: #f6f4ed;
@@ -24,6 +25,7 @@
   color-scheme: dark;
   --studio-background: #141413;
   --studio-scrollbar-thumb: #55534c;
+  --studio-cursor: url("/cursors/arrow-dark.svg") 3 2;
   --studio-accent-orange: #ff8055;
   --studio-surface: #22211e;
   --studio-surface-subtle: #1a1a17;
@@ -186,6 +188,38 @@ html:has(dialog[open]) {
 :root,
 .section-alternate {
   scrollbar-color: var(--studio-scrollbar-thumb) var(--studio-background);
+}
+
+@media (any-pointer: fine) and (forced-colors: none) {
+  /* Keep the themed arrow over controls and their children in every pointer state. */
+  * {
+    cursor: var(--studio-cursor), default;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    :root,
+    .section-alternate {
+      scrollbar-color: auto;
+    }
+
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+      background: var(--studio-background);
+      cursor: var(--studio-cursor), default;
+    }
+
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-thumb {
+      cursor: var(--studio-cursor), default;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border: 3px solid var(--studio-background);
+      border-radius: 999px;
+      background: var(--studio-scrollbar-thumb);
+    }
+  }
 }
 
 .home-card-track {

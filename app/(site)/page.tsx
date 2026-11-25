@@ -1,3 +1,5 @@
+import Image from "next/image";
+import showcaseArt from "@/art/art12.png";
 import { NewsletterSection } from "@/components/site/newsletter-section";
 import Link from "next/link";
 import {
@@ -113,7 +115,7 @@ export default async function Page() {
         </div>
       </Section>
 
-      <div className="mx-auto mb-8 w-full max-w-7xl px-gutter">
+      {/* <div className="mx-auto mb-8 w-full max-w-7xl px-gutter ">
         <video
           autoPlay
           muted
@@ -121,10 +123,19 @@ export default async function Page() {
           playsInline
           width={1920}
           height={1080}
-          className="block h-auto w-full"
+          className="block h-auto w-full border border-gray-100"
         >
           <source src="/workup-demo.mp4" type="video/mp4" />
         </video>
+      </div> */}
+
+      <div className="mx-auto mb-8 w-full max-w-7xl px-gutter">
+        <Image
+          src={showcaseArt}
+          alt="A rough stone becomes a precisely drafted cube with an orange face."
+          sizes="(min-width: 80rem) 80rem, 100vw"
+          className="block h-auto w-full border border-gray-100"
+        />
       </div>
 
 

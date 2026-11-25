@@ -215,25 +215,29 @@ test("Services and Process preview the next card and scroll horizontally", async
   }
 });
 
-test("the showcase serves the WorkUp demo and fits the full frame to the content width", async ({ page, request }) => {
+test("the showcase keeps the WorkUp demo available and fits the artwork to the content width", async ({ page, request }) => {
   await page.goto("/");
-  const source = page.locator("main video source").first();
-  await expect(source).toHaveAttribute("src", "/workup-demo.mp4");
+  const artwork = page.getByRole("img", { name: /rough stone becomes/ });
+  await artwork.scrollIntoViewIfNeeded();
+  await expect.poll(() => artwork.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   const response = await request.get("/workup-demo.mp4", {
     headers: { Range: "bytes=0-31" },
   });
   expect(response.status()).toBe(206);
   expect(response.headers()["content-type"]).toContain("video/mp4");
 
-  const video = page.locator("main video").first();
+  const ratio = await artwork.evaluate((element) => {
+    const image = element as HTMLImageElement;
+    return image.naturalWidth / image.naturalHeight;
+  });
   const heading = page.getByRole("main").getByRole("heading", { level: 1 });
   let desktopWidth = 0;
   for (const width of [360, 768, 1440, 2560]) {
     await page.setViewportSize({ width, height: 900 });
-    const frame = (await video.boundingBox())!;
+    const frame = (await artwork.boundingBox())!;
     const title = (await heading.boundingBox())!;
     expect(frame.x).toBeCloseTo(title.x, 0);
-    expect(frame.width / frame.height).toBeCloseTo(16 / 9, 2);
+    expect(frame.width / frame.height).toBeCloseTo(ratio, 2);
     expect(frame.x + frame.width).toBeLessThan(width);
     if (width === 1440) desktopWidth = frame.width;
     if (width === 2560) expect(frame.width).toBe(desktopWidth);

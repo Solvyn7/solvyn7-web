@@ -1,0 +1,34 @@
+# Decisions Log
+
+Newest decisions are added at the bottom. Status: Confirmed (owner), Recommended (proposal accepted by owner's instruction "your recommendation"), Superseded.
+
+| ID | Date | Decision | Status | Source |
+|---|---|---|---|---|
+| D-001 | 2026-11-19 | Brand name is SOLVYN7. SOLVYN& is retired | Confirmed | Owner |
+| D-002 | 2026-11-19 | Product studio that owns products and also sells services | Confirmed | Owner |
+| D-003 | 2026-11-19 | Endorsed brand model: "A SOLVYN7 company" | Confirmed | Owner |
+| D-004 | 2026-11-19 | Products: Workup, LeanLoop, Keelix. None launched. Dummy data for now | Confirmed | Owner |
+| D-005 | 2026-11-19 | Website goals: route traffic to products, generate service leads | Confirmed | Owner |
+| D-006 | 2026-11-19 | All six audiences are in scope | Confirmed | Owner |
+| D-007 | 2026-11-19 | Dashboard built in two phases | Confirmed | Owner |
+| D-008 | 2026-11-19 | Pricing page exists with no links to it anywhere | Confirmed | Owner |
+| D-009 | 2026-11-19 | Fixed-price services at average market rates, not high | Confirmed | Owner |
+| D-010 | 2026-11-19 | Services follow xermio.com list without iOS | Confirmed | Owner |
+| D-011 | 2026-11-19 | Mission: build our own products and help other teams ship theirs | Confirmed | Owner |
+| D-012 | 2026-11-19 | Vision: a known studio with several profitable products | Confirmed | Owner |
+| D-013 | 2026-11-19 | Values: all ten offered | Confirmed | Owner |
+| D-014 | 2026-11-19 | Personality: premium, playful, calm, bold | Confirmed | Owner |
+| D-015 | 2026-11-19 | Voice sliders as suggested, "we", US English | Confirmed | Owner |
+| D-016 | 2026-11-19 | Four-package pricing structure, USD, 50/50 payment, numbers proposed by Claude | Recommended | Owner delegated |
+| D-017 | 2026-11-19 | Product status label: "Coming soon" with early access call to action | Confirmed | Owner (answer "A + B") |
+| D-018 | 2026-11-19 | Domain for SOLVYN7 stated available, registration doc included | Confirmed | Owner |
+| D-019 | 2026-11-19 | Solo now, two people added later | Confirmed | Owner |
+| D-020 | 2026-11-19 | No coding until docs approved | Confirmed | Owner |
+| D-021 | 2026-11-19 | Stack: Next.js, TypeScript, Tailwind, MongoDB, Auth.js, Vercel | Recommended | Claude |
+| D-022 | 2026-11-19 | Product name "Workup" matches the live product site | Recommended | Claude, owner to confirm |
+| D-023 | 2026-11-19 | Pricing page is noindex and excluded from sitemap | Recommended | Claude |
+
+## Contradictions and resolutions
+- First brief wrote "SOLVYN&" and "WorkUp". Later answers say "SOLVYN7" and "Workup". Resolved to SOLVYN7. Workup spelling Pending (D-022).
+- Plan says Workup is not launched, while the demo site is live with sign-up and prices. Resolved by the "Coming soon" label. Owner confirms the early access offer.
+- "Mobile" service versus "not iOS". Resolved as Android only.
