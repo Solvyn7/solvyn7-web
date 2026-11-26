@@ -36,7 +36,7 @@ const faqItems = [
   {
     question: "How long does a typical project take?",
     answer:
-      "Landing pages take 5 business days, brand sprints take 10 days, and full product builds typically run 8–16 weeks depending on scope. We provide exact timelines in our project proposals.",
+      "Your timeline depends on the work. Before we start, we agree on the scope and put the schedule in your proposal.",
   },
   {
     question: "Can you work with our existing codebase?",
@@ -46,12 +46,12 @@ const faqItems = [
   {
     question: "How do you handle revisions?",
     answer:
-      "Each package includes structured revision rounds. We review working software weekly, so feedback is continuous and corrections are small. Major scope changes are re-quoted transparently.",
+      "You can give feedback at weekly reviews. If a request changes the agreed scope, we explain the impact and send a written quote before starting the additional work.",
   },
   {
     question: "What happens after the project is delivered?",
     answer:
-      "We provide comprehensive documentation and a 30-day post-launch support window. For ongoing work, our Product Partner plan provides continuous development and maintenance.",
+      "We hand over the agreed source code, design files, accounts, and setup documentation. If you need ongoing help, ask us about maintenance and support.",
   },
   {
     question: "What technologies do you use?",
@@ -61,7 +61,7 @@ const faqItems = [
   {
     question: "Do you sign NDAs?",
     answer:
-      "Absolutely. We're happy to sign mutual NDAs before discussing any project details. Confidentiality is standard practice for all client engagements.",
+      "If you need a confidentiality agreement, mention it in your inquiry so we can discuss it before you share sensitive details.",
   },
 ];
 
@@ -80,18 +80,19 @@ export default async function Page() {
         <div className="max-w-6xl">
           <h1 data-showcase-heading className="text-[1.70rem] leading-[1.24] tracking-normal sm:text-[2.125rem] md:text-[2.70rem] lg:text-[2.7rem]">
             <span className="block font-rounded font-bold text-[light-dark(#000,var(--studio-foreground))]">
-              We build software that makes hard work clearer.
+              Make the hard work easier.
             </span>{" "}
             <span className="font-serif font-normal text-[light-dark(#000,var(--studio-foreground))]">
-              We build our own products and help teams turn good ideas into tools
-              people rely on.
+              We build products that make everyday decisions clearer.
+              <br />
+              We help founders and small teams ship theirs.
             </span>
           </h1>
 
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border-t border-border/80 pt-2">
             <p className="max-w-xl text-sm sm:text-base text-muted leading-relaxed">
-              Explore the software we&apos;re building around real operational
-              decisions.
+              Explore our products or tell us what you want to build. We work with
+              founders and small teams at a fixed price.
             </p>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <TrackedLink
@@ -171,8 +172,8 @@ export default async function Page() {
             Transparent, fixed-price packages
           </h2>
           <p className="mt-3 mx-auto max-w-xl text-sm sm:text-base text-muted leading-relaxed">
-            Every project starts with a clear scope and a fixed quote. No
-            hourly billing, no surprise invoices.
+            The figures below are provisional. Every project starts with a
+            written scope and a fixed quote.
           </p>
         </div>
 
@@ -192,7 +193,7 @@ export default async function Page() {
               Why SOLVYN7
             </span>
             <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
-              Why teams choose us
+              What you can expect from us
             </h2>
             <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed">
               You get a clear scope, working software to review each week, and

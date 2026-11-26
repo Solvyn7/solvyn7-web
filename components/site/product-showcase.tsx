@@ -66,7 +66,7 @@ export function ProductShowcase({
             Software for decisions people make every day.
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            See how WorkUp helps freelancers assess opportunities and decide which leads to pursue.
+            See how Workup helps freelancers assess opportunities and decide which leads to pursue.
           </p>
         </div>
       </div>

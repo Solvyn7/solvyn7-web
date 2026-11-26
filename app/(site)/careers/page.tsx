@@ -52,7 +52,7 @@ export default async function CareersPage() {
           <div className="rounded-3xl border border-border bg-surface-subtle p-6 sm:p-8">
             <EditorialHeading
               label="Open roles"
-              title="No roles are posted right now."
+              title="No open roles right now."
             >
               {enabled
                 ? "You can still introduce yourself and share work that reflects how you think."

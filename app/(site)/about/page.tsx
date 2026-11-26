@@ -14,9 +14,9 @@ import { StudioAboutSection, StudioProcessSection } from "@/components/site/stud
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "About the Studio | SOLVYN7",
+  title: "About Our Independent Product Studio | SOLVYN7",
   description:
-    "Meet SOLVYN7, an independent product studio building its own software and helping other teams ship theirs.",
+    "Meet the independent product studio behind Workup. Learn what guides our work and how we help founders and small teams ship software at a fixed price.",
   path: "/about",
 });
 
@@ -52,7 +52,7 @@ export default function AboutPage() {
                 Products we own
               </h3>
               <p className="text-sm leading-relaxed text-muted">
-                WorkUp brings freelance opportunities into one inbox and shows
+                Workup brings freelance opportunities into one inbox and shows
                 why a lead may fit your skills and preferences.
               </p>
               <Link href="/products" className={textLink}>

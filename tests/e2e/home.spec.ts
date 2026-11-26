@@ -6,7 +6,7 @@ test("the homepage presents the studio and its product and service paths", async
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
-      name: /We build software that makes hard work clearer/,
+      name: /Make the hard work easier\. We build products that make everyday decisions clearer\. We help founders and small teams ship theirs\./,
     }),
   ).toBeVisible();
   await expect(
@@ -43,7 +43,7 @@ test("the public shell offers a skip link and groups public links and keeps prev
   await portfolio.hover();
   await expect(portfolio).toHaveCSS("background-color", "rgb(168, 53, 19)");
   await portfolio.click();
-  const workup = shortcuts.getByRole("link", { name: "WorkUp", exact: true });
+  const workup = shortcuts.getByRole("link", { name: "Workup", exact: true });
   await expect(workup).toHaveAttribute("href", "/products#workup");
   await page.keyboard.press("Escape");
   await expect(workup).toBeHidden();
@@ -78,7 +78,7 @@ test("the public shell offers a skip link and groups public links and keeps prev
   expect(new Set(prompts).size).toBe(1);
   expect(prompts[0]?.split("\n")).toHaveLength(4);
   expect(prompts[0]).toContain("SOLVYN7");
-  expect(prompts[0]).toContain("WorkUp");
+  expect(prompts[0]).toContain("Workup");
 });
 
 test("the mobile menu closes on Escape and restores focus", async ({
@@ -148,9 +148,9 @@ test("site search suggests topics and finds public products from another page", 
   await search.fill("leanloop");
   await expect(dialog.getByRole("link", { name: "LeanLoop" })).toHaveCount(0);
   await search.fill("workup");
-  await dialog.getByRole("link", { name: "WorkUp" }).click();
+  await dialog.getByRole("link", { name: "Workup" }).click();
   await expect(
-    page.getByRole("heading", { name: "WorkUp", exact: true }),
+    page.getByRole("heading", { name: "Workup", exact: true }),
   ).toBeVisible();
   await expect(dialog).toBeHidden();
   await trigger.click();
@@ -215,7 +215,7 @@ test("Services and Process preview the next card and scroll horizontally", async
   }
 });
 
-test("the showcase keeps the WorkUp demo available and fits the artwork to the content width", async ({ page, request }) => {
+test("the showcase keeps the Workup demo available and fits the artwork to the content width", async ({ page, request }) => {
   await page.goto("/");
   const artwork = page.getByRole("img", { name: /rough stone becomes/ });
   await artwork.scrollIntoViewIfNeeded();

@@ -35,7 +35,7 @@ const processSteps: readonly ProcessStep[] = [
     num: "01",
     title: "Discovery",
     description:
-      "We listen to what you need, understand the problem space, and define what success looks like before making promises.",
+      "We learn who the software is for, what it needs to do, and how you’ll judge whether it works.",
     details: [
       "Stakeholder interviews",
       "Requirements gathering",
@@ -83,7 +83,7 @@ const processSteps: readonly ProcessStep[] = [
     num: "05",
     title: "Launch",
     description:
-      "Deploy to production with monitoring, documentation, and a clear support plan for the first 30 days.",
+      "We deploy the agreed release, verify that it works, and document how to run it.",
     details: [
       "Production deployment",
       "Performance monitoring",
@@ -95,7 +95,7 @@ const processSteps: readonly ProcessStep[] = [
     num: "06",
     title: "Handoff",
     description:
-      "Verify the release, document deployment steps, and leave your team with complete operational autonomy.",
+      "We walk your team through the release and hand over the agreed code, files, and accounts.",
     details: [
       "Technical documentation",
       "Knowledge transfer sessions",
@@ -108,39 +108,32 @@ const processSteps: readonly ProcessStep[] = [
 const pricingTiers = [
   {
     name: "Landing Page Sprint",
-    price: "$2,500",
-    period: "one-time",
+    price: "$500",
+    period: "fixed",
     description:
-      "A sharp, conversion-focused landing page delivered in 5 business days.",
+      "One responsive marketing page, designed and deployed in 5 to 7 days.",
     features: [
-      "Custom responsive design",
-      "Up to 5 content sections",
-      "Contact / lead capture form",
-      "SEO meta tags & Open Graph",
-      "Mobile-first development",
-      "One round of revisions",
-      "Performance optimization",
-      "Deployment & handoff docs",
+      "Page design and development",
+      "Responsive layout",
+      "Basic SEO",
+      "Contact form",
+      "Deployment",
     ],
     cta: "Start a project",
     href: "/start",
     highlighted: false,
   },
   {
-    name: "Brand Sprint",
-    price: "$4,500",
-    period: "one-time",
+    name: "Design Sprint",
+    price: "$800",
+    period: "starting at",
     description:
-      "A complete brand identity system designed and delivered in 10 business days.",
+      "Brand and product design before development, in 1 to 2 weeks.",
     features: [
-      "Logo & wordmark design",
-      "Color palette & typography",
-      "Design tokens & style guide",
-      "Business card & letterhead",
-      "Social media templates",
-      "Brand guidelines document",
-      "Icon set & illustrations",
-      "Two rounds of revisions",
+      "Brand basics",
+      "User flows",
+      "Interface screens",
+      "Clickable prototype",
     ],
     cta: "Start a project",
     href: "/start",
@@ -148,19 +141,15 @@ const pricingTiers = [
   },
   {
     name: "Product Build",
-    price: "$12,000",
+    price: "$2,500",
     period: "starting at",
     description:
-      "Full product design and development from brief to deployed software.",
+      "A first working version of a web, Android, desktop, or AI product in 3 to 6 weeks.",
     features: [
-      "Discovery & requirements scoping",
-      "UI/UX design with prototype",
-      "Full-stack development",
-      "Database design & API layer",
-      "Authentication & security",
-      "Testing & quality assurance",
-      "Deployment & CI/CD setup",
-      "30-day post-launch support",
+      "Written scope for the first release",
+      "Authentication and database",
+      "Payments when included in scope",
+      "Deployment and handoff",
     ],
     cta: "Start a project",
     href: "/start",
@@ -168,19 +157,15 @@ const pricingTiers = [
   },
   {
     name: "Product Partner",
-    price: "$5,000",
-    period: "per month",
+    price: "$1,000",
+    period: "per month, starting at",
     description:
-      "Ongoing design and engineering partnership with predictable monthly deliverables.",
+      "Ongoing work after launch, billed monthly. Cancel with notice.",
     features: [
-      "Dedicated product team",
-      "Weekly working software reviews",
-      "Continuous design iterations",
-      "Feature development sprints",
-      "Bug fixes & maintenance",
-      "Performance monitoring",
-      "Priority support channel",
-      "Monthly progress reports",
+      "Fixed monthly hours",
+      "Bug fixes",
+      "Small features",
+      "Monitoring",
     ],
     cta: "Start a project",
     href: "/start",
@@ -440,7 +425,7 @@ export function PricingCards() {
         >
           {tier.highlighted && (
             <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center rounded-full bg-accent px-3 py-0.5 text-[11px] font-semibold text-on-accent">
-              Most Popular
+              First release
             </span>
           )}
           <div>

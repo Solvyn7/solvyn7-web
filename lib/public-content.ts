@@ -43,7 +43,7 @@ export const getPublicProducts = cache(async () => {
         productUrl,
         earlyAccessUrl,
       }) => ({
-        name: slug === "workup" ? "WorkUp" : name,
+        name: slug === "workup" ? "Workup" : name,
         slug,
         status,
         oneLiner: isPlaceholder && !isStaging() ? undefined : oneLiner,

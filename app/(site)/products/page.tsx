@@ -8,9 +8,9 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 export const metadata = createPageMetadata({
-  title: "Products Built by SOLVYN7",
+  title: "Software Products from Our Product Studio | SOLVYN7",
   description:
-    "Explore the software products we build at SOLVYN7, starting with WorkUp, our freelance lead inbox.",
+    "Explore the software we build, starting with Workup, a lead inbox that helps freelancers review contract opportunities and understand why each one matches.",
   path: "/products",
 });
 
@@ -22,7 +22,7 @@ const productApproach = {
     {
       num: "01",
       title: "Find the decision",
-      description: "We start with a recurring task that takes too much effort. For WorkUp, it’s deciding which freelance leads are worth pursuing.",
+      description: "We start with a recurring task that takes too much effort. For Workup, it’s deciding which freelance leads are worth pursuing.",
       details: ["Starting point", "A recurring task", "Success measure", "A clearer next step"],
       link: { href: "/journal/why-we-built-solvyn7", label: "See why we chose it" },
     },
@@ -58,7 +58,7 @@ export default async function ProductsPage() {
       <PageHero
         title="Products"
         headline="Independent software for specific, everyday work."
-        description="Explore WorkUp, the freelance lead inbox that shows why an opportunity matches your preferences."
+        description="Explore Workup, the freelance lead inbox that shows why an opportunity matches your preferences."
       >
         <a href="#portfolio" className={textLink}>
           Explore the portfolio ↓

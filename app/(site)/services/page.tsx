@@ -32,7 +32,7 @@ const startingPoints = [
 export const metadata = createPageMetadata({
   title: "Fixed-Price Software Development Services | SOLVYN7",
   description:
-    "Explore SOLVYN7’s fixed-price services, from product design and web development to Android apps, AI integrations, and maintenance.",
+    "Explore our fixed-price services for product design, web and Android development, desktop apps, AI integrations, and ongoing maintenance and support.",
   path: "/services",
 });
 

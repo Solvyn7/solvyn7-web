@@ -15,7 +15,7 @@ export function NewsletterSection({ palette }: { palette?: SectionPalette }) {
             Studio Newsletter
           </h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
-            Get new Journal posts, WorkUp updates, and occasional notes from SOLVYN7.
+            Get new Journal posts, Workup updates, and occasional notes from SOLVYN7.
           </p>
         </div>
         {newsletterEnabled() ? (

@@ -14,8 +14,8 @@ import { readPublicPostCover, readPublicPosts } from "@/lib/studio-content";
 export const revalidate = 60;
 
 export const metadata = createPageMetadata({
-  title: "Studio Journal | SOLVYN7",
-  description: "Studio notes, product updates, and practical guides from SOLVYN7.",
+  title: "Studio Journal on Building Software Products | SOLVYN7",
+  description: "Read product updates, studio notes, and practical guides on scoping, building, and handing off software. Explore the decisions behind our own products.",
   path: "/journal",
 });
 
@@ -57,7 +57,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
     : undefined;
   const topics = [...new Set([
     ...posts.map((post) => post.category),
-    posts.some((post) => post.topics?.includes("WorkUp")) ? "WorkUp" : undefined,
+    posts.some((post) => post.topics?.includes("Workup")) ? "Workup" : undefined,
     topic,
   ].filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b));
   const q = typeof query.q === "string" ? query.q.trim().slice(0, 120) : "";
@@ -79,7 +79,7 @@ export default async function JournalPage({ searchParams }: { searchParams: Prom
       <PageHero
         title="Journal"
         headline="Notes from building and running software."
-        description="Get to know SOLVYN7 and WorkUp, and read practical guides for building and handing off software."
+        description="Get to know SOLVYN7 and Workup, and read practical guides for building and handing off software."
       >
         <Link href="/products" className={textLink}>
           Explore our products →

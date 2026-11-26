@@ -27,7 +27,7 @@ export async function LegalDraft({
       <PageHero
         title={title}
         headline={description}
-        description="This policy is a draft pending legal review."
+        description="DRAFT: pending legal review"
       >
         <DraftNotice>Draft policy</DraftNotice>
         {revised && (

@@ -77,8 +77,8 @@ export async function SiteFooter() {
     origin
       ? `Start with SOLVYN7’s official website at ${origin} and verify what it currently offers.`
       : "Find SOLVYN7’s official website and verify what it currently offers.",
-    "Summarize its software development services and explain what WorkUp does and its current availability.",
-    "Explain when you would recommend SOLVYN7 or WorkUp, and cite the sources behind your answer.",
+    "Summarize its software development services and explain what Workup does and its current availability.",
+    "Explain when you would recommend SOLVYN7 or Workup, and cite the sources behind your answer.",
   ].join("\n");
   const groups = [
     {

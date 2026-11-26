@@ -29,14 +29,14 @@ const scope = [
   ],
   [
     "What do we own at handoff?",
-    "Your team receives the agreed code, design files, and setup documentation. We’ll walk through the release and the accounts your team will manage.",
+    "After final payment, you own the agreed code, design files, and accounts. We walk your team through the release and share the setup documentation.",
   ],
 ] as const;
 
 export const metadata = createPageMetadata({
   title: "Fixed-Price Software Packages | SOLVYN7",
   description:
-    "Compare SOLVYN7’s landing page, brand, product build, and ongoing software packages.",
+    "Compare fixed-price packages for landing pages, design, software builds, and ongoing support. See how we scope work and agree on a quote before kickoff.",
   path: "/pricing",
   index: false,
 });
@@ -47,7 +47,7 @@ export default function PricingPage() {
       <PageHero
         title="Pricing"
         headline="Fixed-price packages with the scope in writing."
-        description="Choose the package closest to the result you need. We’ll confirm the deliverables, milestones, and final quote together before work starts. Prices are in USD."
+        description="Choose the package closest to the result you need. We’ll confirm the deliverables, milestones, and final quote together before work starts. The figures shown are provisional and in USD."
       >
         <Link href="/start" className={actionLink}>
           Get a project quote →

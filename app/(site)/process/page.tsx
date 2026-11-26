@@ -30,9 +30,9 @@ const workingTogether = [
 ] as const;
 
 export const metadata = createPageMetadata({
-  title: "How We Build Software | SOLVYN7",
+  title: "Our Software Process from Scope to Handoff | SOLVYN7",
   description:
-    "See how SOLVYN7 takes a project from discovery and design through development, launch, and handoff.",
+    "See how we scope, design, build, and launch software. Learn when you’ll review working builds and what your team receives at the end of the project.",
   path: "/process",
 });
 

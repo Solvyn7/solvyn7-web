@@ -34,7 +34,7 @@ test("primary public pages render", async ({ page, request }) => {
   }
   await page.goto("/products");
   const content = page.getByRole("main");
-  await expect(content.getByRole("heading", { name: "WorkUp", exact: true })).toBeVisible();
+  await expect(content.getByRole("heading", { name: "Workup", exact: true })).toBeVisible();
   await expect(content.getByText("Coming soon", { exact: true })).toBeVisible();
   await expect(content.getByText(/Keelix|LeanLoop/)).toHaveCount(0);
   expect((await request.get("/this-page-does-not-exist")).status()).toBe(404);
@@ -54,7 +54,7 @@ test("the journal filters published entries and links between detail pages", asy
   const article = page.getByRole("heading", { name: "How To Scope a First Software Release" });
   const filters = page.getByRole("navigation", { name: "Journal filters" });
   const topics = filters.getByRole("group", { name: "Topic", exact: true });
-  await expect(topics.getByRole("link")).toHaveText(["All topics", "Product Development", "Studio Notes", "WorkUp"]);
+  await expect(topics.getByRole("link")).toHaveText(["All topics", "Product Development", "Studio Notes", "Workup"]);
 
   await expect(blog).toBeVisible();
   await expect(article).toBeVisible();
@@ -120,7 +120,7 @@ test("the About page uses the homepage sections before its two cards", async ({ 
   ]);
 });
 
-test("About alternates its section palettes and Products reuses the process cards after WorkUp", async ({ page }) => {
+test("About alternates its section palettes and Products reuses the process cards after Workup", async ({ page }) => {
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
     await page.goto("/about");

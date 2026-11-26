@@ -15,9 +15,9 @@ import { createPageMetadata } from "@/lib/seo";
 import { readStudioSettings } from "@/lib/studio-settings";
 
 export const metadata = createPageMetadata({
-  title: "Contact the Studio | SOLVYN7",
+  title: "Contact Our Product and Software Studio | SOLVYN7",
   description:
-    "Book an intro call or contact SOLVYN7 about a project, partnership, product question, or press inquiry.",
+    "Send us a message about a project, partnership, product question, or press inquiry. If you want to talk through a project, book a free intro call.",
   path: "/contact",
 });
 

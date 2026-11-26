@@ -7,13 +7,13 @@ export const studioJournal = [
     categories: ["Brand & Culture", "Products"],
     artwork: "column",
     published: "2026-11-25",
-    topics: ["WorkUp", "Studio Practice", "Client Partnerships"],
+    topics: ["Workup", "Studio Practice", "Client Partnerships"],
     excerpt: "Why we build our own products alongside client work, and what we want both kinds of software to do well.",
     body: `SOLVYN7 is an independent software product studio. We build software we plan to operate ourselves, and we help founders and small teams ship their own. Both kinds of work start with the same question: what is someone trying to do, and where does their current workflow slow them down?
 
 ## Build around a decision people already make
 
-WorkUp starts with a decision freelancers face repeatedly: which opportunities are worth pursuing? A promising listing can still be the wrong fit once you look at the budget, the skills the client needs, or the contract terms. WorkUp is designed to gather opportunities in one place and show the reasons behind a match, so freelancers can decide where to spend their time. Check the [WorkUp portfolio entry](/products#workup) for current availability.
+Workup starts with a decision freelancers face repeatedly: which opportunities are worth pursuing? A promising listing can still be the wrong fit once you look at the budget, the skills the client needs, or the contract terms. Workup is designed to gather opportunities in one place and show the reasons behind a match, so freelancers can decide where to spend their time. Check the [Workup portfolio entry](/products#workup) for current availability.
 
 That example also explains how we choose product ideas. We look for a decision someone makes often enough that making it a little clearer will matter. A narrow first release gives us something specific to evaluate and improve.
 
@@ -29,11 +29,11 @@ That matters because feedback is easy to misread from a distance. A person who a
 
 There’s also a discipline in owning what we release. A new feature adds work every time someone needs help using it, every time we explain it, and every time we change the code around it. That cost is easy to accept when the feature addresses something people repeatedly struggle with. It’s harder to justify when the benefit fits only one scenario no one has seen outside a demo. We want the portfolio to grow at a pace that lets us stay accountable to the people using it.
 
-## The moment WorkUp is designed around
+## The moment Workup is designed around
 
 Picture a freelancer opening a listing for a project that sounds promising. The title mentions a skill they have. The description reveals an unfamiliar framework, the start date overlaps with another contract, and the budget is stated as a range without much context. Which facts belong at the top of the page? Which should a match explanation call out? What can the freelancer reasonably conclude without opening three more tabs?
 
-Those are the questions behind WorkUp. Collecting opportunities in one place is useful on its own, but the harder part is helping someone make sense of what they’re seeing. We want the inbox to make it easier to find the details that matter and to see why a lead matched. A match reason should be concrete enough to check against the listing or the person’s preferences. If the available information is incomplete, the design should show that uncertainty so the freelancer can decide what to do next.
+Those are the questions behind Workup. Collecting opportunities in one place is useful on its own, but the harder part is helping someone make sense of what they’re seeing. We want the inbox to make it easier to find the details that matter and to see why a lead matched. A match reason should be concrete enough to check against the listing or the person’s preferences. If the available information is incomplete, the design should show that uncertainty so the freelancer can decide what to do next.
 
 People also have different ideas of a good fit. A client’s industry may matter a lot to one freelancer and very little to another. One person might take a short engagement between longer contracts, while another needs something ongoing. A useful inbox has to leave room for those preferences. The person deciding whether to pursue the work has context the software may never have.
 
@@ -71,7 +71,7 @@ There’s a product benefit here, too. A client with clear ownership can make se
 
 The easiest updates to write are often the least useful to read. A message that says we’re excited about a new feature tells readers very little about who needs it or how to use it. When we share a product update, we want to explain the problem it addresses, what changed, and what someone should expect when they try it. When we write about a process, we want a reader to come away with something they can use on their own project.
 
-That’s also how we want to talk about WorkUp. Its current availability belongs in the portfolio, where readers can check it directly. In the Journal, we can spend more time on questions that stay useful as the product evolves: what a match explanation needs to say, how freelancers tell a promising listing from a poor fit, and where a tool can make that decision easier. The distinction lets readers find the current status quickly and gives us room to explain the thinking in more depth.
+That’s also how we want to talk about Workup. Its current availability belongs in the portfolio, where readers can check it directly. In the Journal, we can spend more time on questions that stay useful as the product evolves: what a match explanation needs to say, how freelancers tell a promising listing from a poor fit, and where a tool can make that decision easier. The distinction lets readers find the current status quickly and gives us room to explain the thinking in more depth.
 
 If a reader is considering working with SOLVYN7, we want the Journal to help them decide whether our approach makes sense for their team. A team that needs a clearly scoped first release may want to know how we handle requirements, feedback, and ownership. A team still exploring an idea may benefit more from clarifying the workflow before asking for an estimate. Both are useful things to learn early.
 

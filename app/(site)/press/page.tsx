@@ -8,9 +8,9 @@ import { Section, textLink } from "@/components/site/content-layout";
 import { createPageMetadata, studioDescription } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Press & Media | SOLVYN7",
+  title: "Press and Media Kit for Our Product Studio | SOLVYN7",
   description:
-    "Download the SOLVYN7 wordmark and find studio background and press contact information.",
+    "Download the official SOLVYN7 wordmark for light or dark backgrounds, read about our product studio, and find out how to send us a press inquiry.",
   path: "/press",
 });
 

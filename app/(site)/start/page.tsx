@@ -8,9 +8,9 @@ import { serviceOptions } from "@/lib/forms";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Start a Software Project | SOLVYN7",
+  title: "Start a Fixed-Price Software Project | SOLVYN7",
   description:
-    "Tell SOLVYN7 what you’re building, what you need, and when you need it. We’ll use your inquiry to understand the scope and discuss next steps.",
+    "Tell us who your software is for, what you need to build, and when you need it. We’ll review your brief and follow up with questions or next steps.",
   path: "/start",
 });
 
