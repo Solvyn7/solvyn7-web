@@ -1,5 +1,4 @@
-import { WorkupArtwork, WorkupLogo } from "@/components/site/workup-artwork";
-import { workupCaseStudy } from "@/content/workup-case-study";
+import { WorkupArtwork } from "@/components/site/workup-artwork";
 import { NewsletterSection } from "@/components/site/newsletter-section";
 import Link from "next/link";
 import {
@@ -129,15 +128,15 @@ export default async function Page() {
       {workup && (
         <div className="mx-auto mb-10 w-full max-w-7xl px-gutter">
           <section
-            aria-labelledby="workup-announcement"
+            aria-label="Workup showcase"
             className="grid min-w-0 gap-2 sm:grid-cols-2"
           >
             <div className="min-w-0 sm:col-span-2">
               <a
-                href="https://useworkup.com"
+                href={workup.productUrl ?? "https://useworkup.com/"}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Visit WorkUp"
+                aria-label="Visit Workup"
                 className="block cursor-pointer overflow-hidden rounded-2xl transition-transform duration-300 ease-out hover:scale-[1.01] motion-reduce:transition-none motion-reduce:hover:scale-100"
               >
                 <WorkupArtwork

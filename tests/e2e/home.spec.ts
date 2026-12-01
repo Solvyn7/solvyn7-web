@@ -146,7 +146,7 @@ test("site search suggests topics and finds public products from another page", 
   await search.fill("pricing");
   await expect(dialog.getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
   await search.fill("leanloop");
-  await expect(dialog.getByRole("link", { name: "LeanLoop" })).toHaveCount(0);
+  await expect(dialog.getByRole("link", { name: "LeanLoop" })).toHaveAttribute("href", "/products#leanloop");
   await search.fill("workup");
   await dialog.getByRole("link", { name: "Workup" }).click();
   await expect(
@@ -217,10 +217,9 @@ test("Services and Process preview the next card and scroll horizontally", async
 
 test("the Workup launch showcase links to the product and fits the content width", async ({ page, request }) => {
   await page.goto("/");
-  const showcase = page.getByRole("region", { name: /Meet Workup/ });
-  await expect(showcase.getByText("New launch")).toBeVisible();
-  await expect(showcase.getByRole("link", { name: "Visit Workup" })).toHaveAttribute("href", "https://useworkup.com/");
-  await expect(showcase.getByRole("link", { name: "Read the case study" })).toHaveAttribute("href", "/products/workup/case-study");
+  const showcase = page.getByRole("region", { name: "Workup showcase" });
+  const productLink = showcase.getByRole("link", { name: "Visit Workup" });
+  await expect(productLink).toHaveAttribute("href", "https://useworkup.com/");
   const artwork = showcase.getByRole("img", { name: /Workup freelance lead inbox/ });
   await artwork.scrollIntoViewIfNeeded();
   await expect.poll(() => artwork.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -242,7 +241,9 @@ test("the Workup launch showcase links to the product and fits the content width
     const title = (await heading.boundingBox())!;
     const panel = (await showcase.boundingBox())!;
     expect(panel.x).toBeCloseTo(title.x, 0);
-    expect(frame.x).toBeGreaterThan(panel.x);
+    const link = (await productLink.boundingBox())!;
+    expect(link.x).toBeCloseTo(panel.x, 0);
+    expect(link.width).toBeCloseTo(panel.width, 0);
     expect(frame.width / frame.height).toBeCloseTo(ratio, 2);
     expect(frame.x + frame.width).toBeLessThan(width);
     if (width === 1440) desktopWidth = frame.width;
