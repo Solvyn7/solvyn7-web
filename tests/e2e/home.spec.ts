@@ -215,9 +215,13 @@ test("Services and Process preview the next card and scroll horizontally", async
   }
 });
 
-test("the showcase keeps the Workup demo available and fits the artwork to the content width", async ({ page, request }) => {
+test("the Workup launch showcase links to the product and fits the content width", async ({ page, request }) => {
   await page.goto("/");
-  const artwork = page.getByRole("img", { name: /rough stone becomes/ });
+  const showcase = page.getByRole("region", { name: /Meet Workup/ });
+  await expect(showcase.getByText("New launch")).toBeVisible();
+  await expect(showcase.getByRole("link", { name: "Visit Workup" })).toHaveAttribute("href", "https://useworkup.com/");
+  await expect(showcase.getByRole("link", { name: "Read the case study" })).toHaveAttribute("href", "/products/workup/case-study");
+  const artwork = showcase.getByRole("img", { name: /Workup freelance lead inbox/ });
   await artwork.scrollIntoViewIfNeeded();
   await expect.poll(() => artwork.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   const response = await request.get("/workup-demo.mp4", {
@@ -236,7 +240,9 @@ test("the showcase keeps the Workup demo available and fits the artwork to the c
     await page.setViewportSize({ width, height: 900 });
     const frame = (await artwork.boundingBox())!;
     const title = (await heading.boundingBox())!;
-    expect(frame.x).toBeCloseTo(title.x, 0);
+    const panel = (await showcase.boundingBox())!;
+    expect(panel.x).toBeCloseTo(title.x, 0);
+    expect(frame.x).toBeGreaterThan(panel.x);
     expect(frame.width / frame.height).toBeCloseTo(ratio, 2);
     expect(frame.x + frame.width).toBeLessThan(width);
     if (width === 1440) desktopWidth = frame.width;

@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 test("primary public pages render", async ({ page, request }) => {
   const pages = {
     "/products": "Products",
+    "/products/workup": "Workup",
+    "/products/workup/case-study": "Workup case study",
     "/pricing": "Pricing",
     "/services": "Software development services",
     "/process": "How we work",
@@ -23,10 +25,8 @@ test("primary public pages render", async ({ page, request }) => {
   for (const path of [
     "/careers",
     "/journal/studio-preview",
-    "/products/workup",
     "/products/keelix",
     "/products/leanloop",
-    "/products/workup/case-study",
     "/products/keelix/case-study",
     "/products/leanloop/case-study",
   ]) {
@@ -35,8 +35,16 @@ test("primary public pages render", async ({ page, request }) => {
   await page.goto("/products");
   const content = page.getByRole("main");
   await expect(content.getByRole("heading", { name: "Workup", exact: true })).toBeVisible();
-  await expect(content.getByText("Coming soon", { exact: true })).toBeVisible();
-  await expect(content.getByText(/Keelix|LeanLoop/)).toHaveCount(0);
+  await expect(content.getByRole("link", { name: "Read the case study" })).toHaveAttribute("href", "/products/workup/case-study");
+  await expect(content.getByText("Launch preview", { exact: true })).toBeVisible();
+  const leanloop = content.locator("#leanloop");
+  await expect(leanloop.getByRole("heading", { name: "LeanLoop" })).toBeVisible();
+  await expect(leanloop.getByText("Coming soon")).toBeVisible();
+  await expect(leanloop.getByRole("img", { name: "LeanLoop interface preview" })).toBeVisible();
+  const keelix = content.locator("#keelix");
+  await expect(keelix.getByRole("heading", { name: "Keelix" })).toBeVisible();
+  await expect(keelix.getByText("Coming soon")).toBeVisible();
+  await expect(keelix.getByRole("img", { name: "Keelix interface preview" })).toBeVisible();
   expect((await request.get("/this-page-does-not-exist")).status()).toBe(404);
   await page.goto("/this-page-does-not-exist");
   await expect(

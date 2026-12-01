@@ -29,7 +29,8 @@ it("uses the configured origin and lists only selected indexable public pages", 
   const urls = (await sitemap()).map(({ url }) => url);
   expect(urls).toContain("https://studio.example/");
   expect(urls).toContain("https://studio.example/products");
-  expect(urls).not.toContain("https://studio.example/products/workup");
+  expect(urls).toContain("https://studio.example/products/workup");
+  expect(urls).toContain("https://studio.example/products/workup/case-study");
   expect(urls).not.toContain("https://studio.example/pricing");
   expect(await robots()).toMatchObject({
     sitemap: "https://studio.example/sitemap.xml",

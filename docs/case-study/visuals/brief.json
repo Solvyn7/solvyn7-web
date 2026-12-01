@@ -1,0 +1,23 @@
+{
+  "brand": "Workup",
+  "publisher": "Solvyn7",
+  "cover": {
+    "eyebrow": "Product case study",
+    "headline": "The freelance lead inbox that explains every match.",
+    "description": "From finding a lead to deciding whether it is worth your time.",
+    "screenshot": "hf-01-match-detail.png"
+  },
+  "flow": {
+    "eyebrow": "Product workflow",
+    "headline": "From listing to decision.",
+    "description": "Every scored match carries the reasoning behind it.",
+    "stages": ["Sources", "Normalize", "Deduplicate", "Evaluate rules", "Explain", "Notify", "Apply", "Track"]
+  },
+  "architecture": {
+    "eyebrow": "System architecture",
+    "headline": "Four clients. One API.",
+    "description": "The web tier and background worker share services and a PostgreSQL database.",
+    "clients": ["Web", "Chrome extension", "Desktop", "Mobile"],
+    "worker": ["Ingest listings", "Match alerts", "Deliver notifications"]
+  }
+}

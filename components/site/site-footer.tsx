@@ -65,7 +65,11 @@ function SocialIcon({ channel }: { channel: string }) {
       </svg>
     );
   }
-  return <span className="capitalize">{channel}</span>;
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-4">
+      <path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.6 1.2a18.4 18.4 0 0 0-5.6 0l-.6-1.2a19.9 19.9 0 0 0-4.9 1.5C.6 9 .1 13.5.4 17.9a20 20 0 0 0 6 3l1.3-2.1c-.7-.3-1.3-.6-1.9-1l.5-.4a14.4 14.4 0 0 0 11.4 0l.5.4c-.6.4-1.2.7-1.9 1l1.3 2.1a19.9 19.9 0 0 0 6-3c.4-5.1-.9-9.6-3.3-13.5ZM8.1 15.2c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z" />
+    </svg>
+  );
 }
 
 export async function SiteFooter() {
@@ -91,7 +95,7 @@ export async function SiteFooter() {
   ];
 
   return (
-    <footer className="studio-palette-dark border-t border-border bg-background text-foreground">
+    <footer className="border-t border-border bg-surface-subtle text-foreground">
       <div className="mx-auto max-w-7xl px-gutter py-12 sm:py-16">
         <div className="grid items-start gap-8 border-b border-border pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)] lg:gap-10">
           <div className="min-w-0 space-y-6 lg:pr-8">
@@ -119,7 +123,7 @@ export async function SiteFooter() {
                 <li>
                   <Link
                     href="/start"
-                    className="inline-flex items-center gap-1.5 text-white/90 hover:text-accent-orange transition-colors"
+                    className="inline-flex items-center gap-1.5 text-foreground hover:text-accent-orange transition-colors"
                   >
                     Start a project brief <span aria-hidden="true">→</span>
                   </Link>
@@ -127,7 +131,7 @@ export async function SiteFooter() {
                 <li>
                   <Link
                     href="/admin/sign-in"
-                    className="inline-flex items-center gap-1.5 text-white/70 hover:text-accent-orange transition-colors"
+                    className="inline-flex items-center gap-1.5 text-muted hover:text-accent-orange transition-colors"
                   >
                     Dashboard sign-in <span aria-hidden="true">→</span>
                   </Link>
@@ -138,7 +142,7 @@ export async function SiteFooter() {
             {newsletterEnabled() && (
               <Link
                 href="/journal#newsletter"
-                className="inline-flex text-xs font-medium text-white/80 transition-colors hover:text-accent-orange sm:text-sm"
+                className="inline-flex text-xs font-medium text-foreground transition-colors hover:text-accent-orange sm:text-sm"
               >
                 Subscribe to studio updates →
               </Link>
@@ -158,7 +162,7 @@ export async function SiteFooter() {
                     <li key={href}>
                       <Link
                         href={href}
-                        className="inline-flex py-1 text-xs sm:text-sm text-white/80 hover:text-accent-orange hover:underline underline-offset-4 transition-colors"
+                        className="inline-flex py-1 text-xs sm:text-sm text-foreground hover:text-accent-orange hover:underline underline-offset-4 transition-colors"
                       >
                         {text}
                       </Link>
@@ -185,14 +189,14 @@ export async function SiteFooter() {
             aria-label="Social"
             className="flex items-center gap-3"
           >
-            {socialLinks.map(({ channel, href }) => (
+            {socialLinks.map(({ channel, href, label }) => (
               <a
                 key={channel}
                 href={href}
-                aria-label={channel}
+                aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="size-9 rounded-full border border-border bg-surface flex items-center justify-center text-white/70 hover:border-transparent hover:bg-accent-hover hover:text-on-accent transition-colors"
+                className="size-9 rounded-full border border-border bg-surface flex items-center justify-center text-muted hover:border-transparent hover:bg-accent-hover hover:text-on-accent transition-colors"
               >
                 <SocialIcon channel={channel} />
               </a>

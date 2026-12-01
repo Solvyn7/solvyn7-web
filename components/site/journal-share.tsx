@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-export function JournalShare({ title }: { title: string }) {
+export function JournalShare({
+  title,
+  label = "Share this post",
+}: {
+  title: string;
+  label?: string;
+}) {
   const [status, setStatus] = useState("");
 
   async function share() {
@@ -27,9 +33,11 @@ export function JournalShare({ title }: { title: string }) {
         onClick={share}
         className="rounded-full border border-control-border px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-accent-hover hover:text-on-accent"
       >
-        Share this post
+        {label}
       </button>
-      <span role="status" className="text-xs text-muted">{status}</span>
+      <span role="status" className="text-xs text-muted">
+        {status}
+      </span>
     </div>
   );
 }

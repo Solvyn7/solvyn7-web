@@ -1,5 +1,5 @@
-import Image from "next/image";
-import showcaseArt from "@/art/art12.png";
+import { WorkupArtwork, WorkupLogo } from "@/components/site/workup-artwork";
+import { workupCaseStudy } from "@/content/workup-case-study";
 import { NewsletterSection } from "@/components/site/newsletter-section";
 import Link from "next/link";
 import {
@@ -21,7 +21,12 @@ import {
   studioStructuredData,
 } from "@/lib/seo";
 
-import { PricingCards, ServiceCards, StudioAboutSection, StudioProcessSection } from "@/components/site/studio-sections";
+import {
+  PricingCards,
+  ServiceCards,
+  StudioAboutSection,
+  StudioProcessSection,
+} from "@/components/site/studio-sections";
 
 export const metadata = createPageMetadata({
   title: "Independent Product Studio & Software Builds | SOLVYN7",
@@ -67,6 +72,7 @@ const faqItems = [
 
 export default async function Page() {
   const products = await getPublicProducts();
+  const workup = products.find(({ slug }) => slug === "workup");
   const trackingEnabled =
     process.env.ENABLE_WEB_ANALYTICS === "1" &&
     process.env.ENABLE_WEB_ANALYTICS_CUSTOM_EVENTS === "1";
@@ -78,9 +84,13 @@ export default async function Page() {
       {/* ═══ 1. SHOWCASE / HERO ═══ */}
       <Section className="pt-0 sm:pt-0 pb-0">
         <div className="max-w-6xl">
-          <h1 data-showcase-heading className="text-[1.70rem] leading-[1.24] tracking-normal sm:text-[2.125rem] md:text-[2.70rem] lg:text-[2.7rem]">
-            <span className="block font-rounded font-bold text-[light-dark(#000,var(--studio-foreground))]">
-              Make the hard work easier.
+          <h1
+            data-showcase-heading
+            className="text-[1.70rem] leading-[1.24] tracking-normal sm:text-[2.125rem] md:text-[2.70rem] lg:text-[2.7rem]"
+          >
+            <span className="block font-rounded font-bold text-[light-dark(#000,var(--studio-foreground))] text-accent-orange">
+              Make the <span className="text-accent-orange">hard</span> work
+              easier.
             </span>{" "}
             <span className="font-serif font-normal text-[light-dark(#000,var(--studio-foreground))]">
               We build products that make everyday decisions clearer.
@@ -91,8 +101,8 @@ export default async function Page() {
 
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border-t border-border/80 pt-2">
             <p className="max-w-xl text-sm sm:text-base text-muted leading-relaxed">
-              Explore our products or tell us what you want to build. We work with
-              founders and small teams at a fixed price.
+              Explore our products or tell us what you want to build. We work
+              with founders and small teams at a fixed price.
             </p>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <TrackedLink
@@ -116,29 +126,29 @@ export default async function Page() {
         </div>
       </Section>
 
-      {/* <div className="mx-auto mb-8 w-full max-w-7xl px-gutter ">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          width={1920}
-          height={1080}
-          className="block h-auto w-full border border-gray-100"
-        >
-          <source src="/workup-demo.mp4" type="video/mp4" />
-        </video>
-      </div> */}
-
-      <div className="mx-auto mb-8 w-full max-w-7xl px-gutter">
-        <Image
-          src={showcaseArt}
-          alt="A rough stone becomes a precisely drafted cube with an orange face."
-          sizes="(min-width: 80rem) 80rem, 100vw"
-          className="block h-auto w-full border border-gray-100"
-        />
-      </div>
-
+      {workup && (
+        <div className="mx-auto mb-10 w-full max-w-7xl px-gutter">
+          <section
+            aria-labelledby="workup-announcement"
+            className="grid min-w-0 gap-2 sm:grid-cols-2"
+          >
+            <div className="min-w-0 sm:col-span-2">
+              <a
+                href="https://useworkup.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit WorkUp"
+                className="block cursor-pointer overflow-hidden rounded-2xl transition-transform duration-300 ease-out hover:scale-[1.01] motion-reduce:transition-none motion-reduce:hover:scale-100"
+              >
+                <WorkupArtwork
+                  oppositeTheme
+                  sizes="(min-width: 80rem) 75rem, 100vw"
+                />
+              </a>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* ═══ 2. PRODUCTS SHOWCASE ═══ */}
       <Section alternate className="py-4 sm:py-4">
@@ -147,11 +157,13 @@ export default async function Page() {
 
       <StudioAboutSection />
 
-
       {/* Services */}
       <Section alternate className="py-12 sm:py-16">
         <div className="mb-8 flex items-center justify-between border-b border-border/80 pb-4">
-          <h2 id="home-services" className="text-xs font-semibold uppercase tracking-wider text-muted">
+          <h2
+            id="home-services"
+            className="text-xs font-semibold uppercase tracking-wider text-muted"
+          >
             Services for designing, building, and improving software
           </h2>
           <Link href="/services" className={textLink}>
@@ -179,7 +191,9 @@ export default async function Page() {
 
         <PricingCards />
         <div className="mt-8 text-center">
-          <Link href="/pricing" className={textLink}>Compare packages →</Link>
+          <Link href="/pricing" className={textLink}>
+            Compare packages →
+          </Link>
         </div>
       </Section>
 
@@ -208,8 +222,8 @@ export default async function Page() {
             </p>
             <p className="text-sm sm:text-base text-muted leading-relaxed">
               At launch, we walk your team through the deployment and share the
-              source code and setup instructions. You can run the release,
-              make updates, and bring in support when you need it.
+              source code and setup instructions. You can run the release, make
+              updates, and bring in support when you need it.
             </p>
             <div className="pt-2">
               <Link href="/process" className={textLink}>
@@ -256,8 +270,8 @@ export default async function Page() {
             What are you building?
           </h2>
           <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed">
-            Tell us who it&apos;s for, where your software stands today, and what
-            you&apos;d like to ship next.
+            Tell us who it&apos;s for, where your software stands today, and
+            what you&apos;d like to ship next.
           </p>
           <div className="mt-8 flex justify-center">
             <ProjectLink />
@@ -284,11 +298,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
           strokeWidth={1.5}
           className="size-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
         >
-          <path
-            d="m4 6 4 4 4-4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <path d="m4 6 4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </summary>
       <div className="pb-5 pr-8">

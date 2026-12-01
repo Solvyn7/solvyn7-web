@@ -86,7 +86,7 @@
 }
 
 @theme static {
-  --color-accent: #285ac7;
+  --color-accent: #ae3815;
   --color-accent-hover: #a83513;
   --color-on-accent: #ffffff;
 
@@ -240,5 +240,42 @@ html:has(dialog[open]) {
   :root {
     --studio-motion-feedback: 0ms;
     --studio-motion-detail: 0ms;
+  }
+}
+
+/* Workup artwork follows the explicit site theme or the system preference. */
+.workup-dark-theme {
+  display: none;
+}
+
+:root[data-theme="dark"] .workup-light-theme {
+  display: none;
+}
+
+:root[data-theme="dark"] .workup-dark-theme {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .workup-light-theme {
+    display: none;
+  }
+
+  :root:not([data-theme]) .workup-dark-theme {
+    display: block;
+  }
+}
+
+.workup-case-study-image {
+  background-color: #171717;
+}
+
+:root[data-theme="dark"] .workup-case-study-image {
+  background-color: #fafafa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .workup-case-study-image {
+    background-color: #fafafa;
   }
 }

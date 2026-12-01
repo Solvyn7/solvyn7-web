@@ -9,10 +9,11 @@ const socialLabels = {
 };
 
 const defaultSocials: NonNullable<StudioSettings["socialUrls"]> = {
-  linkedin: "https://linkedin.com/company/solvyn7",
-  github: "https://github.com/solvyn7",
-  x: "https://x.com/solvyn7",
-  youtube: "https://youtube.com/@solvyn7",
+  linkedin: "https://www.linkedin.com/company/solvyn7",
+  github: "https://github.com/Solvyn7",
+  x: "https://x.com/solvyn7labs",
+  youtube: "https://youtube.com/@solvyn7-123?si=ycz9IgxKiGLd9FqA",
+  discord: "https://discord.gg/uJxSgYCC7",
 };
 
 export function publicHttpsUrl(value?: string) {

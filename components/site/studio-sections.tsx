@@ -1,25 +1,33 @@
-import { editorialCard, editorialCardFooter, editorialCardLabel } from "./editorial-card-styles";
+import {
+  editorialCard,
+  editorialCardFooter,
+  editorialCardLabel,
+} from "./editorial-card-styles";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Section, textLink, type SectionPalette } from "./content-layout";
 import { serviceCatalog } from "@/lib/service-catalog";
-import {
-  ColumnSketchIllustration,
-  CompassRoseIllustration,
-  NautilusSpiralIllustration,
-  MosaicCloudsIllustration,
-} from "./editorial-illustrations";
+import Image from "next/image";
+import brandArt from "@/art/art00.png";
+import prototypeArt from "@/art/art06.png";
+import webArt from "@/art/land03.png";
+import mobileArt from "@/art/land09.png";
+import desktopArt from "@/art/land08.png";
+import automationArt from "@/art/land04.png";
+import releaseArt from "@/art/land06.png";
+import billingArt from "@/art/land10.png";
+import supportArt from "@/art/land05.png";
 
 const serviceArtwork = [
-  { category: "Design", Illustration: ColumnSketchIllustration },
-  { category: "Design", Illustration: ColumnSketchIllustration },
-  { category: "Engineering", Illustration: CompassRoseIllustration },
-  { category: "Engineering", Illustration: CompassRoseIllustration },
-  { category: "Engineering", Illustration: CompassRoseIllustration },
-  { category: "Integrations", Illustration: NautilusSpiralIllustration },
-  { category: "Release", Illustration: CompassRoseIllustration },
-  { category: "Integrations", Illustration: NautilusSpiralIllustration },
-  { category: "Support", Illustration: MosaicCloudsIllustration },
+  { category: "Design", image: brandArt },
+  { category: "Design", image: prototypeArt },
+  { category: "Engineering", image: webArt },
+  { category: "Engineering", image: mobileArt },
+  { category: "Engineering", image: desktopArt },
+  { category: "Integrations", image: automationArt },
+  { category: "Release", image: releaseArt },
+  { category: "Integrations", image: billingArt },
+  { category: "Support", image: supportArt },
 ];
 
 type ProcessStep = {
@@ -202,7 +210,7 @@ export function ServiceCards({
   return (
     <CardTrack labelledBy={labelledBy}>
       {serviceCatalog.map(({ title, description, id }, index) => {
-        const { category, Illustration } = serviceArtwork[index];
+        const { category, image } = serviceArtwork[index];
         return (
           <Link
             key={id}
@@ -216,11 +224,17 @@ export function ServiceCards({
           >
             <div>
               <div className="mb-3">
-                <span className={editorialCardLabel}>
-                  {category}
-                </span>
+                <span className={editorialCardLabel}>{category}</span>
               </div>
-              <Illustration />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border">
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw"
+                  className="object-cover"
+                />
+              </div>
               <h3 className="mt-4 font-sans text-base font-semibold tracking-tight text-foreground transition-colors">
                 {title}
               </h3>
@@ -252,59 +266,63 @@ export function StudioAboutSection({
   palette?: SectionPalette;
 }) {
   return (
-  <Section palette={palette} className="py-14 sm:py-20">
-    <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] items-start">
-      <div>
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted">
-          About Us
-        </span>
-        <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
-          A studio that builds its own products
-        </h2>
-        <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed">
-          We&apos;re not an agency that only builds for others. We operate our own
-          software products — which means we understand real production
-          challenges, not just theoretical ones.
-        </p>
-      </div>
-      <div className="space-y-4">
-        <p className="text-sm sm:text-base text-muted leading-relaxed">
-          Operating our own software keeps us close to what happens after
-          release: database migrations, user questions, latency spikes, and
-          the true cost of maintenance.
-        </p>
-        <p className="text-sm sm:text-base text-muted leading-relaxed">
-          We bring that real-world ownership perspective to every client
-          engagement. When we design and code for your team, we build tools
-          that can be cleanly maintained, extended, and trusted.
-        </p>
-        <div className="pt-4 flex flex-wrap gap-6 text-sm font-semibold text-foreground">
-          <div>
-            <span className="block text-2xl sm:text-3xl font-bold ">3+</span>
-            Products in development
-          </div>
-          <div>
-            <span className="block text-2xl sm:text-3xl font-bold ">100%</span>
-            Fixed-price projects
-          </div>
-          <div>
-            <span className="block text-2xl sm:text-3xl font-bold ">Weekly</span>
-            Working software reviews
-          </div>
+    <Section palette={palette} className="py-14 sm:py-20">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] items-start">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+            About Us
+          </span>
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-foreground">
+            A studio that builds its own products
+          </h2>
+          <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+            We&apos;re not an agency that only builds for others. We operate our
+            own software products — which means we understand real production
+            challenges, not just theoretical ones.
+          </p>
         </div>
-        {showAboutLink && (
-          <div className="pt-2">
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent-orange transition-colors"
-            >
-              About the studio <span aria-hidden="true">↗</span>
-            </Link>
+        <div className="space-y-4">
+          <p className="text-sm sm:text-base text-muted leading-relaxed">
+            Operating our own software keeps us close to what happens after
+            release: database migrations, user questions, latency spikes, and
+            the true cost of maintenance.
+          </p>
+          <p className="text-sm sm:text-base text-muted leading-relaxed">
+            We bring that real-world ownership perspective to every client
+            engagement. When we design and code for your team, we build tools
+            that can be cleanly maintained, extended, and trusted.
+          </p>
+          <div className="pt-4 flex flex-wrap gap-6 text-sm font-semibold text-foreground">
+            <div>
+              <span className="block text-2xl sm:text-3xl font-bold ">3+</span>
+              Products in development
+            </div>
+            <div>
+              <span className="block text-2xl sm:text-3xl font-bold ">
+                100%
+              </span>
+              Fixed-price projects
+            </div>
+            <div>
+              <span className="block text-2xl sm:text-3xl font-bold ">
+                Weekly
+              </span>
+              Working software reviews
+            </div>
           </div>
-        )}
+          {showAboutLink && (
+            <div className="pt-2">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground underline underline-offset-4 hover:text-accent-orange transition-colors"
+              >
+                About the studio <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-  </Section>
+    </Section>
   );
 }
 
@@ -329,7 +347,10 @@ export function StudioProcessSection({
   return (
     <Section alternate={alternate} palette={palette} className="py-12 sm:py-16">
       <div className="mb-8 flex items-center justify-between border-b border-border/80 pb-4">
-        <h2 id={headingId} className="text-xs font-semibold uppercase tracking-wider text-muted">
+        <h2
+          id={headingId}
+          className="text-xs font-semibold uppercase tracking-wider text-muted"
+        >
           {content?.heading ?? "Our process"}
         </h2>
         <Link href={content?.link.href ?? "/process"} className={textLink}>
@@ -337,7 +358,11 @@ export function StudioProcessSection({
         </Link>
       </div>
 
-      <ProcessCards labelledBy={headingId} steps={content?.steps} stageLabel={content?.stageLabel} />
+      <ProcessCards
+        labelledBy={headingId}
+        steps={content?.steps}
+        stageLabel={content?.stageLabel}
+      />
     </Section>
   );
 }
@@ -398,10 +423,15 @@ export function ProcessCards({
             </div>
 
             <Link
-              href={step.link?.href ?? (overview ? "/start" : `/process#stage-${step.num}`)}
+              href={
+                step.link?.href ??
+                (overview ? "/start" : `/process#stage-${step.num}`)
+              }
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-border/80 bg-surface px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground transition-colors hover:border-transparent hover:bg-accent-hover hover:text-on-accent"
             >
-              {step.link?.label ?? (overview ? "Start a project" : "See this stage")} →
+              {step.link?.label ??
+                (overview ? "Start a project" : "See this stage")}{" "}
+              →
             </Link>
           </div>
         </article>

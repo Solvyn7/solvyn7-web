@@ -30,7 +30,7 @@ export const getPublicProducts = cache(async () => {
       }));
 
   return published
-    .filter(({ slug }) => slug === "workup")
+    .filter(({ slug }) => ["workup", "leanloop", "keelix"].includes(slug))
     .map(
       ({
         name,

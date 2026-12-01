@@ -49,7 +49,7 @@ const productDetails: Record<
 };
 
 async function getProduct(slug: string) {
-  if (!publicPageAvailability.productDetails) notFound();
+  if (slug !== "workup" && !publicPageAvailability.productDetails) notFound();
   const product = (await getPublicProducts()).find(
     (item) => item.slug === slug,
   );
@@ -95,11 +95,13 @@ export default async function ProductPage({ params }: Props) {
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-control-border bg-surface-subtle px-3.5 py-1.5 text-xs font-medium text-muted">
           <span className="size-1.5 rounded-full bg-accent" />
-          {product.status === "live"
-            ? "Live"
-            : product.status === "early_access"
-              ? "Early access"
-              : "Coming soon"}
+          {slug === "workup"
+            ? "Launch preview"
+            : product.status === "live"
+              ? "Live"
+              : product.status === "early_access"
+                ? "Early access"
+                : "Coming soon"}
         </span>
         {product.draft && (
           <DraftNotice>[DUMMY] Working product description</DraftNotice>
@@ -160,8 +162,10 @@ export default async function ProductPage({ params }: Props) {
       )}
 
       {/* Case Study Link */}
-      {publicPageAvailability.productCaseStudies && (publishedCase ||
-        (isStaging() && ["workup", "leanloop", "keelix"].includes(slug))) && (
+      {(slug === "workup" ||
+        (publicPageAvailability.productCaseStudies &&
+          (publishedCase ||
+            (isStaging() && ["leanloop", "keelix"].includes(slug))))) && (
         <Section className="py-8">
           <div className="rounded-2xl border border-border bg-surface-subtle/50 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 max-w-3xl">
             <div>

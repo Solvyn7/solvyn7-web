@@ -1,4 +1,6 @@
 import { publicPageAvailability } from "@/lib/public-page-availability";
+import { workupCaseStudy } from "@/content/workup-case-study";
+import { WorkupCaseStudy } from "@/components/site/workup-case-study";
 import Link from "next/link";
 import {
   EditorialHeading,
@@ -21,11 +23,6 @@ export const revalidate = 60;
 const labels = Object.fromEntries(caseBlocks);
 
 const caseStudies = {
-  workup: [
-    "Freelancers sift through opportunities across several sources. A promising title can hide a poor fit if the budget, requirements, or contract details only become clear further down the listing.",
-    "Bring opportunities into one inbox and put the reasons for a match alongside the listing. The design should help someone decide which lead is worth a closer look.",
-    "Start with the list and the match detail. Make the handoff between the two clear enough that someone can review several leads without losing their place.",
-  ],
   keelix: [
     "A working prototype is easy to share, but it can be difficult to tell what it exposes. A builder needs a practical way to decide what to review before putting an app in front of users.",
     "Organize findings around the next action. Give builders enough context to understand the issue, decide whether it applies, and prioritize what to address.",
@@ -41,11 +38,34 @@ const caseStudies = {
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
-  if (!publicPageAvailability.productCaseStudies) notFound();
   const { slug } = await params;
+  if (slug !== "workup" && !publicPageAvailability.productCaseStudies)
+    notFound();
   const product = (await getPublicProducts()).find(
     (item) => item.slug === slug,
   );
+  if (slug === "workup" && product) {
+    const metadata = createPageMetadata({
+      title: "Workup case study | SOLVYN7",
+      description: workupCaseStudy.description,
+      path: workupCaseStudy.path,
+      image: {
+        path: "/workup-case-study/social.png",
+        alt: "Workup freelance lead inbox in dark mode",
+        width: 1200,
+        height: 630,
+      },
+    });
+    return {
+      ...metadata,
+      openGraph: {
+        ...metadata.openGraph,
+        type: "article",
+        title: workupCaseStudy.socialTitle,
+      },
+      twitter: { ...metadata.twitter, title: workupCaseStudy.socialTitle },
+    };
+  }
   return createPageMetadata({
     title: product
       ? product.name + " case study | SOLVYN7"
@@ -59,12 +79,15 @@ export async function generateMetadata({ params }: Props) {
 const draftHeadings = ["Problem", "Approach", "Solution and build notes"];
 
 export default async function CaseStudyPage({ params }: Props) {
-  if (!publicPageAvailability.productCaseStudies) notFound();
   const { slug } = await params;
+  if (slug !== "workup" && !publicPageAvailability.productCaseStudies)
+    notFound();
   const product = (await getPublicProducts()).find(
     (item) => item.slug === slug,
   );
   if (!product) notFound();
+  if (slug === "workup")
+    return <WorkupCaseStudy productUrl={product.productUrl} />;
 
   const published = await readCaseStudy(slug);
   const draft =

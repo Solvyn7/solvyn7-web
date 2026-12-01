@@ -1,4 +1,5 @@
 import { publicPageAvailability } from "@/lib/public-page-availability";
+import { workupCaseStudy } from "@/content/workup-case-study";
 import type { MetadataRoute } from "next";
 import { getPublicProducts } from "@/lib/public-content";
 import { readPublicPosts } from "@/lib/studio-content";
@@ -32,12 +33,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   )
     return [];
 
-  const products = publicPageAvailability.productDetails
-    ? (await getPublicProducts()).filter((product) => product.oneLiner && !product.draft)
-    : [];
+  const products = (await getPublicProducts()).filter(
+    (product) =>
+      (product.slug === "workup" || publicPageAvailability.productDetails) &&
+      product.oneLiner &&
+      !product.draft,
+  );
   const posts = await readPublicPosts();
   const paths: SitePath[] = [
     ...publicPaths,
+    ...(products.some(({ slug }) => slug === "workup")
+      ? [workupCaseStudy.path]
+      : []),
     ...products.map(({ slug }): SitePath => `/products/${slug}`),
     ...(posts.length
       ? [
